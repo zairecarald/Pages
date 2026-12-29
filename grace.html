@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#191919">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="icon" href="icons/icon-32.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <script src="config.js"></script>
 <script src="grace-core.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4070,15 +4070,26 @@ $('#accOut').addEventListener('click', async () => {
   location.reload();
 });
 $('#importWorks').addEventListener('click', async () => {
+  const btn = $('#importWorks'), idle = btn.textContent;
+  btn.disabled = true; btn.textContent = 'reading...';
   try {
     const r = await fetch('reads.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('reads.json not found');
     const d = await r.json();
-    const list = (d.works || []).filter(w => w && w.id && w.title);
-    await GS.saveWorks(list.map(normWork));
-    await loadWorks(); await autoLinkAll(true); renderLibrary();
-    $('#importWorks').hidden = true;
-    toast(list.length + ' works imported');
+    const list = (d.works || []).filter(w => w && w.id && w.title).map(normWork);
+    if (!list.length) throw new Error('empty');
+    for (let i = 0; i < list.length; i += 8) {   // in small batches so the progress is real
+      btn.textContent = 'importing ' + Math.min(i + 8, list.length) + ' / ' + list.length;
+      await GS.saveWorks(list.slice(i, i + 8));
+    }
+    btn.textContent = 'checking...';
+    await loadWorks();   // read back from the cloud: the number shown is what is really stored
+    await autoLinkAll(true); renderLibrary();
+    const n = works.length;
+    if (n >= list.length) { btn.hidden = true; toast(n + ' works imported'); }
+    else toast('Only ' + n + ' of ' + list.length + ' works were saved, press import again');
   } catch (e) { toast('Could not import reads.json'); }
+  finally { btn.disabled = false; btn.textContent = idle; }
 });
 if (window.GS) GS.onStatus(() => {
   if (!gs()) return;
