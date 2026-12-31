@@ -89,9 +89,13 @@ h2 .sp{flex:1}
 .msg{color:var(--muted);font-size:11px;margin-top:6px}
 .iconbtn{width:26px;height:26px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff}
 .iconbtn svg{width:14px;height:14px}
+body.embed{background:transparent}
+body.embed a.back{display:none}
 </style>
 </head>
 <body>
+<script>if(location.search.indexOf('embed')>=0){document.body.classList.add('embed');document.documentElement.style.background='transparent'}
+window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='grace-theme')return;var r=document.documentElement.style;if(d.alpha==null){['--card','--card2','--card3'].forEach(function(k){r.removeProperty(k)})}else{var a=d.alpha;r.setProperty('--card','rgba(37,37,37,'+a+')');r.setProperty('--card2','rgba(46,46,46,'+a+')');r.setProperty('--card3','rgba(56,56,56,'+a+')')}});</script>
 <div class="wrap">
   <div class="sec" id="habit">
     <h2>Reading habit <span class="sp"></span><a href="grace.html" class="back" title="Back to the library">library</a></h2>

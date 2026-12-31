@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#191919">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="icon" href="icon-32.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <script src="config.js"></script>
 <script src="grace-core.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -187,6 +187,140 @@ body.hasnotch #toast{bottom:62px}
 #pickList{max-height:180px}
 .item .muted{margin-left:auto;text-align:right}
 .seg{display:flex;gap:6px}
+.tabs{display:flex;gap:6px;background:var(--card);border-radius:999px;padding:3px}
+.tabs button{background:transparent;color:var(--muted);padding:4px 16px}
+.tabs button:hover{background:var(--card2);color:var(--text)}
+.tabs button.on{background:var(--accent-hi);color:#191919}
+#trk{flex:1;min-height:0;display:none}
+#trk iframe{width:100%;height:100%;border:0;background:transparent;display:block}
+#library.tab-lib #grid,#library.tab-lib #empty,#library.tab-lib #lfoot,#library.tab-lib #filter,#library.tab-lib #addBtn,#library.tab-lib #addMenu{display:none!important}
+#library.tab-lib #trk{display:block}
+#bgimg{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;display:none;pointer-events:none}
+body.hasbg #bgimg{display:block}
+body.hasbg #library{position:relative;z-index:1}
+body.hasbg .card{backdrop-filter:blur(10px)}
+input[type=range]{accent-color:#e8e8e8;width:150px;background:transparent;padding:0}
+/* ---- library tab: a board you arrange ---- */
+.lib{max-width:1120px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:12px;padding-bottom:28px}
+#library.tab-lib #trk{overflow:visible}
+.btools{display:flex;gap:8px;justify-content:flex-end;align-items:center;min-height:30px}
+.btools .muted{margin-right:auto}
+.bgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:40px;grid-auto-flow:dense;gap:12px}
+.bk{grid-column:span var(--w);grid-row:span var(--h);background:var(--card);border-radius:var(--r-card);padding:14px 16px;position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;overflow:hidden}
+.bk .bkb{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.bk-image,.bk-note.plain{padding:0}
+.bk-image .bkb{padding:0;overflow:hidden}
+.bk.bke{padding-top:46px}
+.bk.bke{outline:1.5px dashed #5a5a5a;outline-offset:-1px;overflow:visible}
+.bk.bke.dragover{outline-color:var(--accent-hi)}
+.bkt{position:absolute;top:6px;right:6px;display:flex;gap:4px;z-index:5;background:rgba(20,20,20,.86);border-radius:999px;padding:3px;backdrop-filter:blur(6px)}
+.bkt button{width:24px;height:24px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#cfcfcf}
+.bkt button:hover{background:#3a3a3a}
+.bkt button svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bkt .grip{cursor:grab}
+.bkt .arm{background:#7a2b2b;color:#fff}
+.bkr{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:var(--accent-hi);cursor:nwse-resize;z-index:6;touch-action:none}
+.bk h2{margin:0;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:none}
+.bk h2 .sp{flex:1}
+.bk h2 .n{color:var(--muted);font-weight:500}
+.lrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+.lrow .sp{flex:1}
+.lbtn{padding:4px 12px;font-size:12px}
+.lseg{display:flex;gap:4px;flex-wrap:wrap}
+.lseg button{padding:3px 11px;font-size:12px;background:var(--card2);color:var(--muted)}
+.lseg button.on{background:var(--accent-hi);color:#191919}
+.lfull{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.lfull input{width:52px;height:24px;border-radius:999px;padding:0 8px;text-align:center}
+.heatwrap{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.heatdays{display:grid;grid-auto-rows:1fr;gap:3px;color:var(--muted);font-size:9px;padding-top:17px;flex:none;text-transform:lowercase;width:22px}
+.heatmain{flex:1;min-width:0}
+.heatmon,.heatgrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;max-width:calc(var(--cols) * 30px)}
+.heatmon{height:14px;margin-bottom:3px;font-size:9px;color:var(--muted);text-transform:lowercase;white-space:nowrap}
+.heatgrid i{aspect-ratio:1;border-radius:3px;display:block;background:#2a2a2a}
+.heatgrid i.out{background:transparent}
+.heatgrid i.fut{opacity:.4}
+.heatgrid i.tod{outline:1.5px solid var(--accent-hi);outline-offset:1px}
+.heatdays span{display:flex;align-items:center}
+.bars{display:flex;align-items:flex-end;gap:4px;flex:1;min-height:40px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;min-width:0}
+.bars i{display:block;width:100%;max-width:26px;background:var(--accent-lo);border-radius:4px 4px 2px 2px;min-height:2px}
+.bars div.hi i{background:var(--accent)}
+.bars span{font-size:9px;color:var(--muted);text-transform:lowercase;height:11px}
+.bk-stat{justify-content:space-between}
+.bk-stat .k{font-size:10px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.bk-stat .v{font-size:40px;line-height:1;font-weight:500;letter-spacing:-.02em}
+.bk-stat .s{color:var(--muted);font-size:12px}
+.bk-stat .bkb{justify-content:flex-end;gap:4px}
+.bk-note .big{font-size:22px;line-height:1.25;font-weight:500}
+.bk-note .tx{white-space:pre-wrap;line-height:1.5;color:var(--text)}
+.bk-note .k{font-size:10px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.bkimg{width:100%;height:100%;display:block;border-radius:inherit}
+.bkimgc{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.65));font-size:12px;color:#fff}
+.bkempty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;font-size:12px;padding:10px}
+.wheel{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.wheel::-webkit-scrollbar{display:none}
+.wslot{height:88px;scroll-snap-align:center;display:flex;align-items:center;cursor:pointer}
+.wslot .in{display:flex;gap:12px;align-items:center;width:100%;transition:transform .1s,opacity .1s;transform-origin:left center}
+.wslot .cv{width:46px;height:66px;flex:none;border-radius:6px;background:var(--card2);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);font-weight:600}
+.wslot .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.wslot .info{min-width:0;display:flex;flex-direction:column;gap:2px}
+.wslot .lab{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wslot .lab.cur{color:var(--accent-hi)}
+.wslot .t{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wslot .s{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wslot .prog{height:3px;background:var(--accent-lo);border-radius:3px;overflow:hidden;width:110px;margin-top:3px}
+.wslot .prog i{display:block;height:100%;background:var(--accent-hi)}
+.wslot.over .in{outline:2px solid var(--accent-hi);outline-offset:4px;border-radius:6px}
+.shelf{display:flex;flex-direction:column;gap:14px;padding:2px 2px 4px}
+.srow{display:flex;align-items:flex-end;gap:3px;padding:0 6px;border-bottom:6px solid #3a3a3a;border-radius:0 0 3px 3px;min-height:40px}
+.spine{flex:none;border-radius:3px 3px 0 0;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:inset -3px 0 0 rgba(0,0,0,.18),inset 2px 0 0 rgba(255,255,255,.06)}
+.spine:hover{filter:brightness(1.15)}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;font-weight:500;line-height:1.1;max-height:92%;overflow:hidden;text-overflow:ellipsis;padding:4px 0}
+.scov{flex:none;border-radius:3px 3px 0 0;overflow:hidden;cursor:pointer;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;font-weight:600}
+.scov:hover{filter:brightness(1.12)}
+.scov img{width:100%;height:100%;object-fit:cover;display:block}
+.dbtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:none}
+.dbtools input[type=text]{flex:1;min-width:120px;height:28px;border-radius:999px}
+.dbtools select{height:28px;padding:0 28px 0 12px;font-size:12px}
+.dbt{width:100%;border-collapse:collapse}
+.dbt th{color:var(--muted);font-weight:500;font-size:11px;text-align:left;padding:4px 8px;border-bottom:1px solid rgba(255,255,255,.07);text-transform:lowercase;white-space:nowrap;position:sticky;top:0;background:var(--card)}
+.dbt td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+.dbt tr.r{cursor:pointer}
+.dbt tr.r:hover td{background:var(--card2)}
+.dbt .cv,.bcard .cv{width:30px;height:44px;border-radius:4px;background:var(--card2);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);font-weight:600;flex:none}
+.dbt .cv img,.bcard .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.dbt .tt{font-weight:500;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbt .au{color:var(--muted);font-size:11px;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-block;font-size:11px;line-height:1;padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--muted);text-transform:lowercase;white-space:nowrap}
+.pill.s-Reading{background:#3d3d3d;color:#e8e8e8}
+.pill.s-Completed{background:var(--accent-hi);color:#191919}
+.pill.f-device{background:#3d3d3d;color:#e8e8e8}
+.pill.f-none{background:transparent;border:1px dashed #555}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.bcol{background:var(--card2);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.bcol h3{margin:0 0 2px;font-size:12px;font-weight:600;display:flex;justify-content:space-between;color:var(--muted)}
+.bcard{background:var(--card);border-radius:10px;padding:8px;display:flex;gap:8px;cursor:pointer;align-items:center;min-width:0}
+.bcard:hover{background:var(--card3)}
+.bcard .cv{width:28px;height:40px}
+.bcard .tt{font-size:12px;font-weight:500;line-height:1.25;overflow:hidden;max-height:2.5em}
+.bcard .au{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}
+.nc{cursor:pointer;display:flex;flex-direction:column;gap:5px;min-width:0}
+.nc .cv{width:100%;aspect-ratio:2/3;border-radius:8px;background:var(--card2);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+.nc .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.nc .tt{font-size:11px;line-height:1.3;max-height:2.6em;overflow:hidden}
+.nc .lb{font-size:10px;color:var(--muted);text-transform:lowercase}
+@media(max-width:700px){.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.bk{grid-column:span 4}.kan{grid-template-columns:1fr}.dbt .hm{display:none}}
+.isbn{display:flex;gap:8px;align-items:center}
+.isbn input{flex:1}
+#lg .box,#bkm .box{width:min(420px,92vw)}
+#bkAddM .box{width:min(460px,92vw)}
+.bkopt{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;border-radius:12px;padding:10px 14px;background:var(--card2)}
+.bkopt:hover{background:var(--card3)}
+.bkopt b{font-weight:500;color:var(--text);font-size:13px}
+.bkopt span{color:var(--muted);font-size:11px;text-transform:none}
+#wkFileSec .oh+.oh{margin-top:2px}
+
 .sline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0}
 .groups{display:flex;flex-direction:column;gap:12px}
 .ghead{color:var(--muted);font-weight:600;margin:6px 2px 0}
@@ -366,12 +500,13 @@ body.hasnotch #toast{bottom:62px}
 </style>
 </head>
 <body>
+<div id="bgimg"></div>
 <div id="app">
   <section id="library">
     <header class="lhead">
       <div class="who"><button id="avBtn" aria-label="Account" title="Account" hidden></button><h1 id="whoName">Grace</h1></div>
-      <div class="stats"><span class="chips" id="chips"></span></div>
-      <div class="lright"><button id="backupBtn" class="iconbtn tip" data-tip="backup" aria-label="Backup: export or import your progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></button><a id="habitBtn" class="iconbtn tip" data-tip="habit" href="habit.html" aria-label="Reading habit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></a><button id="settingsBtn" class="iconbtn tip" data-tip="settings" aria-label="Library settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <div class="stats"><div class="tabs" id="tabs"><button data-t="read" class="on">read</button><button data-t="library">library</button></div></div>
+      <div class="lright"><button id="backupBtn" class="iconbtn tip" data-tip="backup" aria-label="Backup: export or import your progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></button><button id="settingsBtn" class="iconbtn tip" data-tip="settings" aria-label="Library settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
         <input id="filter" type="text" placeholder="search...">
         <button id="addBtn" class="primary tip" data-tip="add" aria-label="Add a book or a series">+</button>
         <div id="addMenu" hidden><button id="addUpload">upload files</button><button id="addSeries">new series</button></div></div>
@@ -380,6 +515,7 @@ body.hasnotch #toast{bottom:62px}
     <div id="grid" class="grid"></div>
     <div id="empty" class="empty" hidden>Drop your PDFs or EPUBs here or press the + button.<br>PDFs are converted to EPUB automatically. Your library follows you to every device you sign in on.</div>
     <div id="lfoot"></div>
+    <div id="trk"><div class="lib"><div class="btools" id="btools"></div><div class="bgrid" id="bgrid"></div></div></div>
     <div id="backup" class="modal" hidden>
       <div class="box opt">
         <div class="mhead"><b>Backup</b><button class="px" id="bkX" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
@@ -486,16 +622,31 @@ body.hasnotch #toast{bottom:62px}
     <div id="wk" class="modal" hidden>
       <div class="box opt">
         <div class="mhead"><b id="wkHead">Work</b><button class="px" id="wkX" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
-        <div class="osec first"><label class="fl">Title<input id="wkTitle" type="text"></label>
+        <div class="osec first"><label class="fl">ISBN (optional, fills the rest, needs internet)<div class="isbn"><input id="wkIsbn" type="text" inputmode="numeric" placeholder="978..."><button type="button" id="wkLookup" class="sm">look up</button></div></label><div class="muted" id="wkIsbnMsg"></div></div>
+        <div class="osec"><label class="fl">Title<input id="wkTitle" type="text"></label>
           <label class="fl">Authors (separated by commas)<input id="wkAuthors" type="text" list="authorList"></label></div>
         <div class="osec"><div class="oh"><span>Format</span><select id="wkFormat"></select></div>
           <div class="oh"><span>Status</span><select id="wkStatus"><option>Plan to read</option><option>Reading</option><option>Completed</option></select></div>
           <label class="fl">Genre<input id="wkGenre" type="text" list="genreList"></label><datalist id="genreList"></datalist>
           <label class="fl">Date finished<input id="wkDate" type="date"></label></div>
         <div class="osec"><label class="fl">Cover image URL<input id="wkCover" type="text" placeholder="https://..."></label></div>
+        <div class="osec" id="wkFileSec" hidden><div class="oh"><span id="wkFileTxt"></span><span class="seg"><button id="wkOpen" class="sm" hidden>open</button><button id="wkDl" class="sm" hidden>download</button><button id="wkAttach" class="sm" hidden>attach file</button><button id="wkRm" class="sm" hidden>remove file</button></span></div><input type="file" id="wkFileIn" accept="application/pdf,.pdf,application/epub+zip,.epub" hidden></div>
         <div class="osec foot"><button id="wkSave" class="primary" disabled>Save</button><button id="wkDel" class="sm" hidden>delete work</button></div>
       </div>
     </div>
+    <div id="lg" class="modal" hidden>
+      <div class="box opt">
+        <div class="mhead"><b>Log reading</b><button class="px" id="lgX" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+        <div class="osec first"><label class="fl">Book<select id="lgWork"></select></label></div>
+        <div class="osec"><div class="oh"><span>Time read (minutes)</span><input type="number" id="lgMin" min="1" max="1440" value="30" style="width:80px"></div>
+          <div class="oh"><span>Pages (optional)</span><input type="number" id="lgPages" min="0" max="5000" placeholder="0" style="width:80px"></div>
+          <div class="oh"><span>Day</span><input type="date" id="lgDate"></div>
+          <div class="oh"><span>I finished it</span><input type="checkbox" id="lgDone"></div></div>
+        <div class="osec foot"><button id="lgSave" class="primary">Add</button></div>
+      </div>
+    </div>
+    <div id="bkAddM" class="modal" hidden><div class="box opt"><div class="mhead"><b>Add a block</b><button class="px" id="bkAddX" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div><div class="osec first" id="bkAddList" style="gap:8px"></div></div></div>
+    <div id="bkm" class="modal" hidden><div class="box opt"><div class="mhead"><b id="bkmTitle">Block</b><button class="px" id="bkmX" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div><div class="osec first" id="bkmFields"></div><input type="file" id="bkImgIn" accept="image/*" hidden></div></div>
     <div id="again" hidden><div class="at">Back again?</div><div class="ab"><button id="agBrowse">Just browsing</button><button id="agReread">Re-read</button></div></div>
     <input type="file" id="imgIn" accept="image/*" hidden>
     <div id="settings" class="modal" hidden>
@@ -504,6 +655,13 @@ body.hasnotch #toast{bottom:62px}
         <div class="osec first" id="accSec" hidden><div class="oh"><span id="accMail2"></span><button id="accOut" class="sm">sign out</button></div>
           <div class="oh"><span id="syncTxt" class="muted"></span><button id="importWorks" class="sm" hidden>import reads.json</button></div>
           <div class="oh" id="drvRow" hidden><span id="drvTxt" class="muted"></span><button id="drvBtn" class="sm">connect</button></div></div>
+        <div class="osec"><div class="oh"><span>Open on</span><div class="seg" id="startSeg"><button data-s="read">Read</button><button data-s="library">Library</button></div></div></div>
+        <div class="osec" id="bgSec">
+          <div class="oh"><span>Background image</span><span class="seg"><button id="bgPick" class="sm">choose</button><button id="bgClearBtn" class="sm" hidden>remove</button></span></div>
+          <div class="oh" id="bgRow1"><span>Apply to</span><div class="seg" id="bgSeg"><button data-b="read">Read</button><button data-b="library">Library</button><button data-b="both">Both</button></div></div>
+          <div class="oh" id="bgRow2"><span>Interface transparency</span><input type="range" id="bgAlpha" min="0" max="70" step="5"></div>
+          <input type="file" id="bgFile" accept="image/*" hidden>
+        </div>
         <div class="osec" id="grpSec"><div class="oh"><span>Group by</span><div class="seg" id="groupSeg"><button data-g="none">None</button><button data-g="author">Author</button><button data-g="format">Format</button><button data-g="genre">Genre</button></div></div></div>
         <div class="osec"><div class="oh"><span>Convert PDFs to EPUB when added</span><input type="checkbox" id="convChk"></div></div>
         <div class="osec foot"><button id="setSave" class="primary" disabled>Save</button></div>
@@ -1390,6 +1548,44 @@ async function indexEpub(P) {
 function showView(v) {
   $('#library').hidden = v !== 'library';
   $('#reader').hidden = v !== 'reader';
+  applyBg();
+}
+let tab = 'read', bgUrl = '';
+function setTab(t) {
+  tab = t === 'library' ? 'library' : 'read';
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  $('#library').classList.toggle('tab-lib', tab === 'library');
+  applyBg();
+  if (tab === 'library') renderLib();
+}
+function applyBg() {
+  const bg = settings.bg || {}, target = bg.target || 'both';
+  const show = !!bgUrl && !$('#library').hidden && (target === 'both' || target === tab);
+  document.body.classList.toggle('hasbg', show);
+  $('#bgimg').style.backgroundImage = show ? 'url("' + bgUrl + '")' : '';
+  const a = show ? +(1 - (bg.clear || 0) / 100).toFixed(2) : null, r = document.documentElement.style;
+  if (a === null) ['--bg', '--card', '--card2', '--card3'].forEach(k => r.removeProperty(k));
+  else { r.setProperty('--bg', 'transparent'); r.setProperty('--card', 'rgba(37,37,37,' + a + ')'); r.setProperty('--card2', 'rgba(46,46,46,' + a + ')'); r.setProperty('--card3', 'rgba(56,56,56,' + a + ')'); }
+}
+async function loadAppearance() {
+  try {
+    if (bgUrl) { try { URL.revokeObjectURL(bgUrl); } catch (e) {} bgUrl = ''; }
+    const b = await dbGet('meta', 'bgimage');
+    if (b) bgUrl = URL.createObjectURL(b instanceof Blob ? b : new Blob([b]));
+  } catch (e) {}
+}
+function shrinkImage(file, max = 1920) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => b ? res(b) : rej(new Error('image')), 'image/jpeg', 0.86);
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('image')); };
+    im.src = u;
+  });
 }
 function syncLabel() {
   const st = window.GS ? GS.status() : 'off', n = GS.pending();
@@ -1399,6 +1595,7 @@ function renderChips() {
   const t = stats.days[today()] || { sec: 0, pages: 0 };
   const total = Object.values(stats.days).reduce((a, d) => a + d.sec, 0);
   const box = $('#chips');
+  if (!box) return;
   box.replaceChildren();
   [['Today:', fmtDur(t.sec) + ' · ' + t.pages + (t.pages === 1 ? ' page' : ' pages')], ['Total:', fmtDur(total)]]
     .forEach(([k, v]) => box.append(el('span', { class: 'chip' }, k, el('b', { text: String(v) }))));
@@ -1438,7 +1635,7 @@ function renderLibrary() {
   if (navigator.storage && navigator.storage.estimate) {
     navigator.storage.estimate().then(e => {
       const nb = books.filter(b => !b.series).length;
-      $('#lfoot').textContent = nb + (nb === 1 ? ' book' : ' books') + ' · ' + (e.usage / 1048576).toFixed(0) + ' MB used on this device' + (gs() ? ' · ' + syncLabel() : '') + ' · Grace v26.12.31-b';
+      $('#lfoot').textContent = nb + (nb === 1 ? ' book' : ' books') + ' · ' + (e.usage / 1048576).toFixed(0) + ' MB used on this device' + (gs() ? ' · ' + syncLabel() : '') + ' · Grace v27.01.01-c';
     }).catch(() => {});
   }
 }
@@ -3684,11 +3881,19 @@ let sdraft = null;
 function renderSettings() {
   if (!sdraft) return;
   document.querySelectorAll('#groupSeg button').forEach(x => x.classList.toggle('on', x.dataset.g === sdraft.group));
+  document.querySelectorAll('#startSeg button').forEach(x => x.classList.toggle('on', x.dataset.s === sdraft.start));
+  document.querySelectorAll('#bgSeg button').forEach(x => x.classList.toggle('on', x.dataset.b === sdraft.bgTarget));
   $('#convChk').checked = !!sdraft.convert;
-  $('#setSave').disabled = sdraft.group === settings.group && !!sdraft.convert === !!settings.convert;
+  const hasImg = sdraft.bgBlob === undefined ? !!bgUrl : !!sdraft.bgBlob;
+  $('#bgClearBtn').hidden = !hasImg; $('#bgPick').textContent = hasImg ? 'change' : 'choose';
+  $('#bgRow1').hidden = $('#bgRow2').hidden = !hasImg;
+  $('#bgAlpha').value = sdraft.clear;
+  const b0 = settings.bg || {};
+  $('#setSave').disabled = sdraft.group === settings.group && !!sdraft.convert === !!settings.convert && sdraft.start === (settings.start || 'read') && sdraft.bgBlob === undefined && sdraft.bgTarget === (b0.target || 'both') && sdraft.clear === (b0.clear || 0);
 }
 function openSettings() {
-  sdraft = { group: settings.group, convert: !!settings.convert };
+  const b0 = settings.bg || {};
+  sdraft = { group: settings.group, convert: !!settings.convert, start: settings.start || 'read', bgTarget: b0.target || 'both', clear: b0.clear || 0, bgBlob: undefined };
   renderSettings();
   const u = gs();
   $('#accSec').hidden = !u;
@@ -3699,8 +3904,16 @@ function closeSettings() { $('#settings').hidden = true; sdraft = null; }
 async function saveSettings() {
   if (!sdraft) return;
   settings.group = sdraft.group; settings.convert = sdraft.convert; settings.view = 'cover';
+  settings.start = sdraft.start; settings.bg = { target: sdraft.bgTarget, clear: sdraft.clear };
+  const nb = sdraft.bgBlob;
   closeSettings();
   renderLibrary();
+  if (nb !== undefined) {
+    if (bgUrl) { try { URL.revokeObjectURL(bgUrl); } catch (e) {} bgUrl = ''; }
+    if (nb) { bgUrl = URL.createObjectURL(nb); try { await dbPut('meta', nb, 'bgimage'); } catch (e) {} }
+    else { try { await dbDel('meta', 'bgimage'); } catch (e) {} }
+  }
+  applyBg();
   try { await dbPut('meta', settings, 'settings'); } catch (e) {}
 }
 function normSettings() {
@@ -3768,7 +3981,7 @@ lib.addEventListener('drop', e => addFiles([...(e.dataTransfer.files || [])]));
 const PROG_FIELDS = ['page', 'maxPage', 'zoom', 'pos', 'timeRead', 'pagesRead', 'bookmarks', 'off', 'maxOff', 'lastRead', 'srcPage'];
 const dbKeys = s => req(s, 'readonly', o => o.getAllKeys());
 const dbHas = (s, k) => req(s, 'readonly', o => o.getKey(k)).then(v => v !== undefined);
-const isPkgMeta = k => k === 'settings' || k === 'stats' || k === 'authorPhotos' || /^(ocr|upl):/.test(k);
+const isPkgMeta = k => k === 'settings' || k === 'stats' || k === 'authorPhotos' || k === 'board' || k === 'plan' || k === 'readlogs' || k === 'bgimage' || k.startsWith('bimg:') || /^(ocr|upl):/.test(k);
 function stripProgress(b) {
   if (b.isSeries) return;
   resetProgress(b, false);
@@ -3940,6 +4153,17 @@ $('#bkImport').addEventListener('click', async () => {
 $('#settingsBtn').addEventListener('click', openSettings);
 $('#setX').addEventListener('click', closeSettings);
 $('#setSave').addEventListener('click', saveSettings);
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.t)));
+document.querySelectorAll('#startSeg button').forEach(x => x.addEventListener('click', () => { sdraft.start = x.dataset.s; renderSettings(); }));
+document.querySelectorAll('#bgSeg button').forEach(x => x.addEventListener('click', () => { sdraft.bgTarget = x.dataset.b; renderSettings(); }));
+$('#bgPick').addEventListener('click', () => $('#bgFile').click());
+$('#bgFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f || !sdraft) return;
+  try { sdraft.bgBlob = await shrinkImage(f); renderSettings(); } catch (err) { toast('Could not read that image'); }
+});
+$('#bgClearBtn').addEventListener('click', () => { sdraft.bgBlob = null; renderSettings(); });
+$('#bgAlpha').addEventListener('input', e => { sdraft.clear = +e.target.value; renderSettings(); });
 $('#convChk').addEventListener('change', e => { sdraft.convert = e.target.checked; renderSettings(); });
 document.querySelectorAll('#groupSeg button').forEach(x => x.addEventListener('click', () => { sdraft.group = x.dataset.g; renderSettings(); }));
 $('#eAuthor').addEventListener('input', () => { if (ed) refreshEdit(); });
@@ -4180,6 +4404,7 @@ async function reloadState() {
   const s0 = await dbGetLocal('meta', 'stats'); if (s0 && s0.days) stats = s0;
   const ap = await dbGetLocal('meta', 'authorPhotos'); if (ap) authorPhotos = ap;
   await loadWorks();
+  await loadAppearance(); await loadPlanDoc(); await loadBoard(); applyBg();
   renderLibrary();
 }
 let remoteT = null;
@@ -4291,6 +4516,458 @@ if (window.GS) GS.onStatus(() => {
   if (!$('#settings').hidden) $('#syncTxt').textContent = syncLabel();
   const lf = $('#lfoot'); lf.textContent = lf.textContent.replace(/ · (synced|syncing[^·]*|offline[^·]*|sync problem[^·]*) · /, ' · ' + syncLabel() + ' · ');
 });
+
+/* ---------- library tab: a board you arrange (blocks you add, move and resize) ---------- */
+const BROW = 40, BGAP = 12;
+let fileKeys = new Set(), planDoc = { items: [] }, board = null, editing = false, bkSaveT = 0, bkDrag = null;
+const imgUrls = new Map(), shelfObs = [];
+const p2 = n => String(n).padStart(2, '0');
+const mondayOf = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const dayNum = k => Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) / 864e5;
+const secOf = k => (stats.days[k] && stats.days[k].sec) || 0;
+const initialsOf = t => (t || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const hashOf = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+
+/* ---- what each kind of block is ---- */
+const METRICS = [['streak', 'Current streak'], ['best', 'Best streak'], ['today', 'Read today'], ['week', 'Days this week'], ['month', 'Read this month'], ['total', 'Total time'], ['avg', 'Average per reading day'], ['year', 'Works finished this year'], ['reading', 'Works being read'], ['plan', 'Works planned'], ['works', 'Works in total'], ['nofile', 'Works without a file']];
+const BT = {
+  stat: { name: 'Number', desc: 'One big figure: streak, time read, works finished...', w: 3, h: 3, cfg: { metric: 'streak', title: '' }, fields: [{ k: 'metric', l: 'Shows', t: 'select', o: METRICS }, { k: 'title', l: 'Label', t: 'text', ph: 'automatic' }] },
+  heat: { name: 'Reading grid', desc: 'Squares that get lighter the more you read each day.', w: 12, h: 6, cfg: { title: 'Reading', range: '', hideWE: false, goalMin: 30 }, fields: [{ k: 'title', l: 'Title', t: 'text' }, { k: 'goalMin', l: 'Minutes for a full square', t: 'number', min: 1, max: 600 }, { k: 'hideWE', l: 'Hide weekends', t: 'check' }] },
+  bars: { name: 'Bars', desc: 'Average by weekday, totals by month or by week.', w: 6, h: 4, cfg: { title: '', kind: 'weekday', weeks: 52 }, fields: [{ k: 'title', l: 'Title', t: 'text', ph: 'automatic' }, { k: 'kind', l: 'Shows', t: 'select', o: [['weekday', 'Average by weekday'], ['month', 'Total by month'], ['week', 'Total by week']] }, { k: 'weeks', l: 'Weeks taken into account', t: 'number', min: 4, max: 260 }] },
+  wheel: { name: 'Up next wheel', desc: 'Scrollable wheel: last read, reading now and what comes next.', w: 4, h: 8, cfg: { title: 'Up next' }, fields: [{ k: 'title', l: 'Title', t: 'text' }] },
+  works: { name: 'Works database', desc: 'Every work as a table, board or gallery, with filters.', w: 12, h: 14, cfg: { title: 'Works', view: 'table', filter: 'all', file: 'any', sort: 'title', q: '' }, fields: [{ k: 'title', l: 'Title', t: 'text' }] },
+  shelf: { name: 'Bookshelf', desc: 'Your works standing on shelves, as covers or as spines.', w: 12, h: 7, cfg: { title: 'Shelf', source: 'Completed', style: 'spines', tint: 'gray', sort: 'date', genre: '', limit: 80 }, fields: [{ k: 'title', l: 'Title', t: 'text' }, { k: 'source', l: 'Works', t: 'select', o: [['Completed', 'Finished'], ['Reading', 'Reading'], ['Plan to read', 'Plan to read'], ['all', 'All']] }, { k: 'style', l: 'Look', t: 'select', o: [['spines', 'Spines with titles'], ['covers', 'Covers']] }, { k: 'tint', l: 'Spine colours', t: 'select', o: [['gray', 'Greys'], ['color', 'Muted colours']] }, { k: 'sort', l: 'Order', t: 'select', o: [['date', 'Finished date'], ['title', 'Title'], ['author', 'Author'], ['genre', 'Genre']] }, { k: 'genre', l: 'Only this genre', t: 'text', ph: 'any' }, { k: 'limit', l: 'Most works shown', t: 'number', min: 5, max: 400 }] },
+  image: { name: 'Image', desc: 'Any picture you like, to make the board yours.', w: 4, h: 6, cfg: { fit: 'cover', caption: '', has: false }, fields: [{ k: 'file', l: 'Picture', t: 'file' }, { k: 'fit', l: 'Fit', t: 'select', o: [['cover', 'Fill the block'], ['contain', 'Show it whole']] }, { k: 'caption', l: 'Caption', t: 'text', ph: 'none' }] },
+  note: { name: 'Note', desc: 'A title and some text: a quote, a goal, anything.', w: 4, h: 4, cfg: { title: '', text: 'Write something here.', big: false }, fields: [{ k: 'title', l: 'Small title', t: 'text' }, { k: 'text', l: 'Text', t: 'area' }, { k: 'big', l: 'Large text', t: 'check' }] }
+};
+function defaultBoard() {
+  const mk = (type, over) => ({ id: uid(), type, w: BT[type].w, h: BT[type].h, cfg: Object.assign({}, BT[type].cfg, (over && over.cfg) || {}) });
+  const b = [mk('heat'), mk('wheel'), mk('bars', { cfg: { kind: 'weekday' } }), mk('bars', { cfg: { kind: 'month' } }), mk('shelf'), mk('works')];
+  b[2].w = 4; b[2].h = 4; b[3].w = 4; b[3].h = 4;
+  return { v: 1, blocks: b };
+}
+async function loadBoard() { try { const v = await dbGet('meta', 'board'); board = v && Array.isArray(v.blocks) ? v : defaultBoard(); } catch (e) { board = defaultBoard(); } }
+const saveBoard = () => { clearTimeout(bkSaveT); bkSaveT = setTimeout(() => dbPut('meta', board, 'board').catch(() => {}), 500); };
+
+/* ---- numbers ---- */
+function libYears() {
+  const now = new Date(), ys = new Set([now.getFullYear()]);
+  Object.keys(stats.days).forEach(k => { if (secOf(k) > 0) ys.add(+k.slice(0, 4)); });
+  if (now.getMonth() === 11) ys.add(now.getFullYear() + 1);
+  return [...ys].sort((a, b) => b - a);
+}
+function heatRange(cfg) {
+  const ok = r => /^\d{4}$/.test(r) ? libYears().includes(+r) : /^w\d+$/.test(r);
+  if (cfg.range && ok(cfg.range)) return cfg.range;
+  const n = new Date(); return String(n.getMonth() === 11 ? n.getFullYear() + 1 : n.getFullYear());
+}
+function rangeDays(range) {
+  const now = new Date(); let start, end;
+  if (/^\d{4}$/.test(range)) { start = mondayOf(new Date(+range, 0, 1)); end = mondayOf(new Date(+range, 11, 31)); end.setDate(end.getDate() + 6); }
+  else { const n = +range.slice(1) || 12; end = mondayOf(now); end.setDate(end.getDate() + 6); start = new Date(end); start.setDate(start.getDate() - (n * 7 - 1)); }
+  const out = []; for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) out.push(new Date(d));
+  return { days: out, cols: Math.round(out.length / 7), year: /^\d{4}$/.test(range) ? +range : 0 };
+}
+const heatColor = f => { const c = Math.round(42 + (240 - 42) * f); return 'rgb(' + c + ',' + c + ',' + (c + 1) + ')'; };
+function streaks() {
+  const keys = Object.keys(stats.days).filter(k => secOf(k) > 0).sort();
+  let best = 0, run = 0, prev = null;
+  keys.forEach(k => { const n = dayNum(k); run = prev !== null && n - prev === 1 ? run + 1 : 1; prev = n; if (run > best) best = run; });
+  let cur = 0, d = new Date();
+  if (secOf(dkey(d)) === 0) d.setDate(d.getDate() - 1);
+  while (secOf(dkey(d)) > 0) { cur++; d.setDate(d.getDate() - 1); }
+  return { cur, best };
+}
+const days = n => n + (n === 1 ? ' day' : ' days');
+function metric(m) {
+  const now = new Date(), tk = dkey(now);
+  if (m === 'streak') return { v: String(streaks().cur), s: 'days in a row' };
+  if (m === 'best') return { v: String(streaks().best), s: 'days in a row' };
+  if (m === 'today') return { v: fmtShort(secOf(tk)), s: 'read today' };
+  if (m === 'week') { const mon = mondayOf(now); let n = 0; for (let i = 0; i < 7; i++) { const d = new Date(mon); d.setDate(mon.getDate() + i); if (secOf(dkey(d)) > 0) n++; } return { v: n + ' / 7', s: 'days this week' }; }
+  if (m === 'month') { const pre = tk.slice(0, 7); let s = 0; for (const k in stats.days) if (k.startsWith(pre)) s += secOf(k); return { v: fmtShort(s), s: 'this month' }; }
+  if (m === 'total') return { v: fmtShort(Object.values(stats.days).reduce((a, d) => a + (d.sec || 0), 0)), s: 'in total' };
+  if (m === 'avg') { const ks = Object.keys(stats.days).filter(k => secOf(k) > 0); return { v: ks.length ? fmtShort(ks.reduce((a, k) => a + secOf(k), 0) / ks.length) : '-', s: 'per reading day' }; }
+  if (m === 'year') { const y = String(now.getFullYear()); return { v: String(works.filter(w => w.status === 'Completed' && (w.date || '').slice(0, 4) === y).length), s: 'finished in ' + y }; }
+  if (m === 'reading') return { v: String(works.filter(w => w.status === 'Reading').length), s: 'being read' };
+  if (m === 'plan') return { v: String(works.filter(w => w.status === 'Plan to read').length), s: 'planned' };
+  if (m === 'nofile') return { v: String(works.filter(w => fileState(w) === 'none').length), s: 'without a file' };
+  return { v: String(works.length), s: 'works' };
+}
+function barsEl(items, hiIdx) {
+  const max = Math.max(1, ...items.map(i => i.v)), box = el('div', { class: 'bars' });
+  items.forEach((i, ix) => { const col = el('div', { class: ix === hiIdx ? 'hi' : '', title: i.t || '' }); const b = el('i'); b.style.height = Math.max(2, Math.round(i.v / max * 100)) + '%'; col.append(b, el('span', { text: i.l })); box.append(col); });
+  return box;
+}
+
+/* ---- pieces shared by blocks ---- */
+async function loadPlanDoc() { try { const v = await dbGet('meta', 'plan'); if (v && Array.isArray(v.items)) planDoc = v; } catch (e) {} }
+function planWorks() {
+  const want = works.filter(w => w.status === 'Plan to read'), byId = new Map(want.map(w => [w.id, w])), out = [];
+  (planDoc.items || []).forEach(i => { const w = byId.get(i.workId); if (w) { out.push(w); byId.delete(i.workId); } });
+  byId.forEach(w => out.push(w));
+  return out;
+}
+async function savePlanOrder(ids) {
+  planDoc = { items: ids.map(id => { const w = works.find(x => x.id === id) || {}; return { id: 'w' + id, workId: id, title: w.title || '', author: (w.authors || []).join(', '), format: w.format || '' }; }), seen: (planDoc && planDoc.seen) || {} };
+  try { await dbPut('meta', planDoc, 'plan'); } catch (e) {}
+}
+function coverTile(src, title) {
+  const cv = el('div', { class: 'cv' });
+  if (src) { const im = new Image(); im.src = src; im.alt = ''; im.loading = 'lazy'; im.onerror = () => { im.remove(); cv.prepend(document.createTextNode(initialsOf(title))); }; cv.append(im); } else cv.textContent = initialsOf(title);
+  return cv;
+}
+const bookPct = b => b.pages ? Math.min(100, Math.round(((b.maxPage || b.page || 1) / b.pages) * 100)) : 0;
+function fileState(w) {
+  const bs = books.filter(b => b.workId === w.id && !b.parent);
+  if (!bs.length) return 'none';
+  const local = b => b.isSeries ? books.some(k => k.series === b.id && (fileKeys.has(k.fileId || k.id) || fileKeys.has(k.id + ':epub'))) : (fileKeys.has(b.fileId || b.id) || fileKeys.has(b.id + ':epub'));
+  return bs.some(local) ? 'device' : 'cloud';
+}
+const FILE_LABEL = { device: 'on this device', cloud: 'in the cloud', none: 'no file' };
+function sortWorks(l, sort) {
+  const cmp = { title: (a, b) => a.title.localeCompare(b.title), author: (a, b) => (a.authors[0] || '').localeCompare(b.authors[0] || ''), status: (a, b) => a.status.localeCompare(b.status) || a.title.localeCompare(b.title), date: (a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title), genre: (a, b) => (a.genre || '~').localeCompare(b.genre || '~') || a.title.localeCompare(b.title) };
+  return l.sort(cmp[sort] || cmp.title);
+}
+function boxHead(b, extra) {
+  const t = b.cfg.title;
+  const h = el('h2', {}, t || '', ...(extra || []));
+  return (t || (extra && extra.length)) ? h : null;
+}
+function field(label, input) { return el('span', { class: 'lfull' }, label, input); }
+
+/* ---- the blocks ---- */
+const BR = {
+  stat(b, body) {
+    const m = metric(b.cfg.metric), name = (METRICS.find(x => x[0] === b.cfg.metric) || [0, ''])[1];
+    body.append(el('div', { class: 'k', text: b.cfg.title || name }), el('div', { class: 'v', text: m.v }), el('div', { class: 's', text: m.s }));
+  },
+  heat(b, body) {
+    const c = b.cfg, range = heatRange(c), R = rangeDays(range), rows = c.hideWE ? 5 : 7, goal = Math.max(1, c.goalMin || 30) * 60, tk = today();
+    const seg = el('div', { class: 'lseg' });
+    [...libYears().map(y => [String(y), String(y)]), ['w12', '12 weeks'], ['w26', '26 weeks'], ['w52', '52 weeks']].forEach(([v, l]) => seg.append(el('button', { class: v === range ? 'on' : '', text: l, onclick: () => { c.range = v; saveBoard(); renderLib(); } })));
+    const gi = el('input', { type: 'number', value: String(c.goalMin || 30), min: '1', max: '600' });
+    gi.addEventListener('change', () => { c.goalMin = clamp(parseInt(gi.value, 10) || 30, 1, 600); saveBoard(); renderLib(); });
+    const head = el('h2', {}, c.title || '', el('span', { class: 'sp' }), el('button', { class: 'lbtn' + (c.hideWE ? ' primary' : ''), text: c.hideWE ? 'weekends hidden' : 'hide weekends', onclick: () => { c.hideWE = !c.hideWE; saveBoard(); renderLib(); } }), el('button', { class: 'lbtn primary', text: '+ log reading', onclick: openLog }));
+    body.append(head, el('div', { class: 'lrow' }, seg, el('span', { class: 'sp' }), field('full square', gi), el('span', { class: 'lfull', text: 'min' })));
+    const hm = el('div', { class: 'heatmon' }); hm.style.setProperty('--cols', R.cols);
+    const grid = el('div', { class: 'heatgrid' }); grid.style.setProperty('--cols', R.cols);
+    const names = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+    const dl = el('div', { class: 'heatdays' }); dl.style.gridTemplateRows = 'repeat(' + rows + ',1fr)';
+    for (let r = 0; r < rows; r++) dl.append(el('span', { text: r % 2 === 0 ? names[r] : '' }));
+    let lastM = -1;
+    for (let k = 0; k < R.cols; k++) { const d = R.days[k * 7], m = d.getMonth(); if (m !== lastM) { const s = el('span', { text: d.toLocaleDateString('en-GB', { month: 'short' }) }); s.style.gridColumn = (k + 1) + ' / span 3'; hm.append(s); lastM = m; } }
+    for (let r = 0; r < rows; r++) for (let k = 0; k < R.cols; k++) {
+      const d = R.days[k * 7 + r], key = dkey(d), out = R.year && d.getFullYear() !== R.year, fut = key > tk, sec = secOf(key);
+      const i = el('i', { class: (out ? 'out ' : '') + (fut ? 'fut ' : '') + (key === tk && !out ? 'tod' : '') });
+      if (!out) {
+        if (sec > 0) i.style.background = heatColor(Math.max(0.16, Math.min(1, sec / goal)));
+        const pg = (stats.days[key] && stats.days[key].pages) || 0;
+        i.title = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ': ' + (sec ? fmtDur(sec) : 'nothing') + (pg ? ', ' + pg + ' pages' : '');
+      }
+      grid.append(i);
+    }
+    body.append(el('div', { class: 'heatwrap' }, dl, el('div', { class: 'heatmain' }, hm, grid)));
+  },
+  bars(b, body) {
+    const c = b.cfg, weeks = clamp(c.weeks || 52, 4, 260), now = new Date(), end = mondayOf(now); end.setDate(end.getDate() + 6);
+    const from = new Date(end); from.setDate(from.getDate() - weeks * 7 + 1);
+    let title = c.title, bars, hi;
+    if (c.kind === 'month') {
+      const items = []; for (let i = 11; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1), pre = d.getFullYear() + '-' + p2(d.getMonth() + 1); let s = 0; for (const k in stats.days) if (k.startsWith(pre)) s += secOf(k); items.push({ l: d.toLocaleDateString('en-GB', { month: 'short' }).slice(0, 1), v: s, t: d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) + ': ' + fmtDur(s) }); }
+      hi = items.reduce((a, x, i) => x.v > items[a].v ? i : a, 0); bars = barsEl(items, hi); title = title || 'time read by month, last 12';
+    } else if (c.kind === 'week') {
+      const items = []; for (let i = 0; i < Math.min(weeks, 52); i++) { const st = new Date(end); st.setDate(end.getDate() - (Math.min(weeks, 52) - i) * 7 + 1); let s = 0; for (let k = 0; k < 7; k++) { const d = new Date(st); d.setDate(st.getDate() + k); s += secOf(dkey(d)); } items.push({ l: '', v: s, t: 'week of ' + st.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ': ' + fmtDur(s) }); }
+      hi = items.reduce((a, x, i) => x.v > items[a].v ? i : a, 0); bars = barsEl(items, hi); title = title || 'time read by week';
+    } else {
+      const names = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], sum = Array(7).fill(0), n = Array(7).fill(0);
+      for (let d = new Date(from); d <= now; d.setDate(d.getDate() + 1)) { const i = (d.getDay() + 6) % 7; sum[i] += secOf(dkey(d)); n[i]++; }
+      const items = names.map((x, i) => ({ l: x.slice(0, 2), v: n[i] ? sum[i] / n[i] : 0, t: x + ': ' + fmtDur(n[i] ? sum[i] / n[i] : 0) + ' on average' }));
+      hi = items.reduce((a, x, i) => x.v > items[a].v ? i : a, 0); bars = barsEl(items, hi); title = title || 'average by weekday';
+    }
+    body.append(el('h2', { text: title }), bars);
+  },
+  wheel(b, body, afters) {
+    const h = boxHead(b); if (h) body.append(h);
+    const list = [];
+    const done = works.filter(w => w.status === 'Completed').sort((a, c) => (c.date || '').localeCompare(a.date || '') || a.title.localeCompare(c.title)).slice(0, 4).reverse();
+    done.forEach((w, i) => list.push({ kind: i === done.length - 1 ? 'last' : 'past', w, title: w.title, sub: (w.authors || []).join(', '), cover: w.cover, extra: w.date ? w.date.slice(0, 10) : '' }));
+    const cur = books.filter(x => !x.parent && !x.isSeries && x.lastRead > 0 && x.pages && (x.maxPage || x.page || 0) < x.pages).sort((a, c) => c.lastRead - a.lastRead)[0];
+    if (cur) { const w = workOf(cur); list.push({ kind: 'cur', w, book: cur, title: cur.title, sub: w ? (w.authors || []).join(', ') : '', cover: (w && w.cover) || cur.cover, pct: bookPct(cur) }); }
+    const reading = works.filter(w => w.status === 'Reading' && !(cur && workOf(cur) && workOf(cur).id === w.id));
+    reading.forEach(w => list.push({ kind: 'cur', w, title: w.title, sub: (w.authors || []).join(', '), cover: w.cover, pct: 0 }));
+    planWorks().slice(0, 14).forEach((w, i) => list.push({ kind: i === 0 ? 'next' : 'later', w, plan: true, title: w.title, sub: (w.authors || []).join(', '), cover: w.cover }));
+    const wh = el('div', { class: 'wheel' }); body.append(wh);
+    if (!list.length) { wh.replaceWith(el('div', { class: 'bkempty', text: 'Nothing yet. Add works and set their status.' })); return; }
+    const LAB = { last: 'last read', cur: 'reading', next: 'next', past: '', later: '' }, SLOT = 88;
+    let dragId = null;
+    list.forEach((e, i) => {
+      const slot = el('div', { class: 'wslot' }), inn = el('div', { class: 'in' }), info = el('div', { class: 'info' });
+      const cv = coverTile(e.cover, e.title); inn.append(cv);
+      if (LAB[e.kind]) info.append(el('span', { class: 'lab' + (e.kind === 'cur' ? ' cur' : ''), text: LAB[e.kind] }));
+      info.append(el('div', { class: 't', text: e.title }), el('div', { class: 's', text: e.sub }));
+      if (e.kind === 'cur' && e.pct) { const pr = el('div', { class: 'prog' }, el('i')); pr.firstChild.style.width = e.pct + '%'; info.append(pr); }
+      if (e.extra) info.append(el('div', { class: 's', text: e.extra }));
+      inn.append(info); slot.append(inn);
+      slot.addEventListener('click', () => {
+        const centered = Math.abs(wh.scrollTop - i * SLOT) < SLOT / 2;
+        if (!centered) { wh.scrollTo({ top: i * SLOT, behavior: 'smooth' }); return; }
+        if (e.book) openBook(e.book); else if (e.w) openWork(e.w);
+      });
+      if (e.plan) {
+        slot.draggable = true;
+        slot.addEventListener('dragstart', ev => { dragId = e.w.id; try { ev.dataTransfer.setData('text/plain', e.w.id); } catch (x) {} });
+        slot.addEventListener('dragover', ev => { if (dragId) { ev.preventDefault(); slot.classList.add('over'); } });
+        slot.addEventListener('dragleave', () => slot.classList.remove('over'));
+        slot.addEventListener('drop', async ev => {
+          ev.preventDefault(); slot.classList.remove('over');
+          if (!dragId || dragId === e.w.id) return;
+          const ids = planWorks().map(x => x.id).filter(x => x !== dragId); ids.splice(ids.indexOf(e.w.id), 0, dragId);
+          dragId = null; await savePlanOrder(ids); renderLib();
+        });
+      }
+      wh.append(slot);
+    });
+    afters.push(() => {
+      const H = wh.clientHeight || 300, pad = Math.max(0, (H - SLOT) / 2);
+      const top = el('div'), bot = el('div'); top.style.height = bot.style.height = pad + 'px';
+      wh.prepend(top); wh.append(bot);
+      const fx = () => { const c = wh.scrollTop + wh.clientHeight / 2; wh.querySelectorAll('.wslot').forEach(sl => { const mid = sl.offsetTop + sl.offsetHeight / 2, d = Math.min(1.6, Math.abs(mid - c) / SLOT); sl.firstChild.style.transform = 'scale(' + (1.1 - d * 0.2).toFixed(3) + ')'; sl.firstChild.style.opacity = Math.max(0.3, 1 - d * 0.45).toFixed(2); }); };
+      wh.addEventListener('scroll', () => requestAnimationFrame(fx), { passive: true });
+      const ci = list.findIndex(e => e.kind === 'cur'), li = ci >= 0 ? ci : Math.max(0, list.findIndex(e => e.kind === 'next') - 1);
+      wh.scrollTop = li * SLOT; fx();
+    });
+  },
+  works(b, body) {
+    const c = b.cfg, statuses = ['Plan to read', 'Reading', 'Completed'], noFile = works.filter(w => fileState(w) === 'none').length;
+    body.append(el('h2', {}, c.title || '', el('span', { class: 'n', text: works.length + ' total, ' + noFile + ' without a file' }), el('span', { class: 'sp' }), el('button', { class: 'lbtn primary', text: '+ add work', onclick: () => openWork(null) })));
+    const q = el('input', { type: 'text', placeholder: 'search works...', value: c.q || '' });
+    const vseg = el('div', { class: 'lseg' }); ['table', 'board', 'gallery'].forEach(v => vseg.append(el('button', { class: c.view === v ? 'on' : '', text: v, onclick: () => { c.view = v; saveBoard(); renderLib(); } })));
+    const mk = (opts, val, fn) => { const s = el('select'); opts.forEach(([v, l]) => s.append(el('option', { value: v, text: l }))); s.value = val; s.addEventListener('change', () => { fn(s.value); saveBoard(); renderRows(); }); return s; };
+    body.append(el('div', { class: 'dbtools' }, q, vseg,
+      mk([['all', 'all statuses'], ...statuses.map(s => [s, s.toLowerCase()])], c.filter, v => { c.filter = v; }),
+      mk([['any', 'any file state'], ['none', 'no file'], ['has', 'has a file']], c.file, v => { c.file = v; }),
+      mk([['title', 'sort: title'], ['author', 'sort: author'], ['status', 'sort: status'], ['date', 'sort: finished'], ['genre', 'sort: genre']], c.sort, v => { c.sort = v; })));
+    const area = el('div', { style: 'flex:1;min-height:0;overflow:auto' }); body.append(area);
+    q.addEventListener('input', () => { c.q = q.value; saveBoard(); renderRows(); });
+    function renderRows() {
+      const ql = (c.q || '').trim().toLowerCase();
+      const list = sortWorks(works.filter(w => (c.filter === 'all' || w.status === c.filter) && (c.file === 'any' || (c.file === 'none' ? fileState(w) === 'none' : fileState(w) !== 'none')) && (!ql || [w.title, (w.authors || []).join(' '), w.genre, w.format].some(x => x && String(x).toLowerCase().includes(ql)))), c.sort);
+      area.replaceChildren();
+      if (!list.length) { area.append(el('div', { class: 'bkempty', text: works.length ? 'No work matches.' : 'No works yet. Press "+ add work".' })); return; }
+      if (c.view === 'board') {
+        const cols = el('div', { class: 'kan' });
+        statuses.forEach(s => {
+          const items = list.filter(w => w.status === s), col = el('div', { class: 'bcol' }, el('h3', {}, s.toLowerCase(), el('span', { text: String(items.length) })));
+          items.slice(0, 60).forEach(w => col.append(el('div', { class: 'bcard', onclick: () => openWork(w) }, coverTile(w.cover, w.title), el('div', { style: 'min-width:0' }, el('div', { class: 'tt', text: w.title }), el('div', { class: 'au', text: (w.authors || []).join(', ') })))));
+          if (items.length > 60) col.append(el('div', { class: 'muted', text: '+' + (items.length - 60) + ' more, use the filters' }));
+          cols.append(col);
+        });
+        area.append(cols);
+      } else if (c.view === 'gallery') {
+        const g = el('div', { class: 'gal' });
+        list.forEach(w => g.append(el('div', { class: 'nc', onclick: () => openWork(w) }, coverTile(w.cover, w.title), el('div', { class: 'tt', text: w.title }), el('div', { class: 'lb', text: (w.status || '').toLowerCase() + ' - ' + FILE_LABEL[fileState(w)] }))));
+        area.append(g);
+      } else {
+        const t = el('table', { class: 'dbt' }), hd = el('tr');
+        ['', 'title', 'format', 'genre', 'status', 'finished', 'file'].forEach((h, i) => hd.append(el('th', { class: i === 2 || i === 3 || i === 5 ? 'hm' : '', text: h })));
+        t.append(hd);
+        list.forEach(w => {
+          const fs = fileState(w), r = el('tr', { class: 'r', onclick: () => openWork(w) });
+          r.append(el('td', {}, coverTile(w.cover, w.title)), el('td', {}, el('div', { class: 'tt', text: w.title }), el('div', { class: 'au', text: (w.authors || []).join(', ') })),
+            el('td', { class: 'hm', text: w.format || '' }), el('td', { class: 'hm', text: w.genre || '' }),
+            el('td', {}, el('span', { class: 'pill s-' + w.status, text: (w.status || '-').toLowerCase() })), el('td', { class: 'hm', text: (w.date || '').slice(0, 10) }),
+            el('td', {}, el('span', { class: 'pill f-' + fs, text: FILE_LABEL[fs] })));
+          t.append(r);
+        });
+        area.append(t);
+      }
+    }
+    renderRows();
+  },
+  shelf(b, body, afters) {
+    const c = b.cfg, h = boxHead(b); if (h) body.append(h);
+    let l = works.filter(w => c.source === 'all' || w.status === c.source);
+    if (c.genre) l = l.filter(w => (w.genre || '').toLowerCase() === c.genre.trim().toLowerCase());
+    l = sortWorks(l, c.sort === 'date' ? 'date' : c.sort).slice(0, clamp(c.limit || 80, 5, 400));
+    if (!l.length) { body.append(el('div', { class: 'bkempty', text: 'No works here yet.' })); return; }
+    const box = el('div', { class: 'shelf' }); body.append(box);
+    const PAL = ['#8c6f5a', '#6f7f8c', '#7d8a6a', '#a07a7a', '#8a7aa0', '#b09a6a', '#5f7f7a', '#9a6a5a', '#6a7a9a', '#8a8a72'];
+    const spec = w => {
+      const hs = hashOf(w.title), cov = c.style === 'covers';
+      if (cov) return { w: 66, h: 100, hs };
+      const lm = c.tint === 'gray' ? 24 + (hs % 48) : 0, bg = c.tint === 'gray' ? 'hsl(0,0%,' + lm + '%)' : PAL[hs % PAL.length];
+      const dark = c.tint === 'gray' ? lm < 52 : true;
+      return { w: 24 + (hs % 14), h: 108 + ((hs >> 3) % 34), bg, fg: dark ? '#f2f2f2' : '#161616', hs };
+    };
+    const draw = () => {
+      const W = Math.max(200, box.clientWidth - 12); box.replaceChildren();
+      let row = null, used = 0;
+      l.forEach(w => {
+        const s = spec(w), need = s.w + 3;
+        if (!row || used + need > W) { row = el('div', { class: 'srow' }); box.append(row); used = 0; }
+        used += need;
+        let it;
+        if (c.style === 'covers') { it = el('div', { class: 'scov', title: w.title, onclick: () => openWork(w) }); if (w.cover) { const im = new Image(); im.src = w.cover; im.alt = ''; im.onerror = () => { im.remove(); it.textContent = initialsOf(w.title); }; it.append(im); } else it.textContent = initialsOf(w.title); }
+        else { it = el('div', { class: 'spine', title: w.title + (w.authors[0] ? ' - ' + w.authors[0] : ''), onclick: () => openWork(w) }, el('span', { text: w.title })); it.style.background = s.bg; it.style.color = s.fg; }
+        it.style.width = s.w + 'px'; it.style.height = s.h + 'px';
+        row.append(it);
+      });
+    };
+    afters.push(() => { draw(); if (window.ResizeObserver) { let lw = box.clientWidth; const ro = new ResizeObserver(() => { if (Math.abs(box.clientWidth - lw) > 8) { lw = box.clientWidth; draw(); } }); ro.observe(box); shelfObs.push(ro); } });
+  },
+  image(b, body, afters) {
+    const c = b.cfg;
+    if (!c.has) { body.append(el('div', { class: 'bkempty', text: editing ? 'Use the gear to choose a picture.' : 'Empty image block.' })); return; }
+    const img = el('img', { class: 'bkimg', alt: '' }); img.style.objectFit = c.fit || 'cover'; body.append(img);
+    if (c.caption) body.parentElement ? 0 : 0;
+    afters.push(async () => {
+      let u = imgUrls.get(b.id);
+      if (!u) { try { const blob = await dbGet('meta', 'bimg:' + b.id); if (blob) { u = URL.createObjectURL(blob instanceof Blob ? blob : new Blob([blob])); imgUrls.set(b.id, u); } } catch (e) {} }
+      if (u) img.src = u;
+      if (c.caption) { const cap = el('div', { class: 'bkimgc', text: c.caption }); img.parentElement.parentElement.append(cap); }
+    });
+  },
+  note(b, body) {
+    const c = b.cfg;
+    if (c.title) body.append(el('div', { class: 'k', text: c.title }));
+    body.append(el('div', { class: (c.big ? 'big' : 'tx'), text: c.text || '' }));
+  }
+};
+
+/* ---- the board itself ---- */
+function blockNode(b, i, afters) {
+  const d = el('div', { class: 'bk bk-' + b.type + (editing ? ' bke' : ''), 'data-id': b.id }), body = el('div', { class: 'bkb' });
+  d.style.setProperty('--w', b.w); d.style.setProperty('--h', b.h);
+  d.append(body);
+  try { BR[b.type](b, body, afters); } catch (e) { body.append(el('div', { class: 'bkempty', text: 'This block could not be drawn.' })); }
+  if (editing) {
+    const ic = p => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.innerHTML = p; return s; };
+    const mkb = (title, path, fn, cls) => { const x = el('button', { title, 'aria-label': title, class: cls || '', onclick: ev => { ev.stopPropagation(); fn(ev); } }); x.append(ic(path)); return x; };
+    const bar = el('div', { class: 'bkt' });
+    const grip = mkb('Drag to move', '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>', () => {}, 'grip');
+    grip.draggable = true;
+    grip.addEventListener('dragstart', ev => { bkDrag = b.id; try { ev.dataTransfer.setData('text/plain', b.id); ev.dataTransfer.setDragImage(d, 20, 20); } catch (x) {} });
+    grip.addEventListener('dragend', () => { bkDrag = null; document.querySelectorAll('.bk.dragover').forEach(n => n.classList.remove('dragover')); });
+    d.addEventListener('dragover', ev => { if (bkDrag && bkDrag !== b.id) { ev.preventDefault(); d.classList.add('dragover'); } });
+    d.addEventListener('dragleave', () => d.classList.remove('dragover'));
+    d.addEventListener('drop', ev => { if (!bkDrag || bkDrag === b.id) return; ev.preventDefault(); moveBlock(bkDrag, b.id); bkDrag = null; });
+    let armT = 0;
+    const del = mkb('Remove block', '<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>', () => {
+      if (!del.classList.contains('arm')) { del.classList.add('arm'); armT = setTimeout(() => del.classList.remove('arm'), 2500); return; }
+      clearTimeout(armT); removeBlock(b.id);
+    });
+    bar.append(grip, mkb('Move earlier', '<path d="M15 6l-6 6 6 6"/>', () => shiftBlock(b.id, -1)), mkb('Move later', '<path d="M9 6l6 6-6 6"/>', () => shiftBlock(b.id, 1)), mkb('Settings', '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>', () => openBlockSettings(b)), del);
+    d.append(bar);
+    const rs = el('div', { class: 'bkr', title: 'Drag to resize' });
+    rs.addEventListener('pointerdown', ev => {
+      ev.preventDefault(); ev.stopPropagation(); rs.setPointerCapture(ev.pointerId);
+      const gr = $('#bgrid').getBoundingClientRect(), colW = (gr.width - 11 * BGAP) / 12, r0 = d.getBoundingClientRect(), sx = ev.clientX, sy = ev.clientY;
+      const mv = e2 => { b.w = clamp(Math.round((r0.width + e2.clientX - sx + BGAP) / (colW + BGAP)), 1, 12); b.h = clamp(Math.round((r0.height + e2.clientY - sy + BGAP) / (BROW + BGAP)), 2, 60); d.style.setProperty('--w', b.w); d.style.setProperty('--h', b.h); };
+      const up = () => { rs.removeEventListener('pointermove', mv); rs.removeEventListener('pointerup', up); rs.removeEventListener('pointercancel', up); saveBoard(); renderLib(); };
+      rs.addEventListener('pointermove', mv); rs.addEventListener('pointerup', up); rs.addEventListener('pointercancel', up);
+    });
+    d.append(rs);
+  }
+  return d;
+}
+function moveBlock(id, beforeId) {
+  const a = board.blocks, from = a.findIndex(x => x.id === id); if (from < 0) return;
+  const [it] = a.splice(from, 1); let to = a.findIndex(x => x.id === beforeId); if (to < 0) to = a.length;
+  a.splice(to, 0, it); saveBoard(); renderLib();
+}
+function shiftBlock(id, dir) {
+  const a = board.blocks, i = a.findIndex(x => x.id === id), j = i + dir; if (i < 0 || j < 0 || j >= a.length) return;
+  [a[i], a[j]] = [a[j], a[i]]; saveBoard(); renderLib();
+}
+async function removeBlock(id) {
+  const b = board.blocks.find(x => x.id === id); if (!b) return;
+  board.blocks = board.blocks.filter(x => x.id !== id);
+  if (b.type === 'image') { const u = imgUrls.get(id); if (u) { try { URL.revokeObjectURL(u); } catch (e) {} imgUrls.delete(id); } try { await dbDel('meta', 'bimg:' + id); } catch (e) {} }
+  saveBoard(); renderLib();
+}
+function renderTools() {
+  const t = $('#btools'); t.replaceChildren();
+  if (editing) t.append(el('span', { class: 'muted', text: 'Drag the dots to move a block, the round handle to resize it.' }), el('button', { class: 'lbtn', text: '+ add block', onclick: () => { $('#bkAddM').hidden = false; } }), el('button', { class: 'lbtn', text: 'reset layout', onclick: () => { if (confirm('Go back to the original layout? Your images and notes will be removed from the board.')) { board = defaultBoard(); saveBoard(); renderLib(); } } }), el('button', { class: 'lbtn primary', text: 'done', onclick: () => { editing = false; renderLib(); } }));
+  else t.append(el('button', { class: 'lbtn', text: 'edit board', onclick: () => { editing = true; renderLib(); } }));
+}
+async function renderLib() {
+  if (tab !== 'library') return;
+  if (!board) await loadBoard();
+  try { fileKeys = new Set(await dbKeys('files')); } catch (e) {}
+  shelfObs.splice(0).forEach(o => { try { o.disconnect(); } catch (e) {} });
+  renderTools();
+  const g = $('#bgrid'), afters = []; g.replaceChildren();
+  board.blocks.forEach((b, i) => g.append(blockNode(b, i, afters)));
+  if (!board.blocks.length) g.append(el('div', { class: 'bkempty', style: 'grid-column:1/-1;grid-row:span 4', text: 'The board is empty. Press "edit board" and add a block.' }));
+  afters.forEach(f => { try { f(); } catch (e) {} });
+}
+
+/* adding blocks and their settings */
+function buildAddMenu() {
+  const box = $('#bkAddList'); box.replaceChildren();
+  Object.entries(BT).forEach(([type, t]) => box.append(el('button', { class: 'bkopt', onclick: () => addBlock(type) }, el('b', { text: t.name }), el('span', { text: t.desc }))));
+}
+function addBlock(type) {
+  const t = BT[type], b = { id: uid(), type, w: t.w, h: t.h, cfg: JSON.parse(JSON.stringify(t.cfg)) };
+  board.blocks.push(b); saveBoard(); $('#bkAddM').hidden = true; editing = true; renderLib();
+  setTimeout(() => { const n = document.querySelector('.bk[data-id="' + b.id + '"]'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (type === 'image') openBlockSettings(b); }, 60);
+}
+let bkOpen = null;
+function openBlockSettings(b) {
+  bkOpen = b; const t = BT[b.type], box = $('#bkmFields'); box.replaceChildren();
+  $('#bkmTitle').textContent = t.name;
+  const row = (label, input) => box.append(el('div', { class: 'oh' }, el('span', { text: label }), input));
+  const num = (key, min, max, get, set) => { const i = el('input', { type: 'number', min: String(min), max: String(max), value: String(get()), style: 'width:80px' }); i.addEventListener('change', () => { set(clamp(parseInt(i.value, 10) || min, min, max)); saveBoard(); renderLib(); }); return i; };
+  t.fields.forEach(f => {
+    const v = b.cfg[f.k];
+    if (f.t === 'select') { const s = el('select'); f.o.forEach(([val, l]) => s.append(el('option', { value: val, text: l }))); s.value = v; s.addEventListener('change', () => { b.cfg[f.k] = s.value; saveBoard(); renderLib(); }); row(f.l, s); }
+    else if (f.t === 'number') row(f.l, num(f.k, f.min, f.max, () => v, x => { b.cfg[f.k] = x; }));
+    else if (f.t === 'check') { const c = el('input', { type: 'checkbox' }); c.checked = !!v; c.addEventListener('change', () => { b.cfg[f.k] = c.checked; saveBoard(); renderLib(); }); row(f.l, c); }
+    else if (f.t === 'area') { const a = el('textarea', { rows: '5', style: 'width:100%' }); a.value = v || ''; a.addEventListener('input', () => { b.cfg[f.k] = a.value; saveBoard(); clearTimeout(a._t); a._t = setTimeout(renderLib, 400); }); box.append(el('div', { class: 'osec', style: 'padding:0' }, el('span', { class: 'muted', text: f.l }), a)); }
+    else if (f.t === 'file') { const bt = el('button', { class: 'sm', text: b.cfg.has ? 'change' : 'choose', onclick: () => $('#bkImgIn').click() }); row(f.l, bt); }
+    else { const i = el('input', { type: 'text', value: v || '', placeholder: f.ph || '', style: 'max-width:220px' }); i.addEventListener('change', () => { b.cfg[f.k] = i.value; saveBoard(); renderLib(); }); row(f.l, i); }
+  });
+  row('Width (columns, 1 to 12)', num('w', 1, 12, () => b.w, x => { b.w = x; }));
+  row('Height (rows)', num('h', 2, 60, () => b.h, x => { b.h = x; }));
+  $('#bkm').hidden = false;
+}
+$('#bkmX').addEventListener('click', () => { $('#bkm').hidden = true; bkOpen = null; });
+$('#bkAddX').addEventListener('click', () => { $('#bkAddM').hidden = true; });
+$('#bkImgIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; const b = bkOpen; if (!f || !b) return;
+  try {
+    const blob = await shrinkImage(f, 1600); await dbPut('meta', blob, 'bimg:' + b.id);
+    const old = imgUrls.get(b.id); if (old) { try { URL.revokeObjectURL(old); } catch (x) {} imgUrls.delete(b.id); }
+    b.cfg.has = true; saveBoard(); openBlockSettings(b); renderLib();
+  } catch (err) { toast('Could not read that image'); }
+});
+buildAddMenu();
+
+/* log reading done away from the app (paper books) */
+function openLog() {
+  const sel = $('#lgWork'); sel.replaceChildren();
+  if (!works.length) { toast('Add the book to your works first'); return; }
+  const rank = { Reading: 0, 'Plan to read': 1, Completed: 2 };
+  [...works].sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3) || a.title.localeCompare(b.title)).forEach(w => sel.append(el('option', { value: w.id, text: w.title + (w.authors[0] ? ' - ' + w.authors[0] : '') })));
+  $('#lgMin').value = 30; $('#lgPages').value = ''; $('#lgDate').value = today(); $('#lgDone').checked = false;
+  $('#lg').hidden = false;
+}
+$('#lgX').addEventListener('click', () => { $('#lg').hidden = true; });
+$('#lgSave').addEventListener('click', async () => {
+  const w = works.find(x => x.id === $('#lgWork').value), min = parseInt($('#lgMin').value, 10) || 0, pg = parseInt($('#lgPages').value, 10) || 0, day = $('#lgDate').value || today();
+  if (!w || min < 1) { toast('Put the minutes you read'); return; }
+  const d = stats.days[day] || (stats.days[day] = { sec: 0, pages: 0 });
+  d.sec += min * 60; d.pages += pg;
+  try { await dbPut('meta', stats, 'stats'); } catch (e) {}
+  let logs = { items: [] }; try { logs = (await dbGet('meta', 'readlogs')) || logs; } catch (e) {}
+  logs.items = (logs.items || []).concat([{ day, workId: w.id, min, pages: pg, at: Date.now() }]).slice(-2000);
+  try { await dbPut('meta', logs, 'readlogs'); } catch (e) {}
+  const done = $('#lgDone').checked;
+  if ((done || w.status === 'Plan to read') && gs()) { w.status = done ? 'Completed' : 'Reading'; if (done) w.date = day; try { await gs().saveWork(w); } catch (e) {} }
+  $('#lg').hidden = true; renderLibrary(); toast('Added ' + min + ' min to ' + day);
+});
+
 /* ---------- works editor (your own catalogue, replaces the Notion database) ---------- */
 let wkState = null;
 const FORMATS = ['Novel', 'Manga', 'Comic', 'Short stories', 'Non-fiction', 'Essay', 'Poetry', 'Other'];
@@ -4311,7 +4988,9 @@ function openWork(w, linkEd) {
   $('#wkCover').value = (w && w.cover) || '';
   $('#wkDel').hidden = !w;
   $('#wkSave').disabled = !$('#wkTitle').value.trim();
+  $('#wkIsbn').value = ''; $('#wkIsbnMsg').textContent = '';
   $('#wk').hidden = false;
+  refreshWkFile();
 }
 $('#wkTitle').addEventListener('input', () => { $('#wkSave').disabled = !$('#wkTitle').value.trim(); });
 $('#wkX').addEventListener('click', () => { $('#wk').hidden = true; wkState = null; });
@@ -4344,6 +5023,83 @@ $('#wkDel').addEventListener('click', async () => {
   renderLibrary();
 });
 $('#pickNew').addEventListener('click', () => openWork(null, true));
+/* ---------- ISBN lookup (needs internet only at that moment) ---------- */
+async function isbnLookup(raw) {
+  const isbn = String(raw || '').replace(/[^0-9Xx]/g, '').toUpperCase();
+  if (isbn.length !== 10 && isbn.length !== 13) throw new Error('That is not an ISBN');
+  let info = null;
+  try {
+    const r = await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:' + isbn), j = await r.json(), v = j.items && j.items[0] && j.items[0].volumeInfo;
+    if (v) info = { title: [v.title, v.subtitle].filter(Boolean).join(': '), authors: v.authors || [], cats: v.categories || [], pages: v.pageCount || 0, thumb: ((v.imageLinks && (v.imageLinks.thumbnail || v.imageLinks.smallThumbnail)) || '').replace(/^http:/, 'https:'), src: 'Google Books' };
+  } catch (e) {}
+  if (!info) {
+    try {
+      const r = await fetch('https://openlibrary.org/api/books?bibkeys=ISBN:' + isbn + '&format=json&jscmd=data'), j = await r.json(), v = j['ISBN:' + isbn];
+      if (v) info = { title: v.title || '', authors: (v.authors || []).map(a => a.name), cats: (v.subjects || []).slice(0, 3).map(s => s.name), pages: v.number_of_pages || 0, thumb: (v.cover && (v.cover.large || v.cover.medium)) || '', src: 'Open Library' };
+    } catch (e) {}
+  }
+  if (!info) throw new Error('Not found, or you are offline');
+  let cover = '';
+  try { const r = await fetch('https://covers.openlibrary.org/b/isbn/' + isbn + '-L.jpg?default=false'); if (r.ok) cover = 'https://covers.openlibrary.org/b/isbn/' + isbn + '-L.jpg'; } catch (e) {}
+  info.cover = cover || info.thumb;
+  const c0 = info.cats[0] || '', parts = c0.split(/\s*\/\s*/).filter(p => p && !/^general$/i.test(p)), all = info.cats.join(' ');
+  info.genre = parts.length > 1 ? parts[parts.length - 1] : (parts[0] || '');
+  info.format = /manga/i.test(all) ? 'Manga' : /comic|graphic/i.test(all) ? 'Comic' : /poetry/i.test(all) ? 'Poetry' : /short stories/i.test(all) ? 'Short stories' : /essay/i.test(all) ? 'Essay'
+    : /fiction|novel|literary/i.test(all) ? (info.pages && info.pages <= 150 ? 'Novella' : 'Novel') : (all ? 'Non-fiction' : 'Novel');
+  return info;
+}
+$('#wkLookup').addEventListener('click', async () => {
+  const b = $('#wkLookup'), msg = $('#wkIsbnMsg'); b.disabled = true; msg.textContent = 'Looking...';
+  try {
+    const i = await isbnLookup($('#wkIsbn').value);
+    $('#wkTitle').value = i.title; $('#wkAuthors').value = i.authors.join(', '); $('#wkGenre').value = i.genre; $('#wkCover').value = i.cover;
+    if (![...$('#wkFormat').options].some(o => o.value === i.format)) $('#wkFormat').append(el('option', { value: i.format, text: i.format }));
+    $('#wkFormat').value = i.format; $('#wkSave').disabled = !$('#wkTitle').value.trim();
+    msg.textContent = 'Filled from ' + i.src + '. Check it before saving.';
+  } catch (e) { msg.textContent = e.message || 'Lookup failed'; }
+  b.disabled = false;
+});
+$('#wkIsbn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#wkLookup').click(); } });
+
+/* ---------- the file of a work: attach, download, remove from the editor ---------- */
+const wkBooks = w => books.filter(b => b.workId === w.id && !b.parent);
+async function refreshWkFile() {
+  const w = wkState && wkState.w, sec = $('#wkFileSec');
+  sec.hidden = !w; if (!w) return;
+  try { fileKeys = new Set(await dbKeys('files')); } catch (e) {}
+  const fs = fileState(w), bs = wkBooks(w);
+  $('#wkFileTxt').textContent = 'File: ' + FILE_LABEL[fs];
+  $('#wkOpen').hidden = !bs.length || fs === 'cloud' && !bs.length;
+  $('#wkDl').hidden = fs !== 'cloud' || bs.every(b => b.isSeries);
+  $('#wkAttach').hidden = fs !== 'none';
+  $('#wkRm').hidden = fs === 'none';
+}
+$('#wkAttach').addEventListener('click', () => $('#wkFileIn').click());
+$('#wkFileIn').addEventListener('change', async e => {
+  const f = [...e.target.files]; e.target.value = '';
+  const w = wkState && wkState.w; if (!f.length || !w) return;
+  const before = new Set(books.map(b => b.id));
+  await addFiles(f);
+  for (const b of books.filter(b => !before.has(b.id) && !b.parent)) { b.workId = w.id; try { await dbPut('books', b); } catch (x) {} }
+  await refreshWkFile(); renderLibrary();
+});
+$('#wkOpen').addEventListener('click', () => { const w = wkState && wkState.w, b = w && wkBooks(w)[0]; if (!b) return; $('#wk').hidden = true; wkState = null; setTab('read'); openBook(b); });
+$('#wkDl').addEventListener('click', async () => {
+  const w = wkState && wkState.w; if (!w) return;
+  const t = $('#wkFileTxt'); t.textContent = 'Downloading...';
+  try { for (const b of wkBooks(w)) for (const k of [b.fileId || b.id, b.id + ':epub']) { try { await dbGet('files', k); } catch (x) {} } } catch (e) {}
+  await refreshWkFile(); renderLibrary();
+});
+$('#wkRm').addEventListener('click', async () => {
+  const w = wkState && wkState.w; if (!w) return;
+  const b = $('#wkRm');
+  if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'sure?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = 'remove file'; }, 3000); return; }
+  b.classList.remove('arm'); b.textContent = 'remove file';
+  for (const x of wkBooks(w)) await deleteWork(x);
+  await refreshWkFile(); renderLibrary(); toast('File removed. The work stays in your library.');
+});
+const __rl = renderLibrary; renderLibrary = function () { __rl.apply(this, arguments); if (tab === 'library') renderLib(); };
+
 $('#eWorkEdit').addEventListener('click', () => { const w = edWork(); if (w) openWork(w, true); });
 (async function init() {
   if (window.GS && GS.enabled) {
@@ -4377,7 +5133,9 @@ $('#eWorkEdit').addEventListener('click', () => { const w = edWork(); if (w) ope
     const n = await autoLinkAll(false);
     if (n) toast('Linked ' + n + (n === 1 ? ' book' : ' books') + ' to your Books database');
   } catch (e) {}
+  await loadAppearance(); await loadPlanDoc(); await loadBoard();
   showView('library');
+  setTab(settings.start || 'read');
   renderLibrary();
 })();
 })();
