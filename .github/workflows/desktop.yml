@@ -1,0 +1,38 @@
+name: Build Grace for Windows
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Copy the web app into the desktop app
+        run: |
+          mkdir -p desktop/app/vendor/pdfjs
+          cp grace.html habit.html grace-core.js config.js manifest.webmanifest reads.json desktop/app/ 2>/dev/null || true
+          cp -r icons desktop/app/icons
+      - name: Install tools and bundle the libraries (works without internet)
+        working-directory: desktop
+        run: |
+          npm install
+          npm install --no-save pdfjs-dist@3.11.174 @supabase/supabase-js@2
+          cp node_modules/pdfjs-dist/build/pdf.min.js node_modules/pdfjs-dist/build/pdf.worker.min.js app/vendor/pdfjs/
+          cp -r node_modules/pdfjs-dist/cmaps app/vendor/pdfjs/cmaps
+          cp node_modules/@supabase/supabase-js/dist/umd/supabase.js app/vendor/supabase.js
+          sed -i "s#https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/#vendor/pdfjs/#g" app/grace.html
+          sed -i "s#https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js#vendor/supabase.js#g" app/grace-core.js
+          grep -c "vendor/pdfjs/" app/grace.html
+          grep -c "vendor/supabase.js" app/grace-core.js
+      - name: Build the installer
+        working-directory: desktop
+        run: npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Grace-Windows-installer
+          path: desktop/dist/*.exe
