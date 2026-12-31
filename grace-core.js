@@ -51,11 +51,19 @@
     } catch (e) { setStatus('offline'); }
     return user();
   }
-  const user = () => session && session.user ? { id: session.user.id, email: session.user.email } : null;
+  const user = () => {
+    if (!(session && session.user)) return null;
+    const u = session.user, m = u.user_metadata || {};
+    return { id: u.id, email: u.email, name: m.full_name || m.name || '', avatar: m.avatar_url || m.picture || '' };
+  };
   async function signIn(email, password) {
     const { data, error } = await sb.auth.signInWithPassword({ email, password });
     if (error) throw error;
     return data;
+  }
+  async function signInGoogle() {
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+    if (error) throw error;
   }
   async function signUp(email, password) {
     const { data, error } = await sb.auth.signUp({ email, password });
@@ -63,6 +71,116 @@
     return { needsConfirm: !(data && data.session) };
   }
   async function signOut() { try { await sb.auth.signOut(); } catch (e) {} session = null; outbox = null; setStatus('off'); authCbs.forEach(f => f(null)); }
+
+
+  /* ---------- Google Drive: where the big files (PDF / EPUB) live; the rest stays in the account ---------- */
+  const DRIVE_CLIENT = cfg.driveClientId || '';
+  const DRV = 'https://www.googleapis.com/drive/v3', DUP = 'https://www.googleapis.com/upload/drive/v3';
+  let gtok = null, gexp = 0, driveAuthFail = false;
+  const driveEnabled = () => !!DRIVE_CLIENT;
+  const driveOn = () => driveEnabled() && !!uid() && ls.get('grace-drive:' + uid()) === '1';
+  const driveName = (store, key) => path(store, key).replace(/\//g, '_');
+  const toDrive = (store, v) => driveOn() && store === 'files' && isBin(v);
+  async function loadGis() {
+    if (window.google && google.accounts && google.accounts.oauth2) return;
+    await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.onload = res; s.onerror = () => rej(new Error('google lib')); document.head.append(s); });
+  }
+  async function driveToken(interactive) {
+    if (gtok && Date.now() < gexp - 60000) return gtok;
+    await loadGis();
+    return new Promise((res, rej) => {
+      const u = session && session.user;
+      const c = google.accounts.oauth2.initTokenClient({
+        client_id: DRIVE_CLIENT, scope: 'https://www.googleapis.com/auth/drive.file', login_hint: (u && u.email) || undefined,
+        callback: r => { if (r.error) return rej(new Error('drive auth: ' + r.error)); gtok = r.access_token; gexp = Date.now() + (r.expires_in || 3600) * 1000; driveAuthFail = false; res(gtok); },
+        error_callback: e => rej(new Error('drive auth: ' + ((e && e.type) || 'failed')))
+      });
+      c.requestAccessToken({ prompt: interactive ? '' : 'none' });
+    });
+  }
+  async function dfetch(url, opt, interactive) {
+    const t = await driveToken(interactive);
+    const r = await fetch(url, Object.assign({}, opt, { headers: Object.assign({ Authorization: 'Bearer ' + t }, (opt && opt.headers) || {}) }));
+    if (r.status === 401) { gtok = null; throw new Error('drive auth'); }
+    return r;
+  }
+  async function driveFolder() {
+    const k = 'grace-drive-folder:' + uid(), c = ls.get(k, '');
+    if (c) return c;
+    const q = encodeURIComponent("name='Grace' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+    let r = await dfetch(DRV + '/files?q=' + q + '&fields=files(id)&spaces=drive');
+    if (!r.ok) throw new Error('drive list');
+    const d = await r.json();
+    let id = d.files && d.files[0] && d.files[0].id;
+    if (!id) {
+      r = await dfetch(DRV + '/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Grace', mimeType: 'application/vnd.google-apps.folder' }) });
+      if (!r.ok) throw new Error('drive folder');
+      id = (await r.json()).id;
+    }
+    ls.set(k, id); return id;
+  }
+  async function driveFind(name) {
+    const f = await driveFolder();
+    const q = encodeURIComponent("name='" + name.replace(/'/g, "\\'") + "' and '" + f + "' in parents and trashed=false");
+    const r = await dfetch(DRV + '/files?q=' + q + '&fields=files(id,size)');
+    if (!r.ok) throw new Error('drive find');
+    const d = await r.json();
+    return (d.files && d.files[0]) || null;
+  }
+  async function driveUpload(name, blob) {
+    const ex = await driveFind(name), f = await driveFolder();
+    const meta = ex ? {} : { name, parents: [f] };
+    const url = ex ? DUP + '/files/' + ex.id + '?uploadType=resumable' : DUP + '/files?uploadType=resumable';
+    const init = await dfetch(url, { method: ex ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': blob.type || 'application/octet-stream' }, body: JSON.stringify(meta) });
+    if (!init.ok) throw new Error('drive upload start');
+    const loc = init.headers.get('Location');
+    if (!loc) throw new Error('drive upload url');
+    const up = await fetch(loc, { method: 'PUT', body: blob });
+    if (!up.ok) throw new Error('drive upload');
+  }
+  async function driveGet(name) {
+    const f = await driveFind(name);
+    if (!f) return null;
+    const r = await dfetch(DRV + '/files/' + f.id + '?alt=media');
+    return r.ok ? await r.blob() : null;
+  }
+  async function driveDelete(name) {
+    const f = await driveFind(name);
+    if (f) await dfetch(DRV + '/files/' + f.id, { method: 'DELETE' });
+  }
+  // button in Settings: asks Google for permission (needs a click)
+  async function driveConnect() {
+    await driveToken(true);
+    ls.set('grace-drive:' + uid(), '1'); driveAuthFail = false;
+    await driveFolder();
+    setStatus(pending() ? 'syncing' : 'idle'); later(200);
+  }
+  function driveDisconnect() { ls.set('grace-drive:' + uid(), ''); gtok = null; }
+  // files that are still in the account's own storage (before Drive), moved one by one; can be stopped and continued
+  async function driveRemaining() {
+    if (!sb || !uid()) return 0;
+    const { count } = await sb.from('records').select('key', { count: 'exact', head: true }).eq('store', 'files').eq('deleted', false).eq('data->>blob', 'true').is('data->drive', null);
+    return count || 0;
+  }
+  async function driveMigrate(onProg) {
+    const { data, error } = await sb.from('records').select('key,data').eq('store', 'files').eq('deleted', false).eq('data->>blob', 'true').is('data->drive', null);
+    if (error) throw error;
+    let n = 0; const tot = data.length;
+    for (const row of data) {
+      onProg && onProg(n, tot);
+      let blob = null;
+      try { const v = await host.read('files', row.key); if (isBin(v)) blob = v instanceof Blob ? v : new Blob([v]); } catch (e) {}
+      let fromCloud = false;
+      if (!blob) { const d = await sb.storage.from(BUCKET).download(path('files', row.key)); if (d.error || !d.data) continue; blob = d.data; fromCloud = true; }
+      await driveUpload(driveName('files', row.key), blob);
+      const r = await sb.from('records').update({ data: { blob: true, size: blob.size, drive: true }, updated_at: new Date().toISOString() }).eq('store', 'files').eq('key', row.key);
+      if (r.error) throw r.error;
+      try { await sb.storage.from(BUCKET).remove([path('files', row.key)]); } catch (e) {}
+      n++;
+    }
+    onProg && onProg(n, tot);
+    return n;
+  }
 
   /* ---------- sending ---------- */
   function push(store, key, value) {
@@ -87,6 +205,7 @@
         const [op, store, key, ts] = outbox[k];
         try {
           if (op === 'del') {
+            if (store === 'files' && driveOn()) { try { await driveDelete(driveName(store, key)); } catch (e) { if (/^drive auth/.test(e.message)) { driveAuthFail = true; throw e; } } }
             await sb.storage.from(BUCKET).remove([path(store, key)]);
             const r = await sb.from('records').upsert({ user_id: uid(), store, key, data: null, deleted: true, updated_at: new Date(ts).toISOString() }, { onConflict: 'user_id,store,key' });
             if (r.error) throw r.error;
@@ -95,9 +214,11 @@
             if (v === undefined || v === null) { delete outbox[k]; continue; }
             if (isBin(v)) {
               const body = v instanceof Blob ? v : new Blob([v]);
-              const u = await sb.storage.from(BUCKET).upload(path(store, key), body, { upsert: true, contentType: body.type || 'application/octet-stream' });
-              if (u.error) throw u.error;
-              const r = await sb.from('records').upsert({ user_id: uid(), store, key, data: { blob: true, size: body.size }, deleted: false, updated_at: new Date(ts).toISOString() }, { onConflict: 'user_id,store,key' });
+              const dr = toDrive(store, v);
+              if (dr && driveAuthFail) continue;   // waiting for the person to reconnect Drive
+              if (dr) await driveUpload(driveName(store, key), body);
+              else { const u = await sb.storage.from(BUCKET).upload(path(store, key), body, { upsert: true, contentType: body.type || 'application/octet-stream' }); if (u.error) throw u.error; }
+              const r = await sb.from('records').upsert({ user_id: uid(), store, key, data: dr ? { blob: true, size: body.size, drive: true } : { blob: true, size: body.size }, deleted: false, updated_at: new Date(ts).toISOString() }, { onConflict: 'user_id,store,key' });
               if (r.error) throw r.error;
             } else {
               const r = await sb.from('records').upsert({ user_id: uid(), store, key, data: v, deleted: false, updated_at: new Date(v._ts || ts).toISOString() }, { onConflict: 'user_id,store,key' });
@@ -106,9 +227,10 @@
           }
           if (outbox[k] && outbox[k][3] === ts) delete outbox[k];   // not changed again while it was being sent
           saveOut(); setStatus(pending() ? 'syncing' : 'idle');
-        } catch (e) { failed = true; }
+        } catch (e) { failed = true; if (/^drive auth/.test((e && e.message) || '')) driveAuthFail = true; }
       }
     } finally { flushing = false; }
+    if (driveAuthFail && driveOn()) { setStatus('drive'); return; }
     if (failed) { setStatus(navigator.onLine ? 'error' : 'offline'); later(30000); }
     else setStatus(pending() ? 'syncing' : 'idle');
   }
@@ -145,6 +267,9 @@
   async function fetchFile(store, key) {
     if (!uid() || !sb || !navigator.onLine) return null;
     try {
+      if (store === 'files' && driveOn()) {
+        try { const b = await driveGet(driveName(store, key)); if (b) return b; } catch (e) { if (/^drive auth/.test(e.message)) { driveAuthFail = true; setStatus('drive'); } }
+      }
       const { data, error } = await sb.storage.from(BUCKET).download(path(store, key));
       if (error || !data) return null;
       return data;   // Blob
@@ -244,7 +369,7 @@
       }
     }
   };
-  window.GS = { enabled, stamp, raw: { get: rawGet, put: rawPut, del: rawDel }, defaultHost, init, user, signIn, signUp, signOut, push, remove, flush, pull, sync, fetchFile, listWorks, saveWork, saveWorks, deleteWork,
+  window.GS = { enabled, stamp, raw: { get: rawGet, put: rawPut, del: rawDel }, defaultHost, init, user, signIn, signInGoogle, signUp, signOut, drive: { enabled: driveEnabled, on: driveOn, connect: driveConnect, disconnect: driveDisconnect, remaining: driveRemaining, migrate: driveMigrate }, push, remove, flush, pull, sync, fetchFile, listWorks, saveWork, saveWorks, deleteWork,
     host: patch => { host = Object.assign({}, defaultHost, host || {}, patch || {}); return host; },
     onAuth: f => authCbs.push(f), onStatus: f => statusCbs.push(f), status: () => status, pending, bind: h => { host = h; } };
 })();

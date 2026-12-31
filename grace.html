@@ -50,7 +50,7 @@ button.primary:hover{background:#fff}
 .iconbtn svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #addBtn{width:34px;height:34px;padding:0;border-radius:50%;font-size:20px;font-weight:500;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 button.on{background:var(--accent-hi);color:#191919}
-input[type=text],input[type=number],input:not([type]),textarea{background:var(--card2);color:var(--text);border:0;border-radius:var(--r-btn);padding:6px 14px;outline:none}
+input[type=text],input[type=number],input[type=email],input[type=password],input:not([type]),textarea{background:var(--card2);color:var(--text);border:0;border-radius:var(--r-btn);padding:6px 14px;outline:none}
 input:focus,textarea:focus{background:var(--card3)}
 input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:34px;height:20px;border-radius:999px;background:#3a3a3a;position:relative;cursor:pointer;margin:0;transition:background .15s;outline:none}
 input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#9a9a9a;transition:transform .15s,background .15s}
@@ -134,8 +134,26 @@ button.sm{padding:3px 12px;font-size:11px}
 #backup button.sm:hover:not(:disabled){background:#4a4a4a}
 #backup button.sm:disabled{opacity:.5}
 #accSec[hidden]+#grpSec{border-top:0;padding-top:4px}
-#auth .box{width:min(360px,92vw)}#auth input{width:100%}
-#authSwap{margin-left:8px}
+#auth .box{width:min(380px,92vw);gap:12px;padding:28px 26px 22px}
+#auth .mhead{justify-content:center;font-size:22px;margin-bottom:0}
+#auth .mhead b{font-size:22px;font-weight:600}
+#auth #authMsg{text-align:center;font-size:12px;margin:-4px 0 4px}
+#auth input{width:100%;height:42px;border-radius:999px;padding:0 18px;font-size:13px}
+#auth input::placeholder{color:#7d7d7d}
+#auth button.wide{width:100%;height:42px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:13px}
+#authGoogle{background:#e8e8e8;color:#191919;font-weight:500}
+#authGoogle:hover{background:#fff}
+#authGoogle svg{width:16px;height:16px;flex:none}
+#auth .or{display:flex;align-items:center;gap:12px;color:#6f6f6f;font-size:11px;text-transform:lowercase}
+#auth .or::before,#auth .or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.08)}
+#auth .alt{display:flex;justify-content:center;margin-top:2px}
+#auth #authSwap{background:none;color:var(--muted);padding:4px 8px}
+#auth #authSwap:hover{color:var(--text)}
+.who{display:flex;align-items:center;gap:12px}
+.who h1{margin:0}
+#avBtn{text-transform:none;width:36px;height:36px;padding:0;border-radius:50%;overflow:hidden;background:var(--card2);color:var(--text);font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+#avBtn:hover{background:var(--card3)}
+#avBtn img{width:100%;height:100%;object-fit:cover;display:block}
 a.iconbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 button.plus{width:28px;padding:3px 0;font-size:15px;line-height:1;text-align:center}
 .lchips{display:flex;gap:6px;flex-wrap:wrap}
@@ -351,7 +369,7 @@ body.hasnotch #toast{bottom:62px}
 <div id="app">
   <section id="library">
     <header class="lhead">
-      <h1>Grace</h1>
+      <div class="who"><button id="avBtn" aria-label="Account" title="Account" hidden></button><h1 id="whoName">Grace</h1></div>
       <div class="stats"><span class="chips" id="chips"></span></div>
       <div class="lright"><button id="backupBtn" class="iconbtn tip" data-tip="backup" aria-label="Backup: export or import your progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></button><a id="habitBtn" class="iconbtn tip" data-tip="habit" href="habit.html" aria-label="Reading habit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></a><button id="settingsBtn" class="iconbtn tip" data-tip="settings" aria-label="Library settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
         <input id="filter" type="text" placeholder="search...">
@@ -457,9 +475,12 @@ body.hasnotch #toast{bottom:62px}
       <form class="box" id="authForm" autocomplete="on">
         <div class="mhead"><b>Grace</b></div>
         <div class="muted" id="authMsg">Sign in to read on all your devices.</div>
+        <button type="button" class="wide" id="authGoogle"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.5 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.8V6.5H1.4a12 12 0 0 0 0 11z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.5l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>continue with google</button>
+        <div class="or">or</div>
         <input id="authMail" type="email" placeholder="email" autocomplete="email" required>
         <input id="authPass" type="password" placeholder="password (6+ characters)" autocomplete="current-password" minlength="6" required>
-        <div class="osec foot"><button class="primary" id="authGo" type="submit">Sign in</button><button type="button" id="authSwap" class="sm">create an account</button></div>
+        <button class="primary wide" id="authGo" type="submit">Sign in</button>
+        <div class="alt"><button type="button" id="authSwap">create an account</button></div>
       </form>
     </div>
     <div id="wk" class="modal" hidden>
@@ -481,7 +502,8 @@ body.hasnotch #toast{bottom:62px}
       <div class="box opt">
         <div class="mhead"><b>Settings</b><button class="px" id="setX" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
         <div class="osec first" id="accSec" hidden><div class="oh"><span id="accMail2"></span><button id="accOut" class="sm">sign out</button></div>
-          <div class="oh"><span id="syncTxt" class="muted"></span><button id="importWorks" class="sm" hidden>import reads.json</button></div></div>
+          <div class="oh"><span id="syncTxt" class="muted"></span><button id="importWorks" class="sm" hidden>import reads.json</button></div>
+          <div class="oh" id="drvRow" hidden><span id="drvTxt" class="muted"></span><button id="drvBtn" class="sm">connect</button></div></div>
         <div class="osec" id="grpSec"><div class="oh"><span>Group by</span><div class="seg" id="groupSeg"><button data-g="none">None</button><button data-g="author">Author</button><button data-g="format">Format</button><button data-g="genre">Genre</button></div></div></div>
         <div class="osec"><div class="oh"><span>Convert PDFs to EPUB when added</span><input type="checkbox" id="convChk"></div></div>
         <div class="osec foot"><button id="setSave" class="primary" disabled>Save</button></div>
@@ -1371,7 +1393,7 @@ function showView(v) {
 }
 function syncLabel() {
   const st = window.GS ? GS.status() : 'off', n = GS.pending();
-  return st === 'syncing' ? 'syncing' + (n ? ' ' + n : '') : st === 'offline' ? 'offline, will sync later' : st === 'error' ? 'sync problem, retrying' : 'synced';
+  return st === 'syncing' ? 'syncing' + (n ? ' ' + n : '') : st === 'offline' ? 'offline, will sync later' : st === 'error' ? 'sync problem, retrying' : st === 'drive' ? 'reconnect google drive in settings' : 'synced';
 }
 function renderChips() {
   const t = stats.days[today()] || { sec: 0, pages: 0 };
@@ -1416,7 +1438,7 @@ function renderLibrary() {
   if (navigator.storage && navigator.storage.estimate) {
     navigator.storage.estimate().then(e => {
       const nb = books.filter(b => !b.series).length;
-      $('#lfoot').textContent = nb + (nb === 1 ? ' book' : ' books') + ' · ' + (e.usage / 1048576).toFixed(0) + ' MB used on this device' + (gs() ? ' · ' + syncLabel() : '') + ' · Grace v26.12.28-h';
+      $('#lfoot').textContent = nb + (nb === 1 ? ' book' : ' books') + ' · ' + (e.usage / 1048576).toFixed(0) + ' MB used on this device' + (gs() ? ' · ' + syncLabel() : '') + ' · Grace v26.12.31-b';
     }).catch(() => {});
   }
 }
@@ -3670,7 +3692,7 @@ function openSettings() {
   renderSettings();
   const u = gs();
   $('#accSec').hidden = !u;
-  if (u) { $('#accMail2').textContent = u.user().email; $('#syncTxt').textContent = syncLabel(); $('#importWorks').hidden = works.length > 0; }
+  if (u) { renderDrive(); $('#accMail2').textContent = u.user().email; $('#syncTxt').textContent = syncLabel(); $('#importWorks').hidden = works.length > 0; }
   $('#settings').hidden = false;
 }
 function closeSettings() { $('#settings').hidden = true; sdraft = null; }
@@ -4176,6 +4198,20 @@ function authSwap() {
   $('#authPass').autocomplete = authMode === 'in' ? 'current-password' : 'new-password';
 }
 $('#authSwap').addEventListener('click', authSwap);
+if (window.top !== window.self) $('#authGoogle').hidden = true, document.querySelector('#auth .or').hidden = true;   // Google refuses to sign in inside a frame (Notion)
+$('#authGoogle').addEventListener('click', async () => {
+  try { await GS.signInGoogle(); } catch (err) { $('#authMsg').textContent = (err && err.message) || 'Could not start Google sign in'; }
+});
+function renderWho() {
+  const u = window.GS && GS.enabled ? GS.user() : null, b = $('#avBtn');
+  if (!u) { b.hidden = true; $('#whoName').textContent = 'Grace'; document.title = 'Grace'; return; }
+  const name = u.name || (u.email || '').split('@')[0] || 'Grace';
+  $('#whoName').textContent = name; document.title = name + ' - Grace';
+  b.hidden = false; b.replaceChildren();
+  if (u.avatar) { const im = el('img', { src: u.avatar, alt: '', referrerpolicy: 'no-referrer' }); im.onerror = () => { b.replaceChildren(document.createTextNode(name[0].toUpperCase())); }; b.append(im); }
+  else b.textContent = name[0].toUpperCase();
+}
+$('#avBtn').addEventListener('click', openSettings);
 $('#authForm').addEventListener('submit', async e => {
   e.preventDefault();
   const mail = $('#authMail').value.trim(), pw = $('#authPass').value;
@@ -4193,9 +4229,34 @@ async function afterLogin() {
   const owner = lsx.get('grace-owner');
   if (owner && owner !== u.id) { await wipeLocal(); }
   lsx.set('grace-owner', u.id);
-  $('#auth').hidden = true;
+  $('#auth').hidden = true; renderWho();
   await reloadState();
 }
+let drvBusy = false;
+async function renderDrive() {
+  const row = $('#drvRow');
+  if (!(window.GS && GS.drive && GS.drive.enabled())) { row.hidden = true; return; }
+  row.hidden = false;
+  if (drvBusy) return;
+  const on = GS.drive.on();
+  if (!on) { $('#drvTxt').textContent = 'Google Drive: files stay in the account'; $('#drvBtn').textContent = 'connect drive'; $('#drvBtn').dataset.m = 'connect'; return; }
+  let n = 0; try { n = await GS.drive.remaining(); } catch (e) {}
+  $('#drvTxt').textContent = 'Google Drive: connected' + (n ? ', ' + n + ' files to move' : '');
+  $('#drvBtn').textContent = n ? 'move files' : 'reconnect'; $('#drvBtn').dataset.m = n ? 'move' : 'connect';
+}
+$('#drvBtn').addEventListener('click', async () => {
+  if (drvBusy) return;
+  const b = $('#drvBtn'), m = b.dataset.m;
+  drvBusy = true; b.disabled = true;
+  try {
+    if (m === 'connect') { $('#drvTxt').textContent = 'Waiting for Google...'; await GS.drive.connect(); toast('Drive connected'); }
+    else {
+      const n = await GS.drive.migrate((i, t) => { $('#drvTxt').textContent = 'Moving files to Drive: ' + i + ' / ' + t; });
+      toast('Moved ' + n + ' files to Drive');
+    }
+  } catch (e) { toast('Drive: ' + ((e && e.message) || 'failed') + '. Try again.'); }
+  drvBusy = false; b.disabled = false; renderDrive();
+});
 $('#accOut').addEventListener('click', async () => {
   await GS.flush();
   if (GS.pending()) { toast('Still syncing, try again in a moment'); return; }
@@ -4287,9 +4348,9 @@ $('#eWorkEdit').addEventListener('click', () => { const w = edWork(); if (w) ope
 (async function init() {
   if (window.GS && GS.enabled) {
     GS.host({ changed: () => onRemoteChange() });
-    GS.onAuth(u => { if (u) afterLogin(); else showAuth(); });
+    GS.onAuth(u => { renderWho(); if (u) afterLogin(); else showAuth(); });
     await GS.init();
-    if (GS.user()) { const o = lsx.get('grace-owner'); if (o && o !== GS.user().id) await wipeLocal(); lsx.set('grace-owner', GS.user().id); } else showAuth();
+    if (GS.user()) { const o = lsx.get('grace-owner'); if (o && o !== GS.user().id) await wipeLocal(); lsx.set('grace-owner', GS.user().id); renderWho(); } else showAuth();
   }
   try {
     books = await dbAll('books');
