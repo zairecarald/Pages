@@ -1,0 +1,17 @@
+{
+  "name": "grace",
+  "productName": "Grace",
+  "version": "1.0.0",
+  "description": "Grace reader",
+  "main": "main.js",
+  "author": "Grace",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "app.grace.reader",
+    "productName": "Grace",
+    "files": ["main.js", "preload.js", "oauth.js", "desktop-config.json", "app/**/*"],
+    "win": { "target": "nsis", "icon": "app/icons/icon-512.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Grace" }
+  }
+}
