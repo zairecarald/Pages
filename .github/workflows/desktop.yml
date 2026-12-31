@@ -12,6 +12,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Write the Google settings from the repository secrets
+        env:
+          GID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+          GSEC: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
+        run: |
+          mkdir -p desktop
+          printf '{"googleClientId":"%s","googleClientSecret":"%s","supabaseRedirectPort":53682}' "$GID" "$GSEC" > desktop/desktop-config.json
       - name: Copy the web app into the desktop app
         run: |
           mkdir -p desktop/app/vendor/pdfjs
