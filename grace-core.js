@@ -62,6 +62,14 @@
     return data;
   }
   async function signInGoogle() {
+    if (desk()) {
+      const { data, error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: 'http://127.0.0.1:53682/cb', skipBrowserRedirect: true } });
+      if (error) throw error;
+      const t = await desk().supabaseAuth(data.url);
+      const r = await sb.auth.setSession({ access_token: t.access_token, refresh_token: t.refresh_token });
+      if (r.error) throw r.error;
+      return;
+    }
     const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
     if (error) throw error;
   }
@@ -77,7 +85,8 @@
   const DRIVE_CLIENT = cfg.driveClientId || '';
   const DRV = 'https://www.googleapis.com/drive/v3', DUP = 'https://www.googleapis.com/upload/drive/v3';
   let gtok = null, gexp = 0, driveAuthFail = false;
-  const driveEnabled = () => !!DRIVE_CLIENT;
+  const desk = () => window.graceDesktop || null;   // the Windows app brings its own sign in (the browser only opens for the sign in moment)
+  const driveEnabled = () => desk() ? !!desk().hasDrive : !!DRIVE_CLIENT;
   const driveOn = () => driveEnabled() && !!uid() && ls.get('grace-drive:' + uid()) === '1';
   const driveName = (store, key) => path(store, key).replace(/\//g, '_');
   const toDrive = (store, v) => driveOn() && store === 'files' && isBin(v);
@@ -87,6 +96,11 @@
   }
   async function driveToken(interactive) {
     if (gtok && Date.now() < gexp - 60000) return gtok;
+    if (desk()) {
+      let r;
+      try { r = await desk().driveToken(!!interactive); } catch (e) { throw new Error('drive auth: ' + ((e && e.message) || 'failed')); }
+      gtok = r.access_token; gexp = Date.now() + (r.expires_in || 3600) * 1000; driveAuthFail = false; return gtok;
+    }
     await loadGis();
     return new Promise((res, rej) => {
       const u = session && session.user;
