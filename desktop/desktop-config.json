@@ -1,0 +1,5 @@
+{
+  "googleClientId": "PEGA_AQUI_EL_ID_DE_CLIENTE_DE_ESCRITORIO",
+  "googleClientSecret": "PEGA_AQUI_EL_SECRETO_DE_CLIENTE_DE_ESCRITORIO",
+  "supabaseRedirectPort": 53682
+}

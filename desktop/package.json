@@ -11,7 +11,7 @@
     "appId": "app.grace.reader",
     "productName": "Grace",
     "files": ["main.js", "preload.js", "oauth.js", "desktop-config.json", "app/**/*"],
-    "win": { "target": "nsis", "icon": "app/icons/icon-512.png" },
+    "win": { "target": "nsis", "icon": "app/icons/icon.ico" },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Grace" }
   }
 }

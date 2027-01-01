@@ -16,7 +16,7 @@ let win = null;
 function createWindow() {
   win = new BrowserWindow({
     width: 1280, height: 860, minWidth: 420, minHeight: 500, backgroundColor: '#191919', title: 'Grace', autoHideMenuBar: true,
-    icon: path.join(APP_DIR, 'icons', 'icon-512.png'),
+    icon: path.join(APP_DIR, 'icons', process.platform === 'win32' ? 'icon.ico' : 'icon-512.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
   Menu.setApplicationMenu(null);
