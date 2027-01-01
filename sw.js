@@ -1,6 +1,6 @@
 // Grace service worker: the app opens offline. Pages are network-first (so updates arrive), everything else is cache-first.
-const V = 'grace-v1';
-const SHELL = ['grace.html', 'habit.html', 'grace-core.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const V = 'grace-v2';
+const SHELL = ['grace.html', 'habit.html', 'grace-core.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

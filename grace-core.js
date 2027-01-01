@@ -62,6 +62,10 @@
     return data;
   }
   async function signInGoogle() {
+    try {
+      const r = await fetch(cfg.url + '/auth/v1/settings', { headers: { apikey: cfg.key } }), j = await r.json();
+      if (j && j.external && j.external.google === false) throw new Error('Google sign in is not turned on in Supabase yet (Authentication, Sign In / Providers, Google).');
+    } catch (e) { if (/not turned on/.test(e.message)) throw e; }
     if (desk()) {
       const { data, error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: 'http://127.0.0.1:53682/cb', skipBrowserRedirect: true } });
       if (error) throw error;
