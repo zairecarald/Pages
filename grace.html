@@ -39,7 +39,8 @@
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.5 var(--font);overflow:hidden}
 button,input{font:inherit;color:inherit}
-button{background:var(--card2);border:0;border-radius:var(--r-btn);padding:6px 14px;cursor:pointer;white-space:nowrap;text-transform:lowercase;font-weight:500}
+button{background:var(--card2);border:0;border-radius:var(--r-btn);padding:6px 14px;cursor:pointer;white-space:nowrap;text-transform:none;font-weight:500}
+button::first-letter{text-transform:uppercase}
 button:hover{background:var(--card3)}
 button.primary{background:var(--accent-hi);color:#191919}
 button.primary:hover{background:#fff}
@@ -69,6 +70,9 @@ option{background:#252525;color:#e8e8e8}
 .lhead h1{margin:0;font-size:20px;font-weight:600;letter-spacing:0}
 .stats{flex:1;display:flex;align-items:center;gap:18px;justify-content:center;flex-wrap:wrap;min-width:0}
 .lhead{position:relative}
+#tabs{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:3px}
+#tabs button{text-align:center;padding:4px 22px}
+.lright{margin-left:auto}
 @media(min-width:641px){.stats{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;pointer-events:none}.stats .tabs{pointer-events:auto}}
 .chips{display:contents}
 .chip{color:var(--muted);white-space:nowrap}
@@ -107,12 +111,13 @@ option{background:#252525;color:#e8e8e8}
 #lfoot{color:var(--muted);font-size:11px;margin-top:auto}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:20}
 .modal .box{background:var(--card);border-radius:18px;padding:18px;width:min(560px,92vw);display:flex;flex-direction:column;gap:10px}
-.modal b{text-transform:lowercase;font-weight:600}
+.modal b{display:inline-block;font-weight:600}
+.modal b::first-letter{text-transform:uppercase}
 .modal textarea{width:100%;height:180px;resize:vertical;border-radius:12px;padding:10px 12px;font:11px/1.4 ui-monospace,Consolas,monospace}
 .modal p{margin:0;color:var(--muted)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row.mid{align-items:center}
-.btnlink{display:inline-block;background:var(--card2);border-radius:var(--r-btn);padding:6px 14px;color:var(--text);text-decoration:none;font-weight:500;text-transform:lowercase;white-space:nowrap}
+.btnlink{display:inline-block;background:var(--card2);border-radius:var(--r-btn);padding:6px 14px;color:var(--text);text-decoration:none;font-weight:500;text-transform:none;white-space:nowrap}
 .btnlink:hover{background:var(--card3)}
 .bar .btnlink{padding:5px 12px}
 .fl{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px}
@@ -146,7 +151,7 @@ button.sm{padding:3px 12px;font-size:11px}
 #authGoogle{background:#e8e8e8;color:#191919;font-weight:500}
 #authGoogle:hover{background:#fff}
 #authGoogle svg{width:16px;height:16px;flex:none}
-#auth .or{display:flex;align-items:center;gap:12px;color:#6f6f6f;font-size:11px;text-transform:lowercase}
+#auth .or{display:flex;align-items:center;gap:12px;color:#6f6f6f;font-size:11px}
 #auth .or::before,#auth .or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.08)}
 #auth .alt{display:flex;justify-content:center;margin-top:2px}
 #auth #authSwap{background:none;color:var(--muted);padding:4px 8px}
@@ -203,7 +208,7 @@ body.hasbg #library{position:relative;z-index:1}
 body.hasbg .card{backdrop-filter:blur(10px)}
 input[type=range]{accent-color:#e8e8e8;width:150px;background:transparent;padding:0}
 /* ---- library tab: a board you arrange ---- */
-.lib{max-width:1120px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:12px;padding-bottom:28px}
+.lib{width:100%;display:flex;flex-direction:column;gap:12px;padding-bottom:28px}
 #library.tab-lib #trk{overflow:visible}
 #library:not(.tab-lib) #libTools{display:none}
 #libTools{display:contents}
@@ -226,7 +231,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .bk.bke .bkb,.bk.bke .bh>*:not(.bkg){pointer-events:none}
 .bk.dragging{z-index:30;opacity:.88;cursor:grabbing;box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .bkph{border:2px dashed var(--accent-hi);border-radius:var(--r-card);background:rgba(255,255,255,.05);pointer-events:none;grid-column:var(--x) / span var(--w);grid-row:var(--y) / span var(--h)}
-.bkr{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:var(--accent-hi);cursor:nwse-resize;z-index:6;touch-action:none}
+.bkr{position:absolute;right:6px;bottom:6px;width:18px;height:18px;border-radius:50%;background:var(--accent-hi);cursor:nwse-resize;z-index:6;touch-action:none}
 .bk.auto .bkr{cursor:ew-resize}
 .bh{display:flex;align-items:center;gap:8px;min-height:28px;flex:none}
 .bh h2{margin:0;font-size:13px;font-weight:600;flex:none;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -243,8 +248,8 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .lseg button{padding:3px 11px;font-size:12px;background:var(--card2);color:var(--muted)}
 .lseg button.on{background:var(--accent-hi);color:#191919}
 .heatwrap{flex:1;min-height:0;display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:14px minmax(0,1fr);column-gap:8px;row-gap:6px}
-.heatmon{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;font-size:9px;color:var(--muted);text-transform:lowercase;white-space:nowrap;line-height:14px}
-.heatdays{grid-column:1;grid-row:2;display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:3px;color:var(--muted);font-size:9px;text-transform:lowercase}
+.heatmon{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;font-size:9px;color:var(--muted);white-space:nowrap;line-height:14px}
+.heatdays{grid-column:1;grid-row:2;display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:3px;color:var(--muted);font-size:9px}
 .heatdays span{display:flex;align-items:center}
 .heatgrid{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:3px;min-height:0}
 .heatgrid i{border-radius:3px;display:block;background:#2a2a2a;min-height:0}
@@ -255,7 +260,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;min-width:0}
 .bars i{display:block;width:100%;max-width:30px;background:var(--accent-lo);border-radius:4px 4px 2px 2px;min-height:2px}
 .bars div.hi i{background:var(--accent)}
-.bars span{font-size:9px;color:var(--muted);text-transform:lowercase;height:11px}
+.bars span{font-size:9px;color:var(--muted);height:11px}
 .bk-stat .bkb{justify-content:flex-end;gap:4px}
 .bk-stat.acc .v{color:var(--accent-hi)}
 .bk-stat .v{font-size:40px;line-height:1;font-weight:500;letter-spacing:-.02em}
@@ -264,6 +269,17 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .bk-note .tx{white-space:pre-wrap;line-height:1.5;color:var(--text)}
 .bkimg{width:100%;height:100%;display:block;border-radius:inherit}
 .bkimgc{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.65));font-size:12px;color:#fff;pointer-events:none}
+.bk-quotes .bkb,.bk-mark .bkb{position:relative}
+.qscroll{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}.qscroll::-webkit-scrollbar{display:none}
+.qcard{scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:8px 22px;position:relative;box-sizing:border-box}
+.bk-mark .qcard{flex:1}
+.qcard .qt{font-size:17px;line-height:1.4;font-style:italic;font-weight:500;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}.qcard .qt.plain{font-style:normal;color:var(--muted)}
+.qcard .qs{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--muted)}.qcard .qs span:first-child{color:var(--text);opacity:.8}
+.qcard .qpin{position:absolute;right:2px;bottom:2px;background:var(--card3)}
+.qtag{position:absolute;top:0;left:50%;transform:translate(-50%,-8px);background:var(--accent,#f0f0f0);color:#191919;font-size:11px;font-weight:600;padding:4px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;white-space:nowrap}
+.qtag.on{opacity:1;transform:translate(-50%,0)}
+.physit{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:12px;border-bottom:1px solid rgba(255,255,255,.06)}.physit .pg{color:var(--accent-hi);flex:none;min-width:22px;font-weight:600}.physit span:nth-child(2){flex:1;font-style:italic;color:var(--text)}
+#wkPhysQ{width:100%;box-sizing:border-box;resize:vertical;background:var(--card2);color:var(--text);border:0;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;margin:6px 0}
 .bkempty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;font-size:12px;padding:10px}
 .wheel{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .wheel::-webkit-scrollbar{display:none}
@@ -282,12 +298,18 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .bk-shelf{padding:12px 14px 14px;color:var(--fg,#f2f2f2);background-color:var(--wall,#d9cdb2)}
 .bk-shelf .bh h2{text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .bk-shelf .ib{background:rgba(0,0,0,.35);color:#fff}
-.shelf{display:flex;flex-direction:column;gap:6px;position:relative}
-.shelf.full{border:14px solid var(--w2);border-bottom:0;background:rgba(0,0,0,.2);box-shadow:inset 0 8px 14px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.25);padding:0 4px;border-radius:3px 3px 0 0}
-.shelf.full .srow:last-child .sboard{left:-14px;right:-14px}
-.srow{position:relative;height:164px;display:flex;align-items:flex-end;padding:0 6px 14px}
+.shelf{position:relative;display:flex;flex-direction:column;gap:6px}
+.shelf.full{padding:18px 18px 0}
+.shelf.full::before{content:"";position:absolute;left:18px;right:18px;top:18px;bottom:0;background:rgba(0,0,0,.2);box-shadow:inset 0 8px 14px rgba(0,0,0,.3);pointer-events:none}
+.fr{position:absolute;z-index:4;pointer-events:none}
+.fr.t,.sboard{background-image:var(--gh),linear-gradient(180deg,var(--w1),var(--w2));background-size:220px 18px,100% 100%;background-repeat:repeat-x,no-repeat}
+.fr.t{left:0;right:0;top:0;height:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 6px rgba(0,0,0,.35)}
+.fr.l,.fr.r{top:0;bottom:0;width:18px;background-image:var(--gv),linear-gradient(90deg,var(--w1),var(--w2));background-size:18px 220px,100% 100%;background-repeat:repeat-y,no-repeat}
+.fr.l{left:0;box-shadow:inset 1px 0 0 rgba(255,255,255,.3),3px 0 6px rgba(0,0,0,.3)}
+.fr.r{right:0;box-shadow:inset -1px 0 0 rgba(0,0,0,.3),-3px 0 6px rgba(0,0,0,.3)}
+.srow{position:relative;z-index:1;height:168px;display:flex;align-items:flex-end;padding:0 6px 18px}
 .sb{display:flex;align-items:flex-end;gap:3px;min-width:0;width:100%}
-.sboard{position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(180deg,var(--w1),var(--w2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 7px rgba(0,0,0,.4);border-radius:1px}
+.sboard{position:absolute;left:0;right:0;bottom:0;height:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 7px rgba(0,0,0,.4)}
 .book{flex:none;position:relative;cursor:pointer;transition:transform .12s}
 .book:hover{transform:translateY(-3px)}
 .spine{border-radius:2px 2px 1px 1px;display:flex;align-items:center;justify-content:center;overflow:hidden;background-image:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0) 20%,rgba(0,0,0,0) 66%,rgba(0,0,0,.34));box-shadow:0 0 2px rgba(0,0,0,.5),1px 0 0 rgba(0,0,0,.25)}
@@ -303,7 +325,10 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .dbtools input[type=text]{flex:1;min-width:120px;height:28px;border-radius:999px}
 .dbtools select{height:28px;padding:0 28px 0 12px;font-size:12px}
 .dbt{width:100%;border-collapse:collapse;table-layout:fixed}
-.dbt th{color:var(--muted);font-weight:500;font-size:11px;text-align:center;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-transform:lowercase;white-space:nowrap}
+.dbarea{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.dbarea::-webkit-scrollbar{display:none}
+.dbt th{position:sticky;top:0;z-index:1;background:var(--bkc,var(--card));color:var(--muted);font-weight:500;font-size:11px;text-align:center;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
+.dbt th::first-letter{text-transform:uppercase}
 .dbt th.l,.dbt td.l{text-align:left}
 .dbt td{padding:6px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .dbt tr.r{cursor:pointer}
@@ -313,7 +338,8 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .dbt .cv img,.bcard .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .dbt .tt{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dbt .au{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{display:inline-block;font-size:11px;line-height:1;padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--muted);text-transform:lowercase;white-space:nowrap}
+.pill{display:inline-block;font-size:11px;line-height:1;padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--muted);white-space:nowrap}
+.pill::first-letter{text-transform:uppercase}
 .pill.s-Reading{background:#3d3d3d;color:#e8e8e8}
 .pill.s-Completed{background:var(--accent-hi);color:#191919}
 .pill.f-device{background:#3d3d3d;color:#e8e8e8}
@@ -331,7 +357,8 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .nc .cv{width:100%;aspect-ratio:2/3;border-radius:8px}
 .nc .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .nc .tt{font-size:11px;line-height:1.3;max-height:2.6em;overflow:hidden}
-.nc .lb{font-size:10px;color:var(--muted);text-transform:lowercase}
+.nc .lb{font-size:10px;color:var(--muted)}
+.nc .lb::first-letter{text-transform:uppercase}
 @media(max-width:700px){.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.bk{grid-column:span 4;grid-row:span var(--h)}.bkph{display:none}.bkr{display:none}.kan{grid-template-columns:1fr}}
 /* modals of the board and work editor */
 .isbn{display:flex;gap:8px;align-items:center}
@@ -342,17 +369,20 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 #lg .box,#bkm .box{width:min(440px,92vw)}
 #bkm .box{max-height:90vh;overflow-y:auto}
 #bkAddM .box{width:min(460px,92vw);max-height:90vh;overflow-y:auto}
+#wk .box{max-height:90vh;overflow-y:auto;scrollbar-width:none}#wk .box::-webkit-scrollbar{display:none}
 .bkopt{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;border-radius:12px;padding:10px 14px;background:var(--card2)}
 .bkopt:hover{background:var(--card3)}
 .bkopt b{font-weight:500;color:var(--text);font-size:13px;text-transform:none}
 .bkopt span{color:var(--muted);font-size:11px;text-transform:none}
-.swatches{display:flex;flex-wrap:wrap;gap:8px}
-.sw{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.swatches{display:grid;grid-template-columns:repeat(4,30px);gap:10px}
+.sw{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .sw.on{border-color:#fff}
 .picker{display:flex;flex-direction:column;gap:6px}
 .prow{display:flex;align-items:center;gap:6px;background:var(--card2);border-radius:999px;padding:3px 4px 3px 14px}
 .prow .pt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 .prow .ib{background:var(--card3)}
+.prow .grip{display:flex;align-items:center;justify-content:center;width:22px;height:26px;cursor:grab;color:#8a8a8a;touch-action:none;flex:none;margin-left:-8px}
+.prow.drag{background:var(--card3);box-shadow:0 4px 14px rgba(0,0,0,.4)}.prow.drag .grip{cursor:grabbing}
 .bkdel{align-self:flex-start}
 #wkFileSec .oh+.oh{margin-top:2px}
 #bkmTitle{text-transform:none}
@@ -374,7 +404,13 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .sep{width:1px;height:18px;background:#3a3a3a;margin:0 4px}
 #zoomv{min-width:56px;text-align:center;background:transparent;color:var(--muted)}
 #zoomv:hover{background:var(--card2)}
-#timer{color:var(--muted);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+#timer{color:var(--muted);min-width:44px;text-align:right;font-variant-numeric:tabular-nums;display:inline-block}
+#tbox{position:relative;display:inline-block;cursor:pointer;padding:2px 0}
+#tlid{position:absolute;left:-8px;right:-8px;top:-5px;bottom:-5px;border-radius:9px;background:#0e0e0e;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;transform:translateY(-78%);opacity:0;transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .2s}
+#tlid b{display:block;width:18px;height:3px;border-radius:2px;background:#4a4a4a}
+#tbox:hover #tlid{opacity:1;transform:translateY(-70%)}
+#tbox.lid #tlid{opacity:1;transform:none}
+#tbox.lid:hover #tlid{transform:translateY(-8%)}
 #seek{width:100%;margin:0;height:18px;accent-color:var(--accent);background:var(--card);display:block}
 .seekwrap{position:relative;background:var(--card)}
 .tick{position:absolute;top:0;width:2px;height:18px;margin-left:5px;background:var(--accent-hi);pointer-events:none;display:none}
@@ -410,6 +446,9 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .item{border-radius:12px;padding:8px 10px;cursor:pointer;background:var(--card2);display:flex;gap:8px;align-items:flex-start;transition:background .15s}
 .item:hover{background:var(--card3)}
 .item .pg{color:var(--accent-hi);flex:none;font-weight:600}
+.item .q{font-style:italic;display:block}.item .qn{display:block;opacity:.65;font-size:12px;margin-top:2px}
+.bmrow{display:flex;gap:8px}.bmrow .primary{flex:1}.bmrow .iconbtn.on{background:#f0f0f0;color:#191919}
+#qpop{position:fixed;z-index:40;display:flex;gap:6px;background:var(--card3);border-radius:999px;padding:5px;box-shadow:0 6px 24px rgba(0,0,0,.5)}#qpop[hidden]{display:none}#qpop button{border-radius:999px;padding:6px 14px}
 .item .x{margin-left:auto;padding:0 8px;flex:none}
 .item mark{background:rgba(255,255,255,.22);color:inherit;border-radius:3px}
 .muted{color:var(--muted)}
@@ -481,7 +520,6 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 #epub p{margin:0 0 .9em}
 #stage.al-justify #epub{text-align:justify}
 #stage.al-right #epub{text-align:right}
-#stage.al-justify #epub p.dlg{text-align:left}
 #stage.al-justify #epub .sheetno,#stage.al-right #epub .sheetno,#stage #epub h1,#stage #epub h2,#stage #epub h3{text-align:center}
 #epub h1{font-size:1.6em;line-height:1.25;margin:1.8em 0 .8em;font-weight:600}
 #epub h2{font-size:1.3em;line-height:1.3;margin:1.5em 0 .6em;font-weight:600}
@@ -506,9 +544,9 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 #stage.pgm-num #epub{padding-left:70px}
 #stage.pgm-num #epub [data-pgno]{position:relative}
 #stage.pgm-num #epub [data-pgno]::before{content:attr(data-pgno);position:absolute;left:-58px;width:46px;text-align:right;top:.15em;font:500 11px/1.6 var(--font);opacity:.45;font-variant-numeric:tabular-nums}
-#epub .sheet{display:flow-root;background:var(--esheet,rgba(128,128,128,.08));border-radius:3px;padding:44px 52px;margin:0;min-height:calc(var(--esize) * 56 + 88px);box-shadow:var(--eshadow,0 8px 24px rgba(0,0,0,.25))}
+#epub .sheet{display:flow-root;background:var(--esheet,rgba(128,128,128,.08));border-radius:3px;position:relative;padding:44px 52px 68px;margin:0 0 28px;min-height:calc(var(--esize) * 56 + 112px);box-shadow:var(--eshadow,0 8px 24px rgba(0,0,0,.25))}
 #epub .sheet>:first-child{margin-top:0}#epub .sheet>:last-child{margin-bottom:0}
-#epub .sheetno{text-align:center;font:500 11px/1 var(--font);opacity:.55;margin:16px 0 40px;font-variant-numeric:tabular-nums}
+#epub .sheet::after{content:attr(data-no);position:absolute;left:0;right:0;bottom:26px;text-align:center;font:500 11px/1 var(--font);opacity:.55;font-variant-numeric:tabular-nums;pointer-events:none}
 #epub .flash{background:rgba(128,128,128,.28);border-radius:4px}
 #epub ::selection{background:rgba(128,128,128,.35)}
 #epub .wmark{display:flex;align-items:center;gap:14px;margin:2.4em 0;font:500 11px/1 var(--font);text-transform:lowercase;opacity:.8}
@@ -532,6 +570,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 #pop .cp,#pop .cp.on{background:var(--b);color:var(--f)}
 #sizeV{min-width:30px;text-align:center;color:var(--text);font-variant-numeric:tabular-nums}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
+.thsw{display:grid;grid-template-columns:repeat(4,30px);gap:10px;margin-top:8px}.thsw .sw{display:block}
 .small{font-size:11px}
 </style>
 </head>
@@ -648,7 +687,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
         <div class="mhead"><b>Grace</b></div>
         <div class="muted" id="authMsg">Sign in to read on all your devices.</div>
         <button type="button" class="wide" id="authGoogle"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.5 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.8V6.5H1.4a12 12 0 0 0 0 11z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.5l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>continue with google</button>
-        <div class="or">or</div>
+        <div class="or">Or</div>
         <input id="authMail" type="email" placeholder="email" autocomplete="email" required>
         <input id="authPass" type="password" placeholder="password (6+ characters)" autocomplete="current-password" minlength="6" required>
         <button class="primary wide" id="authGo" type="submit">Sign in</button>
@@ -666,7 +705,8 @@ input[type=date]::-webkit-datetime-edit{padding:0}
           <div class="oh"><span>Genre</span><select id="wkGenre"></select></div><input id="wkGenreNew" type="text" placeholder="new genre..." hidden>
           <label class="fl">Date finished<input id="wkDate" type="date"></label></div>
         <div class="osec"><label class="fl">Cover image URL<input id="wkCover" type="text" placeholder="https://..."></label></div>
-        <div class="osec" id="wkFileSec" hidden><div class="oh"><span id="wkFileTxt"></span><span class="seg"><button id="wkOpen" class="sm" hidden>open</button><button id="wkDl" class="sm" hidden>download</button><button id="wkAttach" class="sm" hidden>attach file</button><button id="wkRm" class="sm" hidden>remove file</button></span></div><input type="file" id="wkFileIn" accept="application/pdf,.pdf,application/epub+zip,.epub" hidden></div>
+        <div class="osec" id="wkFileSec" hidden><div class="oh"><span>Time read in the app</span><span id="wkTime" class="muted"></span></div><div class="oh"><span id="wkFileTxt"></span><span class="seg"><button id="wkOpen" class="sm" hidden>open</button><button id="wkDl" class="sm" hidden>download</button><button id="wkAttach" class="sm" hidden>attach file</button><button id="wkRm" class="sm" hidden>remove file</button></span></div><input type="file" id="wkFileIn" accept="application/pdf,.pdf,application/epub+zip,.epub" hidden></div>
+        <div class="osec" id="wkPhys"><div class="oh"><span>Saved from the physical copy</span></div><div id="wkPhysList"></div><textarea id="wkPhysQ" rows="3" placeholder="A quote or a note from the book you are reading on paper..."></textarea><div class="oh"><span>Page</span><input type="number" id="wkPhysPg" min="0" max="9999" style="width:80px"></div><button type="button" id="wkPhysAdd" class="sm">Add</button></div>
         <div class="osec foot"><button id="wkSave" class="primary" disabled>Save</button><button id="wkDel" class="sm" hidden>delete work</button></div>
       </div>
     </div>
@@ -692,6 +732,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
           <div class="oh"><span id="syncTxt" class="muted"></span><button id="importWorks" class="sm" hidden>import reads.json</button></div>
           <div class="oh" id="drvRow" hidden><span id="drvTxt" class="muted"></span><button id="drvBtn" class="sm">connect</button></div></div>
         <div class="osec"><div class="oh"><span>Open on</span><div class="seg" id="startSeg"><button data-s="read">Read</button><button data-s="library">Library</button></div></div></div>
+        <div class="osec" id="themeSec"><div class="muted">Background colour</div><div class="thsw" id="thBg"></div><div class="muted" style="margin-top:12px">Accent colour (cards and buttons in Read)</div><div class="thsw" id="thAcc"></div></div>
         <div class="osec" id="bgSec">
           <div class="oh"><span>Background image</span><span class="seg"><button id="bgPick" class="sm">choose</button><button id="bgClearBtn" class="sm" hidden>remove</button></span></div>
           <div class="oh" id="bgRow1"><span>Apply to</span><div class="seg" id="bgSeg"><button data-b="read">Read</button><button data-b="library">Library</button><button data-b="both">Both</button></div></div>
@@ -726,7 +767,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
       <div id="sbox"><input id="q" type="text" placeholder="search" autocomplete="off" spellcheck="false"><span id="qCount" class="muted"></span><button id="qPrev" class="iconbtn sarr" title="Previous (Shift+Enter)" aria-label="Previous result"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button id="qNext" class="iconbtn sarr" title="Next (Enter)" aria-label="Next result"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><button id="searchBtn" class="iconbtn" title="Search in this book (Ctrl+F)" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button></div>
       <button id="panelBtn" class="iconbtn" title="Bookmarks (b bookmarks the page)" aria-label="Bookmarks"><svg viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></svg></button>
       <button id="fsBtn" class="iconbtn" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-      <span id="timer" title="Reading time this session">00:00</span>
+      <span id="tbox" title="Click to cover or uncover the timer"><span id="timer">00:00</span><i id="tlid"><b></b></i></span>
     </div>
     <div class="seekwrap"><input type="range" id="seek" min="1" max="1" value="1"><i class="tick" id="tickS" title="start of the work"></i><i class="tick" id="tickE" title="end of the work"></i></div>
     <div id="pop" hidden>
@@ -765,7 +806,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
         </div>
         <div class="pane" id="paneMarks" hidden>
           <input id="bmNote" type="text" placeholder="note for this page (optional)">
-          <button id="bmAdd" class="primary">Bookmark current page</button>
+          <div class="bmrow"><button id="bmAdd" class="primary">Bookmark current page</button><button id="bmQuote" class="iconbtn" title="Save a quote: select the text, then save it" aria-label="Save a quote"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none"><path d="M5 17h3l2-4V7H4v6h3zM14 17h3l2-4V7h-6v6h3z"/></svg></button></div>
           <div class="list" id="marks"></div>
         </div>
       </aside>
@@ -776,6 +817,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 <div id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<div id="qpop" hidden><button class="primary" id="qSave">Save quote</button><button id="qNo">Cancel</button></div>
 <script>
 (() => {
 'use strict';
@@ -982,12 +1024,54 @@ async function loadWorks() {
 const workOf = b => (b && b.workId) ? works.find(w => w.id === b.workId) : null;
 const authorKey = b => ((b && b.author) || '').split(/\s*[,;]\s*/)[0].trim();
 const initials = n => { const p = (n || '').split(/\s+/).filter(Boolean); return p.length ? ((p[0][0] || '') + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase() : '?'; };
+// covers from Wikipedia: used when a work has no picture of its own (only looked up while online, and remembered)
+let wikiCache = {}, wikiQ = [], wikiRun = 0, wikiT = null;
+let phys = { items: [] };
+async function loadPhys() { try { phys = (await dbGet('meta', 'physnotes')) || { items: [] }; if (!phys.items) phys.items = []; } catch (e) { phys = { items: [] }; } }
+async function savePhys() { try { await dbPut('meta', phys, 'physnotes'); } catch (e) {} }
+async function loadWiki() {
+  await loadPhys(); try { wikiCache = (await dbGet('meta', 'wikicovers')) || {}; } catch (e) { wikiCache = {}; } }
+function wikiCoverOf(w) {
+  if (!w) return '';
+  const c = wikiCache[w.id];
+  if (c && c.u) return c.u;
+  if (!c || (!c.u && Date.now() - (c.t || 0) > 7 * 864e5)) wikiAsk(w);
+  return '';
+}
+function wikiAsk(w) {
+  if (!navigator.onLine || wikiQ.some(x => x.id === w.id) || (wikiCache[w.id] && wikiCache[w.id].busy)) return;
+  wikiQ.push(w); wikiPump();
+}
+async function wikiFind(w) {
+  const want = w.title.toLowerCase().replace(/\(.*?\)/g, '').trim(), au = (w.authors && w.authors[0]) || '';
+  for (const lang of ['es', 'en']) {
+    for (const q of [w.title + ' ' + au, w.title]) {
+      try {
+        const r = await fetch('https://' + lang + '.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(q) + '&gsrlimit=5&prop=pageimages&piprop=thumbnail&pithumbsize=420&format=json&origin=*');
+        const j = await r.json(), pg = Object.values((j.query && j.query.pages) || {}).sort((a, b) => a.index - b.index);
+        const hit = pg.find(p => p.thumbnail && p.title.toLowerCase().includes(want));
+        if (hit) return hit.thumbnail.source;
+      } catch (e) { return null; }   // offline or blocked: try again another time
+    }
+  }
+  return '';
+}
+async function wikiPump() {
+  while (wikiRun < 2 && wikiQ.length) {
+    const w = wikiQ.shift(); wikiRun++;
+    (async () => {
+      const u = await wikiFind(w);
+      if (u !== null) { wikiCache[w.id] = { u, t: Date.now() }; try { await dbPut('meta', wikiCache, 'wikicovers'); } catch (e) {} if (u) { clearTimeout(wikiT); wikiT = setTimeout(() => { try { renderLibrary(); if (tab === 'library' && typeof renderLib === 'function') renderLib(); } catch (e) {} }, 700); } }
+      wikiRun--; wikiPump();
+    })();
+  }
+}
 function coverOf(b) {
   const w = workOf(b);
   const mode = b.coverSrc || 'auto';
   if (mode === 'custom' && b.coverCustom) return b.coverCustom;
   if (mode === 'page') return b.cover;
-  return (w && w.cover) || b.cover;
+  return (w && (w.cover || wikiCoverOf(w))) || b.cover;
 }
 const photoOf = name => name ? (authorPhotos[name] || jsonPhotos[name] || null) : null;
 function imgEl(src, fallback) {
@@ -1594,14 +1678,23 @@ function setTab(t) {
   applyBg();
   if (tab === 'library') renderLib();
 }
+const THEME_BG = [['', 'Default'], ['#0e0e0e', 'Black'], ['#141a22', 'Midnight'], ['#121e1e', 'Deep teal'], ['#161d17', 'Forest'], ['#1d1619', 'Wine'], ['#211b2b', 'Plum'], ['#1f1a16', 'Coffee'], ['#222222', 'Charcoal'], ['#262a33', 'Slate'], ['#1a1a1a', 'Soft black'], ['#2a2a2a', 'Light charcoal']];
+const THEME_ACC = [['', 'Default'], ['#74a8e8', 'Blue'], ['#8fa3e0', 'Indigo'], ['#b397e6', 'Purple'], ['#e595c2', 'Pink'], ['#e57f7f', 'Red'], ['#e5a261', 'Orange'], ['#e6c65c', 'Yellow'], ['#79c796', 'Green'], ['#66c4c0', 'Teal'], ['#c9a27f', 'Brown'], ['#bdbdbd', 'Gray']];
+const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const mixTo = (base, h, k) => { const a = hexRgb(base), c = hexRgb(h); return a.map((v, i) => Math.round(v + (c[i] - v) * k)); };
 function applyBg() {
-  const bg = settings.bg || {}, target = bg.target || 'both';
+  const bg = settings.bg || {}, target = bg.target || 'both', th = settings.theme || {};
   const show = !!bgUrl && !$('#library').hidden && (target === 'both' || target === tab);
   document.body.classList.toggle('hasbg', show);
   $('#bgimg').style.backgroundImage = show ? 'url("' + bgUrl + '")' : '';
   const a = show ? +(1 - (bg.clear || 0) / 100).toFixed(2) : null, r = document.documentElement.style;
-  if (a === null) ['--bg', '--card', '--card2', '--card3'].forEach(k => r.removeProperty(k));
-  else { r.setProperty('--bg', 'transparent'); r.setProperty('--card', 'rgba(37,37,37,' + a + ')'); r.setProperty('--card2', 'rgba(46,46,46,' + a + ')'); r.setProperty('--card3', 'rgba(56,56,56,' + a + ')'); }
+  // the accent tints the cards and buttons of Read only; the Library blocks have their own colours
+  const cards = tab === 'read' && th.acc ? [mixTo('#252525', th.acc, .2), mixTo('#2e2e2e', th.acc, .24), mixTo('#383838', th.acc, .3)] : [[37, 37, 37], [46, 46, 46], [56, 56, 56]];
+  const custom = tab === 'read' && !!th.acc;
+  if (a === null) {
+    if (th.bg) r.setProperty('--bg', th.bg); else r.removeProperty('--bg');
+    ['--card', '--card2', '--card3'].forEach((k, i) => { if (custom) r.setProperty(k, 'rgb(' + cards[i].join(',') + ')'); else r.removeProperty(k); });
+  } else { r.setProperty('--bg', 'transparent'); ['--card', '--card2', '--card3'].forEach((k, i) => r.setProperty(k, 'rgba(' + cards[i].join(',') + ',' + a + ')')); }
 }
 async function loadAppearance() {
   try {
@@ -1671,7 +1764,7 @@ function renderLibrary() {
   if (navigator.storage && navigator.storage.estimate) {
     navigator.storage.estimate().then(e => {
       const nb = books.filter(b => !b.series).length;
-      $('#lfoot').textContent = nb + (nb === 1 ? ' book' : ' books') + ' · ' + (e.usage / 1048576).toFixed(0) + ' MB used on this device' + (gs() ? ' · ' + syncLabel() : '') + ' · Grace v27.01.01-e';
+      $('#lfoot').textContent = nb + (nb === 1 ? ' book' : ' books') + ' · ' + (e.usage / 1048576).toFixed(0) + ' MB used on this device' + (gs() ? ' · ' + syncLabel() : '') + ' · Grace v1.0.0';
     }).catch(() => {});
   }
 }
@@ -2252,7 +2345,27 @@ function axSet(rc) {
   else stage.scrollLeft = Math.max(0, pagesEl.offsetLeft + pagesEl.offsetWidth - stage.clientWidth - (rc - ANCHOR));
 }
 const viewSize = () => hz() ? stage.clientWidth : stage.clientHeight;
-function scrollAdv(px) { if (hz()) stage.scrollBy({ left: rtl() ? -px : px }); else stage.scrollBy({ top: px }); }
+// keys scroll with an eased glide, like the wheel; repeated presses add up and the glide stops as soon as the wheel or a finger takes over
+let glide = null;
+function glideStop() { if (glide) { cancelAnimationFrame(glide.raf); glide = null; } }
+function scrollAdv(px) {
+  const h = hz(), k = h ? 'scrollLeft' : 'scrollTop', d = h && rtl() ? -px : px;
+  const max = h ? stage.scrollWidth - stage.clientWidth : stage.scrollHeight - stage.clientHeight;
+  const from = glide && glide.k === k ? glide.to : stage[k];
+  const to = clamp(from + d, 0, Math.max(0, max));
+  if (glide) cancelAnimationFrame(glide.raf);
+  glide = { k, to, raf: 0 };
+  const g = glide;
+  const step = () => {
+    if (glide !== g) return;
+    const diff = g.to - stage[g.k];
+    if (Math.abs(diff) < 0.6) { stage[g.k] = g.to; glide = null; return; }
+    stage[g.k] += diff * 0.18 + Math.sign(diff) * 0.3;
+    g.raf = requestAnimationFrame(step);
+  };
+  g.raf = requestAnimationFrame(step);
+}
+['wheel', 'touchstart', 'pointerdown'].forEach(ev => stage.addEventListener(ev, glideStop, { passive: true }));
 // extra room under the last page so that every page, including the last, can reach the top of the viewport
 function setPad() {
   if (!cur || !hts[cur.pages]) return;
@@ -2752,7 +2865,6 @@ function applySheets() {
           sheet = el('div', { class: 'sheet' });
           sheet.dataset.no = key || '';
           ch.before(sheet);
-          sheet.after(el('div', { class: 'sheetno', text: key ? String(key) : '' }));
         }
       } else if (!sheet) continue;
       sheet.append(ch);
@@ -3030,16 +3142,53 @@ function renderMarks() {
       scheduleSave(); renderMarks(); updateUI();
     });
     const shown = (cur.fmt === 'epub' && m.off != null) ? wpOf(cur, m.off) : m.page;
-    const it = el('div', { class: 'item' }, el('span', { class: 'pg', text: String(shown) }), el('span', { text: m.note || '(no note)' }), x);
+    const body = m.q ? el('span', {}, el('span', { class: 'q', text: '\u201C' + m.q + '\u201D' }), m.note ? el('span', { class: 'qn', text: m.note }) : null) : el('span', { text: m.note || '(no note)' });
+    const it = el('div', { class: 'item' }, el('span', { class: 'pg', text: String(shown) }), body, x);
     it.addEventListener('click', () => { if (cur.fmt === 'epub' && m.off != null) { eScrollToOff(m.off); } else goPage(m.page); });
     box.append(it);
   });
 }
+/* the timer can be covered with a lid, for anyone who would rather not watch the clock */
+try { $('#tbox').classList.toggle('lid', localStorage.getItem('graceLid') === '1'); } catch (e) {}
+$('#tbox').addEventListener('click', () => { const on = $('#tbox').classList.toggle('lid'); try { localStorage.setItem('graceLid', on ? '1' : '0'); } catch (e) {} });
+
+/* ---------- quotes: switch it on, select the text in the work, and save it when you let go ---------- */
+let quoteOn = false, quoteT = null, quoteDown = false, quoteSel = null;
+function quoteMode(on) {
+  quoteOn = on; $('#bmQuote').classList.toggle('on', on); if (!on) quoteHide();
+  if (on) toast(epubOn && cur && cur.fmt === 'epub' ? 'Select the text you want to keep' : 'Quotes need the text view');
+}
+function quoteHide() { $('#qpop').hidden = true; quoteSel = null; }
+function quoteCheck() {
+  if (!quoteOn || !cur || !epubOn || !E) return;
+  const sel = getSelection(), txt = sel ? sel.toString().replace(/\s+/g, ' ').trim() : '';
+  if (!sel || sel.isCollapsed || txt.length < 3) { quoteHide(); return; }
+  const root = $('#epub'), n = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+  if (!n || !root.contains(n)) { quoteHide(); return; }
+  const blk = E.blocks.find(x => x.el === n || x.el.contains(n)) || E.blocks.find(x => n.contains(x.el));
+  if (!blk) { quoteHide(); return; }
+  quoteSel = { txt: txt.slice(0, 700), off: blk.o };
+  const r = sel.getRangeAt(0).getBoundingClientRect(), pop = $('#qpop');
+  pop.hidden = false; const w = pop.offsetWidth;
+  pop.style.left = clamp(r.left + r.width / 2 - w / 2, 8, innerWidth - w - 8) + 'px';
+  pop.style.top = (r.bottom + 46 > innerHeight ? Math.max(8, r.top - 50) : r.bottom + 10) + 'px';
+}
+$('#bmQuote').addEventListener('click', () => { if (!cur) return; if (!(epubOn && cur.fmt === 'epub')) { toast('Quotes need the text view'); return; } quoteMode(!quoteOn); });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#qpop')) quoteDown = true; });
+document.addEventListener('pointerup', () => { quoteDown = false; clearTimeout(quoteT); quoteT = setTimeout(quoteCheck, 120); });
+document.addEventListener('selectionchange', () => { if (!quoteOn || quoteDown) return; clearTimeout(quoteT); quoteT = setTimeout(quoteCheck, 400); });
+$('#qNo').addEventListener('click', () => { getSelection().removeAllRanges(); quoteHide(); });
+$('#qSave').addEventListener('click', () => {
+  if (!quoteSel || !cur) return;
+  const m = { page: wpOf(cur, quoteSel.off), note: $('#bmNote').value.trim(), t: Date.now(), off: quoteSel.off, q: quoteSel.txt };
+  cur.bookmarks.push(m); $('#bmNote').value = ''; getSelection().removeAllRanges(); quoteHide(); quoteMode(false);
+  scheduleSave(); renderMarks(); updateUI(); toast('Quote saved');
+});
 function toggleMark() {
   if (!cur) return;
   const isE = epubOn && cur.fmt === 'epub';
   const same = m => isE ? (m.off != null && Math.floor(m.off / CPP) === Math.floor(cur.off / CPP)) : m.page === cur.page;
-  const ex = cur.bookmarks.find(same);
+  const ex = cur.bookmarks.find(m => !m.q && same(m));
   if (ex) { cur.bookmarks = cur.bookmarks.filter(m => m !== ex); toast('Bookmark removed'); }
   else {
     const m = { page: cur.page, note: $('#bmNote').value.trim(), t: Date.now() };
@@ -3920,16 +4069,20 @@ function renderSettings() {
   document.querySelectorAll('#startSeg button').forEach(x => x.classList.toggle('on', x.dataset.s === sdraft.start));
   document.querySelectorAll('#bgSeg button').forEach(x => x.classList.toggle('on', x.dataset.b === sdraft.bgTarget));
   $('#convChk').checked = !!sdraft.convert;
+  [['#thBg', THEME_BG, 'thBg'], ['#thAcc', THEME_ACC, 'thAcc']].forEach(([id, list, k]) => {
+    const box = $(id); box.replaceChildren();
+    list.forEach(([hex, name]) => { const b = el('button', { class: 'sw' + (sdraft[k] === hex ? ' on' : ''), type: 'button', title: name, 'aria-label': name }); b.style.background = hex || (k === 'thBg' ? '#191919' : 'linear-gradient(135deg,#ececec 50%,#a8a8a8 50%)'); b.addEventListener('click', () => { sdraft[k] = hex; renderSettings(); }); box.append(b); });
+  });
   const hasImg = sdraft.bgBlob === undefined ? !!bgUrl : !!sdraft.bgBlob;
   $('#bgClearBtn').hidden = !hasImg; $('#bgPick').textContent = hasImg ? 'change' : 'choose';
   $('#bgRow1').hidden = $('#bgRow2').hidden = !hasImg;
   $('#bgAlpha').value = sdraft.clear;
   const b0 = settings.bg || {};
-  $('#setSave').disabled = sdraft.group === settings.group && !!sdraft.convert === !!settings.convert && sdraft.start === (settings.start || 'read') && sdraft.bgBlob === undefined && sdraft.bgTarget === (b0.target || 'both') && sdraft.clear === (b0.clear || 0);
+  $('#setSave').disabled = sdraft.group === settings.group && !!sdraft.convert === !!settings.convert && sdraft.start === (settings.start || 'read') && sdraft.bgBlob === undefined && sdraft.bgTarget === (b0.target || 'both') && sdraft.clear === (b0.clear || 0) && sdraft.thBg === ((settings.theme || {}).bg || '') && sdraft.thAcc === ((settings.theme || {}).acc || '');
 }
 function openSettings() {
   const b0 = settings.bg || {};
-  sdraft = { group: settings.group, convert: !!settings.convert, start: settings.start || 'read', bgTarget: b0.target || 'both', clear: b0.clear || 0, bgBlob: undefined };
+  sdraft = { group: settings.group, convert: !!settings.convert, start: settings.start || 'read', bgTarget: b0.target || 'both', clear: b0.clear || 0, bgBlob: undefined, thBg: (settings.theme || {}).bg || '', thAcc: (settings.theme || {}).acc || '' };
   renderSettings();
   const u = gs();
   $('#accSec').hidden = !u;
@@ -3940,7 +4093,7 @@ function closeSettings() { $('#settings').hidden = true; sdraft = null; }
 async function saveSettings() {
   if (!sdraft) return;
   settings.group = sdraft.group; settings.convert = sdraft.convert; settings.view = 'cover';
-  settings.start = sdraft.start; settings.bg = { target: sdraft.bgTarget, clear: sdraft.clear };
+  settings.start = sdraft.start; settings.bg = { target: sdraft.bgTarget, clear: sdraft.clear }; settings.theme = { bg: sdraft.thBg, acc: sdraft.thAcc };
   const nb = sdraft.bgBlob;
   closeSettings();
   renderLibrary();
@@ -4017,7 +4170,7 @@ lib.addEventListener('drop', e => addFiles([...(e.dataTransfer.files || [])]));
 const PROG_FIELDS = ['page', 'maxPage', 'zoom', 'pos', 'timeRead', 'pagesRead', 'bookmarks', 'off', 'maxOff', 'lastRead', 'srcPage'];
 const dbKeys = s => req(s, 'readonly', o => o.getAllKeys());
 const dbHas = (s, k) => req(s, 'readonly', o => o.getKey(k)).then(v => v !== undefined);
-const isPkgMeta = k => k === 'settings' || k === 'stats' || k === 'authorPhotos' || k === 'board' || k === 'plan' || k === 'readlogs' || k === 'bgimage' || k.startsWith('bimg:') || /^(ocr|upl):/.test(k);
+const isPkgMeta = k => k === 'settings' || k === 'stats' || k === 'authorPhotos' || k === 'board' || k === 'plan' || k === 'readlogs' || k === 'physnotes' || k === 'bgimage' || k.startsWith('bimg:') || /^(ocr|upl):/.test(k);
 function stripProgress(b) {
   if (b.isSeries) return;
   resetProgress(b, false);
@@ -4027,8 +4180,20 @@ function bkProg(f, txt) {
   $('#bkStatusSec').hidden = false;
   $('#bkFill').style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%';
   $('#bkStatus').textContent = txt || '';
+  bkLast = [f, txt || ''];
+  bkNotchSync();
 }
-let bkBusy = false;
+let bkBusy = false, bkLast = [0, ''], bkNotchOn = false, bkNotchT = null;
+// while a package is being built or imported the window can be closed: the progress moves to the bottom notch
+function bkNotchSync() {
+  if (ocrBusy) return;
+  const nt = $('#notch');
+  if (!$('#backup').hidden || (!bkBusy && !bkNotchOn)) { if (bkNotchOn && !$('#backup').hidden) { bkNotchOn = false; clearTimeout(bkNotchT); nt.hidden = true; document.body.classList.remove('hasnotch'); } return; }
+  clearTimeout(bkNotchT); bkNotchOn = true;
+  nt.classList.remove('fade'); nt.hidden = false; document.body.classList.add('hasnotch');
+  $('#notchFill').style.width = Math.round(Math.max(0, Math.min(1, bkLast[0])) * 100) + '%'; $('#notchTxt').textContent = bkLast[1];
+  if (!bkBusy) { bkNotchT = setTimeout(() => { nt.classList.add('fade'); bkNotchT = setTimeout(() => { nt.hidden = true; nt.classList.remove('fade'); document.body.classList.remove('hasnotch'); bkNotchOn = false; }, 400); }, 3500); }
+}
 async function exportPackage(withFiles, withProgress) {
   const recs = (await dbAll('books')).map(b => { const c = JSON.parse(JSON.stringify(b)); delete c._ts; return c; });
   if (!withProgress) recs.forEach(stripProgress);
@@ -4130,7 +4295,7 @@ async function importPackage(pk, wantFiles, wantProgress) {
 let bkPkg = null;
 $('#backupBtn').addEventListener('click', () => { $('#backup').hidden = false; });
 if (location.hash === '#backup') $('#backup').hidden = false;
-$('#bkX').addEventListener('click', () => { if (!bkBusy) $('#backup').hidden = true; });
+$('#bkX').addEventListener('click', () => { $('#backup').hidden = true; bkNotchSync(); });
 $('#bkExport').addEventListener('click', async () => {
   if (bkBusy) return;
   if (window.top !== window.self) {   // embedded (Notion): downloads and save dialogs are blocked in the frame
@@ -4156,7 +4321,7 @@ $('#bkExport').addEventListener('click', async () => {
     l.textContent = 'download again (' + (blob.size / 1048576).toFixed(1) + ' MB)';
     bkProg(1, (saved ? 'Saved. ' : 'Ready. If nothing was downloaded, use the link. ') + (wf ? '' : 'No files. ') + (wp ? '' : 'No progress.'));
   } catch (e) { bkProg(0, 'Could not build the package: ' + ((e && e.message) || e)); }
-  bkBusy = false; $('#bkExport').disabled = false;
+  bkBusy = false; $('#bkExport').disabled = false; bkNotchSync();
 });
 $('#bkPick').addEventListener('click', () => $('#bkFile').click());
 $('#bkFile').addEventListener('change', async e => {
@@ -4183,7 +4348,7 @@ $('#bkImport').addEventListener('click', async () => {
     bkProg(1, 'Imported: ' + r.books + ' new books, ' + r.files + ' files, progress updated on ' + r.progress);
     toast('Package imported');
   } catch (e) { bkProg(0, 'Could not import: ' + ((e && e.message) || e)); }
-  bkBusy = false; $('#bkImport').disabled = false;
+  bkBusy = false; $('#bkImport').disabled = false; bkNotchSync();
 });
 
 $('#settingsBtn').addEventListener('click', openSettings);
@@ -4288,7 +4453,7 @@ document.addEventListener('keydown', e => {
   closeSettings();
   if (!$('#wk').hidden) { $('#wk').hidden = true; wkState = null; }
   if (!$('#proc').hidden) procClose();
-  if (!bkBusy) $('#backup').hidden = true;
+  $('#backup').hidden = true; bkNotchSync();
 });
 
 $('#backBtn').addEventListener('click', () => closeBook());
@@ -4440,7 +4605,7 @@ async function reloadState() {
   const s0 = await dbGetLocal('meta', 'stats'); if (s0 && s0.days) stats = s0;
   const ap = await dbGetLocal('meta', 'authorPhotos'); if (ap) authorPhotos = ap;
   await loadWorks();
-  await loadAppearance(); await loadPlanDoc(); await loadBoard(); applyBg();
+  await loadWiki(); await loadAppearance(); await loadPlanDoc(); await loadBoard(); applyBg();
   renderLibrary();
 }
 let remoteT = null;
@@ -4562,16 +4727,18 @@ const BROW = 40, BGAP = 12, PITCH = 52;
 let fileKeys = new Set(), planDoc = { items: [] }, board = null, editing = false, bkSaveT = 0, bkOpen = null, menuEl = null, bkRsT = 0;
 const imgUrls = new Map(), wheelPos = new Map();
 const p2 = n => String(n).padStart(2, '0');
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const mondayOf = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
 const dayNum = k => Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) / 864e5;
 const secOf = k => (stats.days[k] && stats.days[k].sec) || 0;
 const initialsOf = t => (t || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 const hashOf = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const GRIP = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
 const IC = {
   pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>', plus: '<path d="M12 5v14M5 12h14"/>',
   reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', check: '<path d="M5 12l5 5 9-10"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-  up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', x: '<path d="M7 7l10 10M17 7 7 17"/>',
+  pin: '<path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/>', up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', x: '<path d="M7 7l10 10M17 7 7 17"/>',
   front: '<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 8h6M9 12h6"/>', spine: '<rect x="9" y="3" width="6" height="18" rx="1"/>',
   open: '<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5H5V5h5"/>', read: '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6Z"/>'
 };
@@ -4589,17 +4756,66 @@ const TEXS = [['none', 'Plain paint'], ['plaster', 'Plaster'], ['bricks', 'Brick
 const SPINES = ['#8c5a4a', '#5f7a8c', '#6f8a5f', '#a0726f', '#7d6a9a', '#b39a5a', '#4f7a74', '#9a5f4f', '#566a9a', '#8a8a6a', '#3f4a5f', '#a85a5a', '#6a4a3a', '#c2b08a'];
 const lumOf = hex => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
 const dataUri = s => 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")';
-function stoneSvg() {
-  let seed = 11; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const W = 180, rows = [38, 44, 38]; let y = 0, out = '';
-  rows.forEach(h => {
-    const ws = []; let t = 0; while (t < W - 30) { const w = 34 + rnd() * 34; ws.push(w); t += w; }
-    const tot = ws.reduce((a, b) => a + b, 0), k = W / tot; let x = 0;
-    ws.forEach(w0 => { const w = w0 * k; const lt = rnd() > .5; out += '<rect x="' + (x + 2).toFixed(1) + '" y="' + (y + 2) + '" width="' + (w - 4).toFixed(1) + '" height="' + (h - 4) + '" rx="9" fill="' + (lt ? 'rgba(255,255,255,' : 'rgba(0,0,0,') + (0.04 + rnd() * 0.08).toFixed(3) + ')" stroke="rgba(0,0,0,.34)" stroke-width="3"/>'; x += w; });
-    y += h;
+const mixRgb = (hex, t, k) => { const n = parseInt(hex.slice(1), 16), m = v => Math.round(v + (t - v) * k); return 'rgb(' + m(n >> 16) + ',' + m((n >> 8) & 255) + ',' + m(n & 255) + ')'; };
+const stoneCache = new Map();
+function stoneSvg(wall) {
+  if (stoneCache.has(wall)) return stoneCache.get(wall);
+  let seed = 23; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const W = 240, H = 176, SY = 1.25, HH = H * SY; // cells are computed in a squashed space, then stretched so stones are wider than tall
+  let o = '<defs><filter id="m"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/></filter></defs>';
+  o += '<rect width="' + W + '" height="' + HH + '" fill="' + mixRgb(wall, 0, .5) + '"/><rect width="' + W + '" height="' + HH + '" filter="url(#m)"/>';
+  for (let i = 0; i < 130; i++) o += '<circle cx="' + (rnd() * W).toFixed(1) + '" cy="' + (rnd() * HH).toFixed(1) + '" r="' + (0.5 + rnd() * 0.9).toFixed(1) + '" fill="' + (rnd() > .5 ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.22)') + '"/>';
+  // seeds: dart throwing on a torus, so there are no rows or columns
+  const D = 29, pts = [], dist = (a, b) => { let dx = Math.abs(a[0] - b[0]), dy = Math.abs(a[1] - b[1]); dx = Math.min(dx, W - dx); dy = Math.min(dy, H - dy); return Math.hypot(dx, dy); };
+  for (let t = 0; t < 9000 && pts.length < 80; t++) { const p = [rnd() * W, rnd() * H]; if (pts.every(q => dist(p, q) >= D)) pts.push(p); }
+  const all = []; pts.forEach((p, i) => { for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) all.push({ i, p: [p[0] + dx * W, p[1] + dy * H] }); });
+  const clip = (poly, a, b, c) => { // keep a*x+b*y<=c
+    const out = []; for (let i = 0; i < poly.length; i++) {
+      const P = poly[i], Q = poly[(i + 1) % poly.length], fp = a * P[0] + b * P[1] - c, fq = a * Q[0] + b * Q[1] - c;
+      if (fp <= 0) out.push(P);
+      if ((fp < 0 && fq > 0) || (fp > 0 && fq < 0)) { const t = fp / (fp - fq); out.push([P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t]); }
+    } return out;
+  };
+  const cells = pts.map((s, i) => {
+    let poly = [[s[0] - 90, s[1] - 90], [s[0] + 90, s[1] - 90], [s[0] + 90, s[1] + 90], [s[0] - 90, s[1] + 90]];
+    all.forEach(q => { if (q.p === s || (q.i === i && q.p[0] === s[0] && q.p[1] === s[1])) return; if (Math.hypot(q.p[0] - s[0], q.p[1] - s[1]) > 180) return;
+      poly = clip(poly, q.p[0] - s[0], q.p[1] - s[1], (q.p[0] * q.p[0] + q.p[1] * q.p[1] - s[0] * s[0] - s[1] * s[1]) / 2); });
+    return { s, poly };
   });
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + y + '">' + out + '</svg>';
+  const line = (a, b, col) => '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="' + col + '" stroke-width="1.4" stroke-linecap="round"/>';
+  const wraps = []; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) wraps.push([dx * W, dy * HH]);
+  cells.forEach(c => {
+    // inset towards the centre, round the corners a little, wobble every vertex
+    const cx = c.s[0], cy = c.s[1], base = c.poly.map(p => { const dx = p[0] - cx, dy = p[1] - cy, L = Math.hypot(dx, dy) || 1, k = Math.max(0.6, 1 - 2.6 / L); return [cx + dx * k + (rnd() - .5) * 3, (cy + dy * k + (rnd() - .5) * 3) * SY]; });
+    const f = rnd() > .5 ? mixRgb(wall, 255, rnd() * .12) : mixRgb(wall, 0, rnd() * .16);
+    const bb = base.reduce((m, p) => [Math.min(m[0], p[0]), Math.min(m[1], p[1]), Math.max(m[2], p[0]), Math.max(m[3], p[1])], [1e9, 1e9, -1e9, -1e9]);
+    const sp = []; for (let q = 0; q < 6; q++) sp.push([bb[0] + (bb[2] - bb[0]) * (.2 + rnd() * .6), bb[1] + (bb[3] - bb[1]) * (.2 + rnd() * .6), .6 + rnd() * .9, rnd() > .5]);
+    wraps.forEach(w => {
+      const P = base.map(p => [p[0] + w[0], p[1] + w[1]]);
+      if (bb[2] + w[0] < -4 || bb[0] + w[0] > W + 4 || bb[3] + w[1] < -4 || bb[1] + w[1] > HH + 4) return;
+      o += '<polygon points="' + P.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '" fill="' + f + '" stroke="' + mixRgb(wall, 0, .55) + '" stroke-width="1.6" stroke-linejoin="round"/>';
+      for (let i = 0; i < P.length; i++) {
+        const a = P[i], b = P[(i + 1) % P.length], ex = b[0] - a[0], ey = b[1] - a[1], L = Math.hypot(ex, ey) || 1, nx = ey / L, ny = -ex / L; // outward normal for a clockwise-in-screen polygon
+        const mx = (a[0] + b[0]) / 2 - (cx + w[0]), my = (a[1] + b[1]) / 2 - (cy * SY + w[1]), sg = (nx * mx + ny * my) >= 0 ? 1 : -1, d = -(nx + ny) * sg / Math.SQRT2; // >0 faces the light (top-left)
+        if (d > .15) o += line(a, b, 'rgba(255,255,255,' + Math.min(.3, d * .32).toFixed(2) + ')'); else if (d < -.15) o += line(a, b, 'rgba(0,0,0,' + Math.min(.32, -d * .34).toFixed(2) + ')');
+      }
+      sp.forEach(s => { o += '<circle cx="' + (s[0] + w[0]).toFixed(1) + '" cy="' + (s[1] + w[1]).toFixed(1) + '" r="' + s[2].toFixed(1) + '" fill="' + (s[3] ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.2)') + '"/>'; });
+    });
+  });
+  const r = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + HH + '">' + o + '</svg>'; stoneCache.set(wall, r); return r;
 }
+function grainSvg(horiz) {
+  let seed = 5; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const L = 220; let o = '';
+  for (let i = 0; i < 5; i++) {
+    const y = 1.8 + i * 3.2 + rnd() * 1.2, amp = 0.5 + rnd() * 1.3, x1 = L * (0.22 + rnd() * 0.2), x2 = L * (0.58 + rnd() * 0.22), dark = rnd() > 0.35;
+    o += '<path d="M0 ' + y.toFixed(1) + ' C' + x1.toFixed(0) + ' ' + (y + amp).toFixed(1) + ' ' + x2.toFixed(0) + ' ' + (y - amp).toFixed(1) + ' ' + L + ' ' + y.toFixed(1) + '" fill="none" stroke="' + (dark ? 'rgba(0,0,0,.34)' : 'rgba(255,255,255,.26)') + '" stroke-width="' + (0.8 + rnd() * 0.9).toFixed(1) + '" stroke-linecap="round"/>';
+  }
+  const kx = 40 + rnd() * 140;
+  o += '<ellipse cx="' + kx.toFixed(0) + '" cy="9" rx="8" ry="3" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1"/><ellipse cx="' + kx.toFixed(0) + '" cy="9" rx="3.6" ry="1.3" fill="rgba(0,0,0,.18)"/>';
+  return horiz ? '<svg xmlns="http://www.w3.org/2000/svg" width="' + L + '" height="18">' + o + '</svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="' + L + '"><g transform="translate(18 0) rotate(90)">' + o + '</g></svg>';
+}
+const GRAIN_H = dataUri(grainSvg(true)), GRAIN_V = dataUri(grainSvg(false));
 const BRICK = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32"><rect x="2" y="3" width="28" height="12" fill="rgba(255,255,255,.06)"/><rect x="34" y="3" width="28" height="12" fill="rgba(0,0,0,.06)"/><rect x="18" y="19" width="28" height="12" fill="rgba(255,255,255,.05)"/><rect x="50" y="19" width="12" height="12" fill="rgba(0,0,0,.07)"/><rect x="2" y="19" width="12" height="12" fill="rgba(0,0,0,.05)"/><path d="M0 1H64M0 17H64M0 1V17M32 1V17M16 17V33M48 17V33" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2"/></svg>';
 const PLASTER = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>';
 function wallStyle(node, c) {
@@ -4609,7 +4825,7 @@ function wallStyle(node, c) {
   let img = '', size = '';
   if (c.tex === 'plaster') { img = dataUri(PLASTER); size = '200px'; }
   else if (c.tex === 'bricks') { img = dataUri(BRICK); size = '64px 32px'; }
-  else if (c.tex === 'stones') { img = dataUri(stoneSvg()); }
+  else if (c.tex === 'stones') { img = dataUri(stoneSvg(wall)); size = '240px 220px'; }
   else if (c.tex === 'panels') { img = 'repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,rgba(0,0,0,.2) 2px 4px,rgba(0,0,0,0) 4px 46px)'; }
   else if (c.tex === 'stripes') { img = 'repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 18px,rgba(0,0,0,0) 18px 36px)'; }
   node.style.backgroundImage = (img ? img + ',' : '') + v;
@@ -4625,9 +4841,11 @@ const BT = {
   heat: { accent: true, w: 12, h: 6, minW: 6, minH: 4, cfg: { range: '', hideWE: false, goalMin: 30 }, title: () => 'Reading habit', fields: [{ k: 'goalMin', l: 'Minutes for a full square', t: 'number', min: 1, max: 600 }, { k: 'hideWE', l: 'Hide weekends', t: 'check' }] },
   bars: { accent: true, w: 4, h: 4, minW: 3, minH: 3, cfg: { kind: 'weekday' }, title: b => BARS[b.cfg.kind] || BARS.weekday, fields: [] },
   wheel: { accent: true, w: 4, h: 8, minW: 3, minH: 5, cfg: {}, title: () => 'Timewheel', fields: [], custom: wheelSettings },
-  works: { accent: true, w: 12, h: 14, minW: 6, auto: true, fixed: true, wset: [6, 12], cfg: { view: 'table', filter: 'all', file: 'any', sort: 'title', q: '' }, title: () => 'Works', fields: [] },
-  shelf: { w: 8, h: 5, minW: 4, auto: true, cfg: { mode: 'Completed', ids: [], front: {}, sort: 'mine', wood: 'oak', frame: 'shelves', wall: '#d9cdb2', tex: 'none' }, title: () => 'Bookshelf', fields: [], custom: shelfSettings, ownColor: true },
+  works: { accent: true, w: 12, h: 16, minW: 6, minH: 6, fixed: true, wset: [6, 12], cfg: { view: 'table', filter: 'all', file: 'any', sort: 'title', q: '' }, title: () => 'Works', fields: [] },
+  shelf: { w: 8, h: 5, minW: 4, auto: true, cfg: { mode: 'Completed', ids: [], front: {}, sort: 'mine', wood: 'oak', frame: 'shelves', wall: '#d9cdb2', tex: 'none', thick: 'time' }, title: () => 'Bookshelf', fields: [], custom: shelfSettings, ownColor: true },
   image: { w: 4, h: 6, minW: 2, minH: 2, noHead: true, cfg: { fit: 'cover', caption: '', has: false }, fields: [{ k: 'file', l: 'Picture', t: 'file' }, { k: 'fit', l: 'Fit', t: 'select', o: [['cover', 'Fill the block'], ['contain', 'Show it whole']] }, { k: 'caption', l: 'Caption', t: 'text', ph: 'none' }] },
+  quotes: { accent: true, w: 6, h: 7, minW: 3, minH: 4, cfg: { order: 'random' }, title: () => 'Quotes', fields: [{ k: 'order', l: 'Order', t: 'select', o: [['random', 'Random'], ['oldest', 'Oldest first'], ['newest', 'Newest first']] }] },
+  mark: { accent: true, w: 4, h: 5, minW: 2, minH: 3, cfg: { bid: '', t: 0 }, title: () => 'Bookmark', fields: [], custom: markSettings },
   note: { w: 4, h: 4, minW: 2, minH: 2, noHead: true, cfg: { text: 'Write something here.', big: false }, fields: [{ k: 'text', l: 'Text', t: 'area' }, { k: 'big', l: 'Large text', t: 'check' }] }
 };
 const ADD = [
@@ -4639,8 +4857,36 @@ const ADD = [
   { name: 'Timewheel', desc: 'Scrollable wheel: last read, reading now and what comes next.', type: 'wheel' },
   { name: 'Bookshelf', desc: 'Your books on real-looking shelves. Choose wood, wall and which books.', type: 'shelf' },
   { name: 'Image', desc: 'Any picture you like, to make the board yours.', type: 'image' },
+  { name: 'Quotes', desc: 'Scroll through the quotes and bookmarks you saved while reading.', type: 'quotes' },
+  { name: 'Bookmark', desc: 'One saved quote or bookmark, kept on the board.', type: 'mark' },
   { name: 'Note', desc: 'A quote, a goal, anything you want to write.', type: 'note' }
 ];
+/* ---------- saved quotes and bookmarks, gathered for the board ---------- */
+function allQuotes() {
+  const out = [];
+  books.forEach(bk => (bk.bookmarks || []).forEach(m => {
+    const root = bk.series ? (seriesOf(bk) || bk) : bk, w = workOf(root) || workOf(bk);
+    out.push({ bid: bk.id, m, t: m.t || 0, text: m.q || m.note || '', isQ: !!m.q, title: (w && w.title) || root.title || bk.title || '', page: m.page });
+  }));
+  phys.items.forEach(it => { const w = works.find(x => x.id === it.wid); if (!w) return; out.push({ bid: 'w:' + it.wid, m: it, t: it.t || 0, text: it.q || it.note || '', isQ: !!it.q, title: w.title, page: it.page || '' }); });
+  return out;
+}
+function quoteCard(q, pin) {
+  const c = el('div', { class: 'qcard' }, el('div', { class: 'qt' + (q.isQ ? '' : ' plain'), text: q.isQ ? '\u201C' + q.text + '\u201D' : (q.text || 'Bookmarked page') }),
+    el('div', { class: 'qs' }, el('span', { text: q.title }), q.page ? el('span', { text: 'Page ' + q.page }) : null));
+  if (pin) c.append(ibtn('Keep this one as its own block', IC.pin, e => {
+    const nb = mkBlock('mark', { bid: q.bid, t: q.t }); place(nb, board.blocks); board.blocks.push(nb); pack(); saveBoard(); toast('Saved as a block'); renderLib();
+  }, 'qpin'));
+  return c;
+}
+function markSettings(b, box) {
+  const all = allQuotes().sort((x, y) => y.t - x.t), s = el('select');
+  s.append(el('option', { value: '', text: 'Choose a bookmark...' }));
+  all.forEach(q => s.append(el('option', { value: q.bid + '|' + q.t, text: q.title + ' - ' + (q.text ? q.text.slice(0, 36) : 'page ' + q.page) })));
+  s.value = b.cfg.bid ? b.cfg.bid + '|' + b.cfg.t : '';
+  s.addEventListener('change', () => { const [bid, t] = s.value.split('|'); b.cfg.bid = bid || ''; b.cfg.t = +t || 0; saveBoard(); renderBlock(b); });
+  box.append(el('div', { class: 'oh' }, el('span', { text: 'Bookmark' }), s));
+}
 const mkBlock = (type, cfg) => ({ id: uid(), type, x: 0, y: 0, w: BT[type].w, h: BT[type].h, cfg: Object.assign(JSON.parse(JSON.stringify(BT[type].cfg)), cfg || {}) });
 
 /* ---- layout: blocks keep where you put them, gravity removes empty rows ---- */
@@ -4673,7 +4919,7 @@ async function loadBoard() {
     const T = BT[b.type];
     if (T.wset) b.w = b.w >= 9 ? 12 : 6;
     b.w = clamp(Math.round(b.w) || T.w, T.minW || 2, 12);
-    b.h = clamp(Math.round(b.h) || T.h, 2, 80);
+    b.h = clamp(Math.round(b.h) || T.h, T.minH || 2, 80);
     if (typeof b.x !== 'number' || typeof b.y !== 'number' || board.v !== 2) { place(b, placed); dirty = true; }
     b.x = clamp(b.x, 0, 12 - b.w); placed.push(b);
   });
@@ -4714,11 +4960,16 @@ function streaks() {
   while (secOf(dkey(d)) > 0) { cur++; d.setDate(d.getDate() - 1); }
   return { cur, best };
 }
+// seconds spent reading a work inside the app (its files, and the chapters of a series)
+function workTime(w) {
+  const ids = new Set(books.filter(x => x.workId === w.id).map(x => x.id));
+  return books.reduce((n, x) => n + (ids.has(x.id) || ids.has(x.series) || ids.has(x.parent) ? (x.timeRead || 0) : 0), 0);
+}
 const workCover = w => {
   if (!w) return '';
   if (w.cover) return w.cover;
-  const b = books.find(x => x.workId === w.id && !x.parent && (x.cover || x.coverCustom));
-  return b ? (coverOf(b) || '') : '';
+  const b = books.find(x => x.workId === w.id && !x.parent && (x.coverCustom || (x.coverSrc === 'page' && x.cover)));
+  return (b ? coverOf(b) : '') || wikiCoverOf(w) || (books.find(x => x.workId === w.id && !x.parent && x.cover) || {}).cover || '';
 };
 function metric(m) {
   const now = new Date(), tk = dkey(now);
@@ -4763,7 +5014,7 @@ function fileState(w) {
   const local = b => b.isSeries ? books.some(k => k.series === b.id && (fileKeys.has(k.fileId || k.id) || fileKeys.has(k.id + ':epub'))) : (fileKeys.has(b.fileId || b.id) || fileKeys.has(b.id + ':epub'));
   return bs.some(local) ? 'device' : 'cloud';
 }
-const FILE_LABEL = { device: 'on this device', cloud: 'in the cloud', none: 'no file' };
+const FILE_LABEL = { device: 'On this device', cloud: 'In the cloud', none: 'No file' };
 function sortWorks(l, sort) {
   const cmp = { title: (a, b) => a.title.localeCompare(b.title), author: (a, b) => (a.authors[0] || '').localeCompare(b.authors[0] || ''), status: (a, b) => a.status.localeCompare(b.status) || a.title.localeCompare(b.title), date: (a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title), genre: (a, b) => (a.genre || '~').localeCompare(b.genre || '~') || a.title.localeCompare(b.title) };
   return l.sort(cmp[sort] || cmp.title);
@@ -4773,7 +5024,7 @@ function sortWorks(l, sort) {
 const BR = {
   stat(b, body) {
     const m = metric(b.cfg.metric);
-    body.append(el('div', { class: 'v', text: m.v }), el('div', { class: 's', text: m.s }));
+    body.append(el('div', { class: 'v', text: m.v }), el('div', { class: 's', text: cap(m.s) }));
   },
   heat(b, body, afters, head) {
     const c = b.cfg, range = heatRange(c), R = rangeDays(range), rows = c.hideWE ? 5 : 7, goal = Math.max(1, c.goalMin || 30) * 60, tk = today();
@@ -4783,7 +5034,7 @@ const BR = {
     body.append(el('div', { class: 'lrow' }, seg));
     const wrap = el('div', { class: 'heatwrap' }); wrap.style.setProperty('--cols', R.cols); wrap.style.setProperty('--rows', rows);
     const mon = el('div', { class: 'heatmon' }), grid = el('div', { class: 'heatgrid' }), dl = el('div', { class: 'heatdays' });
-    const names = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+    const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     for (let r = 0; r < rows; r++) dl.append(el('span', { text: r % 2 === 0 ? names[r] : '' }));
     let lastM = -1, lastK = -9;
     for (let k = 0; k < R.cols; k++) {
@@ -4814,7 +5065,7 @@ const BR = {
       const from = new Date(end); from.setDate(from.getDate() - 52 * 7 + 1);
       const nm = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], sum = Array(7).fill(0), n = Array(7).fill(0);
       for (let d = new Date(from); d <= now; d.setDate(d.getDate() + 1)) { const i = (d.getDay() + 6) % 7; sum[i] += secOf(dkey(d)); n[i]++; }
-      items = nm.map((x, i) => ({ l: x.slice(0, 2), v: n[i] ? sum[i] / n[i] : 0, t: x + ': ' + fmtDur(n[i] ? sum[i] / n[i] : 0) + ' on average' }));
+      items = nm.map((x, i) => ({ l: cap(x.slice(0, 2)), v: n[i] ? sum[i] / n[i] : 0, t: cap(x) + ': ' + fmtDur(n[i] ? sum[i] / n[i] : 0) + ' on average' }));
     }
     const hi = items.reduce((a, x, i) => x.v > items[a].v ? i : a, 0);
     body.append(barsEl(items, hi));
@@ -4859,14 +5110,14 @@ const BR = {
   works(b, body, afters, head) {
     const c = b.cfg, statuses = ['Plan to read', 'Reading', 'Completed'], noFile = works.filter(w => fileState(w) === 'none').length;
     head.append(el('span', { class: 'n', text: works.length + ' total, ' + noFile + ' without a file' }), ibtn('Add a work', IC.plus, () => openWork(null)));
-    const q = el('input', { type: 'text', placeholder: 'search works...', value: c.q || '' });
+    const q = el('input', { type: 'text', placeholder: 'Search works...', value: c.q || '' });
     const vseg = el('div', { class: 'lseg' }); ['table', 'board', 'gallery'].forEach(v => vseg.append(el('button', { class: c.view === v ? 'on' : '', text: v, onclick: () => { c.view = v; saveBoard(); renderBlock(b); } })));
-    const mk = (opts, val, fn) => { const s = el('select'); opts.forEach(([v, l]) => s.append(el('option', { value: v, text: l }))); s.value = val; s.addEventListener('change', () => { fn(s.value); saveBoard(); renderRows(); }); return s; };
+    const mk = (opts, val, fn) => { const s = el('select'); opts.forEach(([v, l]) => s.append(el('option', { value: v, text: cap(l) }))); s.value = val; s.addEventListener('change', () => { fn(s.value); saveBoard(); renderRows(); }); return s; };
     body.append(el('div', { class: 'dbtools' }, q, vseg,
       mk([['all', 'all statuses'], ...statuses.map(s => [s, s.toLowerCase()])], c.filter, v => { c.filter = v; }),
       mk([['any', 'any file state'], ['none', 'no file'], ['has', 'has a file']], c.file, v => { c.file = v; }),
       mk([['title', 'sort: title'], ['author', 'sort: author'], ['status', 'sort: status'], ['date', 'sort: finished'], ['genre', 'sort: genre']], c.sort, v => { c.sort = v; })));
-    const area = el('div'); body.append(area);
+    const area = el('div', { class: 'dbarea' }); body.append(area);
     q.addEventListener('input', () => { c.q = q.value; saveBoard(); renderRows(); });
     let narrow = false;
     function renderRows() {
@@ -4884,7 +5135,7 @@ const BR = {
         area.append(cols);
       } else if (c.view === 'gallery') {
         const g = el('div', { class: 'gal' });
-        list.forEach(w => g.append(el('div', { class: 'nc', onclick: () => openWork(w) }, coverTile(workCover(w), w.title), el('div', { class: 'tt', text: w.title }), el('div', { class: 'lb', text: (w.status || '').toLowerCase() + ' - ' + FILE_LABEL[fileState(w)] }))));
+        list.forEach(w => g.append(el('div', { class: 'nc', onclick: () => openWork(w) }, coverTile(workCover(w), w.title), el('div', { class: 'tt', text: w.title }), el('div', { class: 'lb', text: (w.status || '') + ' - ' + FILE_LABEL[fileState(w)] }))));
         area.append(g);
       } else {
         const t = el('table', { class: 'dbt' }), cg = el('colgroup'), hd = el('tr');
@@ -4895,7 +5146,7 @@ const BR = {
           const fs = fileState(w), r = el('tr', { class: 'r', onclick: () => openWork(w) });
           r.append(el('td', {}, coverTile(workCover(w), w.title)), el('td', { class: 'l' }, el('div', { class: 'tt', text: w.title }), el('div', { class: 'au', text: (w.authors || []).join(', ') })));
           if (!narrow) r.append(el('td', { text: w.format || '' }), el('td', { text: w.genre || '' }));
-          r.append(el('td', {}, el('span', { class: 'pill s-' + w.status, text: (w.status || '-').toLowerCase() })), el('td', {}, el('span', { class: 'pill f-' + fs, text: FILE_LABEL[fs] })));
+          r.append(el('td', {}, el('span', { class: 'pill s-' + w.status, text: w.status || '-' })), el('td', {}, el('span', { class: 'pill f-' + fs, text: FILE_LABEL[fs] })));
           t.append(r);
         });
         area.append(t);
@@ -4906,7 +5157,7 @@ const BR = {
   },
   shelf(b, body, afters, head) {
     const c = b.cfg, node = body.parentElement, wd = WOODS[c.wood] || WOODS.oak;
-    wallStyle(node, c); node.style.setProperty('--w1', wd[1]); node.style.setProperty('--w2', wd[2]);
+    wallStyle(node, c); node.style.setProperty('--w1', wd[1]); node.style.setProperty('--w2', wd[2]); node.style.setProperty('--gh', GRAIN_H); node.style.setProperty('--gv', GRAIN_V);
     let l;
     if (c.mode === 'picked') l = (c.ids || []).map(id => works.find(w => w.id === id)).filter(Boolean);
     else l = works.filter(w => c.mode === 'all' || w.status === c.mode);
@@ -4915,11 +5166,13 @@ const BR = {
     const box = el('div', { class: 'shelf' + (c.frame === 'full' ? ' full' : '') }); body.append(box);
     const spec = w => {
       const ha = hashOf((w.authors && w.authors[0]) || w.title), ht = hashOf(w.title), col = SPINES[ht % SPINES.length];
-      if (c.front && c.front[w.id]) return { front: true, w: 76, h: 114, rot: ((ha % 5) - 2) * 0.7, col };
-      return { w: 26 + (ha % 13), h: 118 + ((ha >> 4) % 38), col, fg: lumOf(col) > 0.6 ? '#1d1a17' : '#f4efe6' };
+      if (c.front && c.front[w.id]) return { front: true, w: 76, h: 114, col };
+      const tm = c.thick === 'shape' ? 0 : workTime(w) / 60, th = tm > 0 ? 24 + Math.min(34, Math.round(Math.sqrt(tm) * 1.7)) : 26 + (ha % 13);
+      return { w: th, h: 118 + ((ha >> 4) % 38), col, fg: lumOf(col) > 0.6 ? '#1d1a17' : '#f4efe6' };
     };
     afters.push(() => {
-      const W = Math.max(160, box.clientWidth - (c.frame === 'full' ? 16 : 12)); box.replaceChildren();
+      const W = Math.max(160, box.clientWidth - (c.frame === 'full' ? 48 : 12)); box.replaceChildren();
+      if (c.frame === 'full') ['t', 'l', 'r'].forEach(k => box.append(el('div', { class: 'fr ' + k })));
       let sb = null, used = 0;
       const newRow = () => { const r = el('div', { class: 'srow' }); sb = el('div', { class: 'sb' }); r.append(sb, el('div', { class: 'sboard' })); box.append(r); used = 0; };
       l.forEach(w => {
@@ -4928,7 +5181,7 @@ const BR = {
         used += need;
         let it;
         if (s.front) {
-          it = el('div', { class: 'book fbook', title: w.title }); it.style.background = s.col; it.style.width = s.w + 'px'; it.style.height = s.h + 'px'; it.style.transform = 'rotate(' + s.rot + 'deg)';
+          it = el('div', { class: 'book fbook', title: w.title }); it.style.background = s.col; it.style.width = s.w + 'px'; it.style.height = s.h + 'px';
           const src = workCover(w);
           if (src) { const im = new Image(); im.src = src; im.alt = ''; im.onerror = () => { im.remove(); it.append(document.createTextNode(w.title)); }; it.append(im); } else it.append(document.createTextNode(w.title));
         } else {
@@ -4950,6 +5203,30 @@ const BR = {
       if (u) img.src = u;
       if (c.caption && body.parentElement) body.parentElement.append(el('div', { class: 'bkimgc', text: c.caption }));
     });
+  },
+  quotes(b, body, afters) {
+    const c = b.cfg, all = allQuotes();
+    if (!all.length) { body.append(el('div', { class: 'bkempty', text: 'Save quotes and bookmarks while you read and they will show up here.' })); return; }
+    const order = () => { const a = all.slice(); if (c.order === 'oldest') a.sort((x, y) => x.t - y.t); else if (c.order === 'newest') a.sort((x, y) => y.t - x.t); else for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const sc = el('div', { class: 'qscroll' }), tag = el('div', { class: 'qtag', text: 'You have seen them all. Starting again' });
+    body.append(sc, tag);
+    let round = 0, H = 200, last = 1, tt = 0;
+    const addRound = () => { round++; order().forEach(q => { const cd = quoteCard(q, true); cd.dataset.r = round; cd.style.height = H + 'px'; sc.append(cd); }); };
+    afters.push(() => {
+      H = sc.clientHeight || 200; addRound();
+      sc.addEventListener('scroll', () => {
+        const i = Math.round(sc.scrollTop / H), cd = sc.children[i]; if (!cd) return;
+        if (i >= sc.children.length - 2) addRound();
+        const r = +cd.dataset.r; if (r > last) { tag.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => tag.classList.remove('on'), 2600); }
+        last = r;
+      }, { passive: true });
+    });
+  },
+  mark(b, body) {
+    const c = b.cfg, ph = String(c.bid).startsWith('w:'), bk = ph ? { id: c.bid } : books.find(x => x.id === c.bid), m = ph ? phys.items.find(k => 'w:' + k.wid === c.bid && (k.t || 0) === c.t) : bk && (bk.bookmarks || []).find(k => (k.t || 0) === c.t);
+    if (!bk) { body.append(el('div', { class: 'bkempty', text: c.bid ? 'This bookmark no longer exists.' : 'Choose a bookmark in the settings of this block.' })); return; }
+    if (!m) { body.append(el('div', { class: 'bkempty', text: 'This bookmark no longer exists.' })); return; }
+    const q = allQuotes().find(x => x.m === m); body.append(quoteCard(q, false));
   },
   note(b, body) {
     body.append(el('div', { class: b.cfg.big ? 'big' : 'tx', text: b.cfg.text || '' }));
@@ -5051,14 +5328,14 @@ function renderTools() {
   const t = $('#libTools'); if (!t) return; t.replaceChildren();
   const mk = (tip, path, fn, cls) => { const b = el('button', { class: 'iconbtn tip ' + (cls || ''), 'data-tip': tip, 'aria-label': tip, type: 'button' }); b.append(svgEl(path)); b.addEventListener('click', fn); return b; };
   if (editing) {
-    t.append(mk('add a block', IC.plus, () => { $('#bkAddM').hidden = false; }));
+    t.append(mk('Add a block', IC.plus, () => { $('#bkAddM').hidden = false; }));
     let armT = 0;
-    const rb = mk('reset layout', IC.reset, () => {
-      if (!rb.classList.contains('arm')) { rb.classList.add('arm'); rb.dataset.tip = 'press again to confirm'; armT = setTimeout(() => { rb.classList.remove('arm'); rb.dataset.tip = 'reset layout'; }, 2500); return; }
+    const rb = mk('Reset layout', IC.reset, () => {
+      if (!rb.classList.contains('arm')) { rb.classList.add('arm'); rb.dataset.tip = 'Press again to confirm'; armT = setTimeout(() => { rb.classList.remove('arm'); rb.dataset.tip = 'Reset layout'; }, 2500); return; }
       clearTimeout(armT); board = defaultBoard(); saveBoard(); renderLib();
     });
-    t.append(rb, mk('done', IC.check, () => { editing = false; renderLib(); }, 'on'));
-  } else t.append(mk('edit the board', IC.pencil, () => { editing = true; renderLib(); }));
+    t.append(rb, mk('Done', IC.check, () => { editing = false; renderLib(); }, 'on'));
+  } else t.append(mk('Edit the board', IC.pencil, () => { editing = true; renderLib(); }));
 }
 async function renderLib() {
   if (tab !== 'library') return;
@@ -5078,16 +5355,30 @@ function buildAddMenu() {
   ADD.forEach(a => box.append(el('button', { class: 'bkopt', onclick: () => addBlock(a) }, el('b', { text: a.name }), el('span', { text: a.desc }))));
 }
 function addBlock(a) {
-  const b = mkBlock(a.type, a.cfg); place(b, board.blocks); board.blocks.push(b); pack(); saveBoard(); $('#bkAddM').hidden = true; editing = true; renderLib();
+  const b = mkBlock(a.type, a.cfg); place(b, board.blocks); board.blocks.push(b); pack(); saveBoard(); $('#bkAddM').hidden = true; editing = true; renderLib().then(() => { if (a.type === 'mark') openBlockSettings(b); });
   setTimeout(() => { const n = document.querySelector('.bk[data-id="' + b.id + '"]'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (a.type === 'image') openBlockSettings(b); }, 80);
 }
 function picker(box, label, get, set, cands, onChange) {
   const wrap = el('div', { class: 'picker' }); box.append(el('div', { class: 'muted', text: label }), wrap);
-  const mv = (i, d) => { const a = get().slice(), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; set(a); draw(); onChange(); };
+  // drag a row by its six-dot grip; the others make room as it passes them
+  function dragRow(ev, row) {
+    ev.preventDefault(); const g = ev.currentTarget; g.setPointerCapture(ev.pointerId);
+    row.classList.add('drag'); let lastY = ev.clientY;
+    const move = e => {
+      const rows = [...wrap.querySelectorAll('.prow')]; lastY = e.clientY;
+      for (const o of rows) { if (o === row) continue; const r = o.getBoundingClientRect(), mid = r.top + r.height / 2, me = row.getBoundingClientRect(); if (e.clientY < mid && me.top > r.top) { o.before(row); break; } if (e.clientY > mid && me.top < r.top) { o.after(row); break; } }
+    };
+    const up = () => {
+      g.removeEventListener('pointermove', move); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up);
+      row.classList.remove('drag'); const ids = [...wrap.querySelectorAll('.prow')].map(r => r.dataset.id);
+      if (ids.join() !== get().join()) { set(ids); onChange(); } draw();
+    };
+    g.addEventListener('pointermove', move); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+  }
   function draw() {
     wrap.replaceChildren(); const ids = get();
-    ids.forEach((id, i) => { const w = works.find(x => x.id === id); if (!w) return; wrap.append(el('div', { class: 'prow' }, el('span', { class: 'pt', text: w.title }), ibtn('Move up', IC.up, () => mv(i, -1), 'sm2'), ibtn('Move down', IC.down, () => mv(i, 1), 'sm2'), ibtn('Remove', IC.x, () => { set(ids.filter((_, j) => j !== i)); draw(); onChange(); }, 'sm2'))); });
-    const sel = el('select'); sel.append(el('option', { value: '', text: 'add a work...' }));
+    ids.forEach((id, i) => { const w = works.find(x => x.id === id); if (!w) return; const r = el('div', { class: 'prow' }, el('span', { class: 'grip', title: 'Drag to reorder' }), el('span', { class: 'pt', text: w.title }), ibtn('Remove', IC.x, () => { set(ids.filter((_, j) => j !== i)); draw(); onChange(); }, 'sm2')); r.dataset.id = id; const g = r.querySelector('.grip'); g.innerHTML = GRIP; g.addEventListener('pointerdown', ev => dragRow(ev, r)); wrap.append(r); });
+    const sel = el('select'); sel.append(el('option', { value: '', text: 'Add a work...' }));
     cands().filter(w => !ids.includes(w.id)).sort((a, c) => a.title.localeCompare(c.title)).forEach(w => sel.append(el('option', { value: w.id, text: w.title })));
     sel.addEventListener('change', () => { if (!sel.value) return; set([...get(), sel.value]); draw(); onChange(); });
     wrap.append(sel);
@@ -5099,10 +5390,12 @@ function wheelSettings(b, box) {
 }
 function shelfSettings(b, box, rebuild) {
   const c = b.cfg, row = (l, i) => box.append(el('div', { class: 'oh' }, el('span', { text: l }), i));
-  const sel = (key, opts, after) => { const s = el('select'); opts.forEach(([v, l]) => s.append(el('option', { value: v, text: l }))); s.value = c[key]; s.addEventListener('change', () => { c[key] = s.value; saveBoard(); renderBlock(b); if (after) rebuild(); }); return s; };
+  const sel = (key, opts, after) => { const s = el('select'); opts.forEach(([v, l]) => s.append(el('option', { value: v, text: cap(l) }))); s.value = c[key]; s.addEventListener('change', () => { c[key] = s.value; saveBoard(); renderBlock(b); if (after) rebuild(); }); return s; };
   row('Books', sel('mode', [['picked', 'Picked by me'], ['Completed', 'Finished'], ['Reading', 'Reading'], ['Plan to read', 'Plan to read'], ['all', 'All of them']], true));
   if (c.mode === 'picked') picker(box, 'Your books', () => c.ids || [], ids => { c.ids = ids; }, () => works, () => { saveBoard(); renderBlock(b); });
   row('Order', sel('sort', [['mine', 'As I put them'], ['title', 'Title'], ['author', 'Author'], ['date', 'Finished date'], ['genre', 'Genre']]));
+  if (!c.thick) c.thick = 'time';
+  row('Spine thickness', sel('thick', [['time', 'By time I read it'], ['shape', 'By the author']]));
   row('Wood', sel('wood', Object.entries(WOODS).map(([k, v]) => [k, v[0]])));
   row('Bookcase', sel('frame', [['shelves', 'Only the shelves'], ['full', 'Full bookcase']]));
   row('Wall texture', sel('tex', TEXS));
@@ -5118,7 +5411,7 @@ function openBlockSettings(b) {
   const row = (label, input) => box.append(el('div', { class: 'oh' }, el('span', { text: label }), input));
   T.fields.forEach(f => {
     const v = b.cfg[f.k];
-    if (f.t === 'select') { const s = el('select'); f.o.forEach(([val, l]) => s.append(el('option', { value: val, text: l }))); s.value = v; s.addEventListener('change', () => { b.cfg[f.k] = s.value; saveBoard(); renderBlock(b); $('#bkmTitle').textContent = T.title ? T.title(b) : $('#bkmTitle').textContent; }); row(f.l, s); }
+    if (f.t === 'select') { const s = el('select'); f.o.forEach(([val, l]) => s.append(el('option', { value: val, text: cap(l) }))); s.value = v; s.addEventListener('change', () => { b.cfg[f.k] = s.value; saveBoard(); renderBlock(b); $('#bkmTitle').textContent = T.title ? T.title(b) : $('#bkmTitle').textContent; }); row(f.l, s); }
     else if (f.t === 'number') { const i = el('input', { type: 'number', min: String(f.min), max: String(f.max), value: String(v), style: 'width:80px;text-align:center' }); i.addEventListener('change', () => { b.cfg[f.k] = clamp(parseInt(i.value, 10) || f.min, f.min, f.max); saveBoard(); renderBlock(b); }); row(f.l, i); }
     else if (f.t === 'check') { const c = el('input', { type: 'checkbox' }); c.checked = !!v; c.addEventListener('change', () => { b.cfg[f.k] = c.checked; saveBoard(); renderBlock(b); }); row(f.l, c); }
     else if (f.t === 'area') { const a = el('textarea', { rows: '5', style: 'width:100%;height:110px' }); a.value = v || ''; a.addEventListener('input', () => { b.cfg[f.k] = a.value; saveBoard(); clearTimeout(a._t); a._t = setTimeout(() => renderBlock(b), 400); }); box.append(el('div', { class: 'muted', text: f.l }), a); }
@@ -5131,7 +5424,7 @@ function openBlockSettings(b) {
     if (T.accent) {
       const seg = el('div', { class: 'lseg' });
       [['bg', 'background'], ['accent', 'accent']].forEach(([v, l]) => seg.append(el('button', { class: colorTarget === v ? 'on' : '', type: 'button', text: l, onclick: () => { colorTarget = v; rebuild(); } })));
-      box.append(el('div', { class: 'muted', text: 'Colour of' }), seg);
+      box.append(el('div', { class: 'oh' }, el('span', { text: 'Colour of' }), seg));
     } else box.append(el('div', { class: 'muted', text: 'Colour' }));
     const key = colorTarget === 'bg' ? 'color' : 'accent', list = colorTarget === 'bg' ? COLORS : ACCENTS;
     const sw = el('div', { class: 'swatches' }); box.append(sw);
@@ -5195,6 +5488,21 @@ function fillGenres(cur) {
   const sel = $('#wkGenre'); sel.replaceChildren(el('option', { value: '', text: 'none' }), ...[...g].sort().map(x => el('option', { value: x, text: x })), el('option', { value: '__new', text: 'new genre...' }));
 }
 $('#wkGenre').addEventListener('change', () => { const n = $('#wkGenreNew'); n.hidden = $('#wkGenre').value !== '__new'; if (!n.hidden) n.focus(); });
+function renderPhys() {
+  const w = wkState && wkState.w, box = $('#wkPhysList'); $('#wkPhys').hidden = false;
+  box.replaceChildren();
+  const add = $('#wkPhysAdd'); add.disabled = !w; $('#wkPhysQ').disabled = !w;
+  $('#wkPhysQ').placeholder = w ? 'A quote or a note from the book you are reading on paper...' : 'Save the work first, then you can add quotes from its paper copy';
+  if (!w) return;
+  phys.items.filter(i => i.wid === w.id).sort((a, b) => a.t - b.t).forEach(i => {
+    box.append(el('div', { class: 'physit' }, el('span', { class: 'pg', text: i.page ? String(i.page) : '-' }), el('span', { text: i.q || i.note }), ibtn('Delete', IC.x, async () => { phys.items = phys.items.filter(x => x !== i); await savePhys(); renderPhys(); }, 'sm2')));
+  });
+}
+$('#wkPhysAdd').addEventListener('click', async () => {
+  const w = wkState && wkState.w, t = $('#wkPhysQ').value.trim(); if (!w || !t) return;
+  phys.items.push({ wid: w.id, q: t, note: '', page: +$('#wkPhysPg').value || 0, t: Date.now() });
+  $('#wkPhysQ').value = ''; await savePhys(); renderPhys(); toast('Saved');
+});
 function openWork(w, linkEd) {
   if (!gs()) { toast(window.GS && GS.enabled ? 'Sign in to add works' : 'Set up your Supabase account first (see SETUP)'); return; }
   wkState = { w: w || null, linkEd: !!linkEd };
@@ -5212,7 +5520,7 @@ function openWork(w, linkEd) {
   $('#wkDel').hidden = !w;
   $('#wkSave').disabled = !$('#wkTitle').value.trim();
   $('#wkIsbn').value = ''; $('#wkIsbnMsg').textContent = '';
-  $('#wk').hidden = false;
+  $('#wk').hidden = false; $('#wkPhysQ').value = ''; $('#wkPhysPg').value = ''; renderPhys();
   refreshWkFile();
 }
 $('#wkTitle').addEventListener('input', () => { $('#wkSave').disabled = !$('#wkTitle').value.trim(); });
@@ -5292,6 +5600,7 @@ async function refreshWkFile() {
   try { fileKeys = new Set(await dbKeys('files')); } catch (e) {}
   const fs = fileState(w), bs = wkBooks(w);
   $('#wkFileTxt').textContent = 'File: ' + FILE_LABEL[fs];
+  const tr = workTime(w); $('#wkTime').textContent = tr > 0 ? fmtDur(tr) : 'None yet';
   $('#wkOpen').hidden = !bs.length || fs === 'cloud' && !bs.length;
   $('#wkDl').hidden = fs !== 'cloud' || bs.every(b => b.isSeries);
   $('#wkAttach').hidden = fs !== 'none';
@@ -5356,7 +5665,7 @@ $('#eWorkEdit').addEventListener('click', () => { const w = edWork(); if (w) ope
     const n = await autoLinkAll(false);
     if (n) toast('Linked ' + n + (n === 1 ? ' book' : ' books') + ' to your Books database');
   } catch (e) {}
-  await loadAppearance(); await loadPlanDoc(); await loadBoard();
+  await loadWiki(); await loadAppearance(); await loadPlanDoc(); await loadBoard();
   showView('library');
   setTab(settings.start || 'read');
   renderLibrary();
