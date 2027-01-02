@@ -18,7 +18,7 @@
 <style>
 /* ============ PALETTE: every color lives in this block ============ */
 :root{
-  --bg:#191919;          /* page background, same as Notion */
+  --bg:#191919;          /* page background */
   --card:#252525;        /* cards and panels */
   --card2:#2e2e2e;       /* buttons and inputs on top of a card */
   --card3:#383838;       /* hover */
@@ -36,6 +36,7 @@
   --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;scrollbar-color:#3a3a3a transparent}
+html:has(#library.tab-lib){scrollbar-width:none}html:has(#library.tab-lib)::-webkit-scrollbar{display:none}#library.tab-lib{scrollbar-width:none}#library.tab-lib::-webkit-scrollbar{display:none}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.5 var(--font);overflow:hidden}
 button,input{font:inherit;color:inherit}
@@ -271,15 +272,17 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .bkimgc{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.65));font-size:12px;color:#fff;pointer-events:none}
 .bk-quotes .bkb,.bk-mark .bkb{position:relative}
 .qscroll{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}.qscroll::-webkit-scrollbar{display:none}
-.qcard{scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:8px 22px;position:relative;box-sizing:border-box}
+.qcard{scroll-snap-align:start;scroll-snap-stop:always;padding:6px 2px;box-sizing:border-box}
 .bk-mark .qcard{flex:1}
-.qcard .qt{font-size:17px;line-height:1.4;font-style:italic;font-weight:500;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}.qcard .qt.plain{font-style:normal;color:var(--muted)}
-.qcard .qs{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--muted)}.qcard .qs span:first-child{color:var(--text);opacity:.8}
-.qcard .qpin{position:absolute;right:2px;bottom:2px;background:var(--card3)}
+.qbox{height:100%;width:100%;box-sizing:border-box;border-radius:14px;padding:16px 18px 11px;display:flex;flex-direction:column;gap:10px;background:#191919;color:#e8e6e3;overflow:hidden}
+.qbox .qt{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:1.45;font-style:italic}.qbox .qt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}.qbox .qt.plain{font-style:normal;opacity:.6}
+.qbox .qs{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:10px;opacity:.6;flex:none}.qbox .qs span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.qbox .qs span:last-child{flex:none}
+.bk-quotes .qpin{position:absolute;right:8px;top:14px;z-index:2;background:var(--card3)}
 .qtag{position:absolute;top:0;left:50%;transform:translate(-50%,-8px);background:var(--accent,#f0f0f0);color:#191919;font-size:11px;font-weight:600;padding:4px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;white-space:nowrap}
 .qtag.on{opacity:1;transform:translate(-50%,0)}
 .physit{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:12px;border-bottom:1px solid rgba(255,255,255,.06)}.physit .pg{color:var(--accent-hi);flex:none;min-width:22px;font-weight:600}.physit span:nth-child(2){flex:1;font-style:italic;color:var(--text)}
-#wkPhysQ{width:100%;box-sizing:border-box;resize:vertical;background:var(--card2);color:var(--text);border:0;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;margin:6px 0}
+#wkPhysQ{width:100%;box-sizing:border-box;resize:none;height:84px;padding-bottom:26px;display:block;background:var(--card2);color:var(--text);border:0;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;margin:0}
+.physbox{position:relative;margin:6px 0}.physbox input{position:absolute;right:10px;bottom:7px;width:54px;text-align:right;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:12px;padding:0}.physbox input::placeholder{color:#777}.physbox input:focus::placeholder{color:transparent}
 .bkempty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;font-size:12px;padding:10px}
 .wheel{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .wheel::-webkit-scrollbar{display:none}
@@ -321,9 +324,10 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .fbook::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.16) 5%,rgba(0,0,0,0) 13%,rgba(0,0,0,0) 90%,rgba(0,0,0,.18));pointer-events:none}
 .bkmenu{position:fixed;z-index:60;display:flex;gap:6px;background:#1c1c1c;border-radius:999px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 /* works database */
-.dbtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:none}
-.dbtools input[type=text]{flex:1;min-width:120px;height:28px;border-radius:999px}
-.dbtools select{height:28px;padding:0 28px 0 12px;font-size:12px}
+.dbtools{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;flex:none;min-width:0}
+.dbtools input[type=text]{flex:1 1 40px;min-width:36px;height:28px;border-radius:999px}
+.dbtools select{height:28px;padding:0 24px 0 10px;font-size:12px;flex:0 1 auto;min-width:0;max-width:130px;text-overflow:ellipsis}
+.dbtools .lseg{flex:none;flex-wrap:nowrap}
 .dbt{width:100%;border-collapse:collapse;table-layout:fixed}
 .dbarea{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
 .dbarea::-webkit-scrollbar{display:none}
@@ -338,7 +342,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .dbt .cv img,.bcard .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .dbt .tt{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dbt .au{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{display:inline-block;font-size:11px;line-height:1;padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--muted);white-space:nowrap}
+.pill{display:inline-block;font-size:11px;line-height:1;padding:4px 9px;border-radius:999px;background:#3d3d3d;color:#e8e8e8;white-space:nowrap}
 .pill::first-letter{text-transform:uppercase}
 .pill.s-Reading{background:#3d3d3d;color:#e8e8e8}
 .pill.s-Completed{background:var(--accent-hi);color:#191919}
@@ -406,7 +410,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 #zoomv:hover{background:var(--card2)}
 #timer{color:var(--muted);min-width:44px;text-align:right;font-variant-numeric:tabular-nums;display:inline-block}
 #tbox{position:relative;display:inline-block;cursor:pointer;padding:2px 0}
-#tlid{position:absolute;left:-8px;right:-8px;top:-5px;bottom:-5px;border-radius:9px;background:#0e0e0e;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;transform:translateY(-78%);opacity:0;transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .2s}
+#tlid{position:absolute;left:-8px;right:-8px;top:-5px;bottom:-5px;border-radius:9px;background:#0e0e0e;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 6px rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;box-sizing:border-box;transform:translateY(-78%);opacity:0;transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .2s}
 #tlid b{display:block;width:18px;height:3px;border-radius:2px;background:#4a4a4a}
 #tbox:hover #tlid{opacity:1;transform:translateY(-70%)}
 #tbox.lid #tlid{opacity:1;transform:none}
@@ -569,8 +573,8 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .cp.on{outline:2px solid var(--accent-hi);outline-offset:-2px}
 #pop .cp,#pop .cp.on{background:var(--b);color:var(--f)}
 #sizeV{min-width:30px;text-align:center;color:var(--text);font-variant-numeric:tabular-nums}
-.swatches{display:flex;gap:8px;flex-wrap:wrap}
-.thsw{display:grid;grid-template-columns:repeat(4,30px);gap:10px;margin-top:8px}.thsw .sw{display:block}
+.swatches{display:grid;grid-template-columns:repeat(6,26px);gap:8px;justify-content:end}.swatches .sw{width:26px;height:26px}
+.thsw{display:grid;grid-template-columns:repeat(6,24px);gap:8px;justify-content:end}.thsw .sw{width:24px;height:24px}.thsw .sw{display:block}
 .small{font-size:11px}
 </style>
 </head>
@@ -623,7 +627,6 @@ input[type=date]::-webkit-datetime-edit{padding:0}
         <div class="osec">
           <div class="fl"><span>Linked work</span>
             <div class="row mid"><span id="eWork" style="color:var(--text)"></span><span class="spacer"></span>
-              <a id="eOpen" class="btnlink" target="_blank" rel="noopener" hidden>open in notion</a>
               <button id="eWorkEdit" hidden>edit</button><button id="eWorkBtn">choose</button><button id="eUnlink">unlink</button></div>
             <div id="pick" hidden><input id="pickQ" type="text" placeholder="search your works..."><div id="pickList" class="list"></div><button id="pickNew">add a new work</button></div>
           </div>
@@ -706,7 +709,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
           <label class="fl">Date finished<input id="wkDate" type="date"></label></div>
         <div class="osec"><label class="fl">Cover image URL<input id="wkCover" type="text" placeholder="https://..."></label></div>
         <div class="osec" id="wkFileSec" hidden><div class="oh"><span>Time read in the app</span><span id="wkTime" class="muted"></span></div><div class="oh"><span id="wkFileTxt"></span><span class="seg"><button id="wkOpen" class="sm" hidden>open</button><button id="wkDl" class="sm" hidden>download</button><button id="wkAttach" class="sm" hidden>attach file</button><button id="wkRm" class="sm" hidden>remove file</button></span></div><input type="file" id="wkFileIn" accept="application/pdf,.pdf,application/epub+zip,.epub" hidden></div>
-        <div class="osec" id="wkPhys"><div class="oh"><span>Saved from the physical copy</span></div><div id="wkPhysList"></div><textarea id="wkPhysQ" rows="3" placeholder="A quote or a note from the book you are reading on paper..."></textarea><div class="oh"><span>Page</span><input type="number" id="wkPhysPg" min="0" max="9999" style="width:80px"></div><button type="button" id="wkPhysAdd" class="sm">Add</button></div>
+        <div class="osec" id="wkPhys"><div class="oh"><span>Saved from the physical copy</span></div><div id="wkPhysList"></div><div class="physbox"><textarea id="wkPhysQ" rows="3"></textarea><input type="number" id="wkPhysPg" min="0" max="9999" placeholder="Page"></div><button type="button" id="wkPhysAdd" class="sm">Add</button></div>
         <div class="osec foot"><button id="wkSave" class="primary" disabled>Save</button><button id="wkDel" class="sm" hidden>delete work</button></div>
       </div>
     </div>
@@ -732,7 +735,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
           <div class="oh"><span id="syncTxt" class="muted"></span><button id="importWorks" class="sm" hidden>import reads.json</button></div>
           <div class="oh" id="drvRow" hidden><span id="drvTxt" class="muted"></span><button id="drvBtn" class="sm">connect</button></div></div>
         <div class="osec"><div class="oh"><span>Open on</span><div class="seg" id="startSeg"><button data-s="read">Read</button><button data-s="library">Library</button></div></div></div>
-        <div class="osec" id="themeSec"><div class="muted">Background colour</div><div class="thsw" id="thBg"></div><div class="muted" style="margin-top:12px">Accent colour (cards and buttons in Read)</div><div class="thsw" id="thAcc"></div></div>
+        <div class="osec" id="themeSec"><div class="oh"><span>Accent colour (Read)</span><div class="thsw" id="thAcc"></div></div></div>
         <div class="osec" id="bgSec">
           <div class="oh"><span>Background image</span><span class="seg"><button id="bgPick" class="sm">choose</button><button id="bgClearBtn" class="sm" hidden>remove</button></span></div>
           <div class="oh" id="bgRow1"><span>Apply to</span><div class="seg" id="bgSeg"><button data-b="read">Read</button><button data-b="library">Library</button><button data-b="both">Both</button></div></div>
@@ -1024,13 +1027,13 @@ async function loadWorks() {
 const workOf = b => (b && b.workId) ? works.find(w => w.id === b.workId) : null;
 const authorKey = b => ((b && b.author) || '').split(/\s*[,;]\s*/)[0].trim();
 const initials = n => { const p = (n || '').split(/\s+/).filter(Boolean); return p.length ? ((p[0][0] || '') + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase() : '?'; };
-// covers from Wikipedia: used when a work has no picture of its own (only looked up while online, and remembered)
+// automatic covers: used when a work has no picture of its own (only looked up while online, and remembered)
 let wikiCache = {}, wikiQ = [], wikiRun = 0, wikiT = null;
 let phys = { items: [] };
 async function loadPhys() { try { phys = (await dbGet('meta', 'physnotes')) || { items: [] }; if (!phys.items) phys.items = []; } catch (e) { phys = { items: [] }; } }
 async function savePhys() { try { await dbPut('meta', phys, 'physnotes'); } catch (e) {} }
 async function loadWiki() {
-  await loadPhys(); try { wikiCache = (await dbGet('meta', 'wikicovers')) || {}; } catch (e) { wikiCache = {}; } }
+  await loadPhys(); try { wikiCache = (await dbGet('meta', 'autocovers')) || {}; } catch (e) { wikiCache = {}; } }
 function wikiCoverOf(w) {
   if (!w) return '';
   const c = wikiCache[w.id];
@@ -1042,27 +1045,41 @@ function wikiAsk(w) {
   if (!navigator.onLine || wikiQ.some(x => x.id === w.id) || (wikiCache[w.id] && wikiCache[w.id].busy)) return;
   wikiQ.push(w); wikiPump();
 }
-async function wikiFind(w) {
-  const want = w.title.toLowerCase().replace(/\(.*?\)/g, '').trim(), au = (w.authors && w.authors[0]) || '';
-  for (const lang of ['es', 'en']) {
-    for (const q of [w.title + ' ' + au, w.title]) {
-      try {
-        const r = await fetch('https://' + lang + '.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(q) + '&gsrlimit=5&prop=pageimages&piprop=thumbnail&pithumbsize=420&format=json&origin=*');
-        const j = await r.json(), pg = Object.values((j.query && j.query.pages) || {}).sort((a, b) => a.index - b.index);
-        const hit = pg.find(p => p.thumbnail && p.title.toLowerCase().includes(want));
-        if (hit) return hit.thumbnail.source;
-      } catch (e) { return null; }   // offline or blocked: try again another time
+const normT = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// manga, manhwa and the like come from MyAnimeList (through Jikan, its open mirror); books come from Google Books, then Open Library
+async function coverManga(w) {
+  const want = normT(w.title), r = await fetch('https://api.jikan.moe/v4/manga?limit=6&q=' + encodeURIComponent(w.title));
+  if (r.status === 429) { await sleep(1500); return null; }
+  const j = await r.json(), list = j.data || [];
+  const hit = list.find(m => [m.title, m.title_english, m.title_japanese, ...(m.titles || []).map(t => t.title)].some(t => t && normT(t) === want)) || list.find(m => [m.title, m.title_english].some(t => t && (normT(t).includes(want) || want.includes(normT(t)))));
+  return hit && hit.images && hit.images.jpg ? (hit.images.jpg.large_image_url || hit.images.jpg.image_url || '') : '';
+}
+async function coverBook(w) {
+  const want = normT(w.title), au = normT((w.authors && w.authors[0]) || '').split(' ').pop();
+  const okAu = arr => !au || (arr || []).some(a => normT(a).includes(au));
+  try {
+    const r = await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=8&printType=books&q=' + encodeURIComponent('intitle:' + w.title + (au ? ' inauthor:' + au : '')));
+    if (r.ok) {
+      const j = await r.json();
+      const hit = (j.items || []).find(v => { const i = v.volumeInfo || {}; return i.imageLinks && normT(i.title).includes(want) && okAu(i.authors); });
+      if (hit) return hit.volumeInfo.imageLinks.thumbnail.replace('http://', 'https://').replace(/zoom=\d/, 'zoom=2').replace('&edge=curl', '');
     }
-  }
-  return '';
+  } catch (e) {}
+  const r2 = await fetch('https://openlibrary.org/search.json?limit=8&fields=title,author_name,cover_i&title=' + encodeURIComponent(w.title) + (au ? '&author=' + encodeURIComponent(au) : ''));
+  const j2 = await r2.json(), h2 = (j2.docs || []).find(d => d.cover_i && normT(d.title).includes(want) && okAu(d.author_name));
+  return h2 ? 'https://covers.openlibrary.org/b/id/' + h2.cover_i + '-L.jpg' : '';
+}
+async function wikiFind(w) {
+  try { return /manga|manhwa|manhua|webtoon|light novel/i.test(w.format || '') ? await coverManga(w) : await coverBook(w); } catch (e) { return null; }   // null: offline or blocked, try again another time
 }
 async function wikiPump() {
   while (wikiRun < 2 && wikiQ.length) {
     const w = wikiQ.shift(); wikiRun++;
     (async () => {
       const u = await wikiFind(w);
-      if (u !== null) { wikiCache[w.id] = { u, t: Date.now() }; try { await dbPut('meta', wikiCache, 'wikicovers'); } catch (e) {} if (u) { clearTimeout(wikiT); wikiT = setTimeout(() => { try { renderLibrary(); if (tab === 'library' && typeof renderLib === 'function') renderLib(); } catch (e) {} }, 700); } }
-      wikiRun--; wikiPump();
+      if (u !== null) { wikiCache[w.id] = { u, t: Date.now() }; try { await dbPut('meta', wikiCache, 'autocovers'); } catch (e) {} if (u) { clearTimeout(wikiT); wikiT = setTimeout(() => { try { renderLibrary(); if (tab === 'library' && typeof renderLib === 'function') renderLib(); } catch (e) {} }, 700); } }
+      await sleep(450); wikiRun--; wikiPump();
     })();
   }
 }
@@ -1678,8 +1695,6 @@ function setTab(t) {
   applyBg();
   if (tab === 'library') renderLib();
 }
-const THEME_BG = [['', 'Default'], ['#0e0e0e', 'Black'], ['#141a22', 'Midnight'], ['#121e1e', 'Deep teal'], ['#161d17', 'Forest'], ['#1d1619', 'Wine'], ['#211b2b', 'Plum'], ['#1f1a16', 'Coffee'], ['#222222', 'Charcoal'], ['#262a33', 'Slate'], ['#1a1a1a', 'Soft black'], ['#2a2a2a', 'Light charcoal']];
-const THEME_ACC = [['', 'Default'], ['#74a8e8', 'Blue'], ['#8fa3e0', 'Indigo'], ['#b397e6', 'Purple'], ['#e595c2', 'Pink'], ['#e57f7f', 'Red'], ['#e5a261', 'Orange'], ['#e6c65c', 'Yellow'], ['#79c796', 'Green'], ['#66c4c0', 'Teal'], ['#c9a27f', 'Brown'], ['#bdbdbd', 'Gray']];
 const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 const mixTo = (base, h, k) => { const a = hexRgb(base), c = hexRgb(h); return a.map((v, i) => Math.round(v + (c[i] - v) * k)); };
 function applyBg() {
@@ -1689,10 +1704,10 @@ function applyBg() {
   $('#bgimg').style.backgroundImage = show ? 'url("' + bgUrl + '")' : '';
   const a = show ? +(1 - (bg.clear || 0) / 100).toFixed(2) : null, r = document.documentElement.style;
   // the accent tints the cards and buttons of Read only; the Library blocks have their own colours
-  const cards = tab === 'read' && th.acc ? [mixTo('#252525', th.acc, .2), mixTo('#2e2e2e', th.acc, .24), mixTo('#383838', th.acc, .3)] : [[37, 37, 37], [46, 46, 46], [56, 56, 56]];
+  const cards = tab === 'read' && th.acc ? [hexRgb(th.acc), mixTo(th.acc, '#ffffff', .07), mixTo(th.acc, '#ffffff', .14)] : [[37, 37, 37], [46, 46, 46], [56, 56, 56]];
   const custom = tab === 'read' && !!th.acc;
   if (a === null) {
-    if (th.bg) r.setProperty('--bg', th.bg); else r.removeProperty('--bg');
+    r.removeProperty('--bg');
     ['--card', '--card2', '--card3'].forEach((k, i) => { if (custom) r.setProperty(k, 'rgb(' + cards[i].join(',') + ')'); else r.removeProperty(k); });
   } else { r.setProperty('--bg', 'transparent'); ['--card', '--card2', '--card3'].forEach((k, i) => r.setProperty(k, 'rgba(' + cards[i].join(',') + ',' + a + ')')); }
 }
@@ -3870,10 +3885,7 @@ function refreshEdit() {
   const w = edWork();
   $('#eWork').textContent = w
     ? w.title + (w.authors.length ? ' — ' + w.authors.join(', ') : '') + (w.format ? ' (' + w.format + ')' : '')
-    : (works.length ? 'not linked' : 'not linked (reads.json not found)');
-  const o = $('#eOpen');
-  o.hidden = !(w && w.url);
-  if (w && w.url) o.href = w.url;
+    : (works.length ? 'not linked' : 'not linked');
   $('#eUnlink').hidden = !w;
   $('#eWorkEdit').hidden = !(w && window.GS && GS.enabled);
   const cv = edCover(), pc = $('#ePrevCover');
@@ -4069,20 +4081,18 @@ function renderSettings() {
   document.querySelectorAll('#startSeg button').forEach(x => x.classList.toggle('on', x.dataset.s === sdraft.start));
   document.querySelectorAll('#bgSeg button').forEach(x => x.classList.toggle('on', x.dataset.b === sdraft.bgTarget));
   $('#convChk').checked = !!sdraft.convert;
-  [['#thBg', THEME_BG, 'thBg'], ['#thAcc', THEME_ACC, 'thAcc']].forEach(([id, list, k]) => {
-    const box = $(id); box.replaceChildren();
-    list.forEach(([hex, name]) => { const b = el('button', { class: 'sw' + (sdraft[k] === hex ? ' on' : ''), type: 'button', title: name, 'aria-label': name }); b.style.background = hex || (k === 'thBg' ? '#191919' : 'linear-gradient(135deg,#ececec 50%,#a8a8a8 50%)'); b.addEventListener('click', () => { sdraft[k] = hex; renderSettings(); }); box.append(b); });
-  });
+  { const box = $('#thAcc'); box.replaceChildren();
+    COLORS.forEach(([hex, name]) => { const b = el('button', { class: 'sw' + (sdraft.thAcc === hex ? ' on' : ''), type: 'button', title: name, 'aria-label': name }); b.style.background = hex || 'linear-gradient(135deg,#ececec 50%,#a8a8a8 50%)'; b.addEventListener('click', () => { sdraft.thAcc = hex; renderSettings(); }); box.append(b); }); }
   const hasImg = sdraft.bgBlob === undefined ? !!bgUrl : !!sdraft.bgBlob;
   $('#bgClearBtn').hidden = !hasImg; $('#bgPick').textContent = hasImg ? 'change' : 'choose';
   $('#bgRow1').hidden = $('#bgRow2').hidden = !hasImg;
   $('#bgAlpha').value = sdraft.clear;
   const b0 = settings.bg || {};
-  $('#setSave').disabled = sdraft.group === settings.group && !!sdraft.convert === !!settings.convert && sdraft.start === (settings.start || 'read') && sdraft.bgBlob === undefined && sdraft.bgTarget === (b0.target || 'both') && sdraft.clear === (b0.clear || 0) && sdraft.thBg === ((settings.theme || {}).bg || '') && sdraft.thAcc === ((settings.theme || {}).acc || '');
+  $('#setSave').disabled = sdraft.group === settings.group && !!sdraft.convert === !!settings.convert && sdraft.start === (settings.start || 'read') && sdraft.bgBlob === undefined && sdraft.bgTarget === (b0.target || 'both') && sdraft.clear === (b0.clear || 0) && sdraft.thAcc === ((settings.theme || {}).acc || '');
 }
 function openSettings() {
   const b0 = settings.bg || {};
-  sdraft = { group: settings.group, convert: !!settings.convert, start: settings.start || 'read', bgTarget: b0.target || 'both', clear: b0.clear || 0, bgBlob: undefined, thBg: (settings.theme || {}).bg || '', thAcc: (settings.theme || {}).acc || '' };
+  sdraft = { group: settings.group, convert: !!settings.convert, start: settings.start || 'read', bgTarget: b0.target || 'both', clear: b0.clear || 0, bgBlob: undefined, thAcc: (settings.theme || {}).acc || '' };
   renderSettings();
   const u = gs();
   $('#accSec').hidden = !u;
@@ -4093,7 +4103,7 @@ function closeSettings() { $('#settings').hidden = true; sdraft = null; }
 async function saveSettings() {
   if (!sdraft) return;
   settings.group = sdraft.group; settings.convert = sdraft.convert; settings.view = 'cover';
-  settings.start = sdraft.start; settings.bg = { target: sdraft.bgTarget, clear: sdraft.clear }; settings.theme = { bg: sdraft.thBg, acc: sdraft.thAcc };
+  settings.start = sdraft.start; settings.bg = { target: sdraft.bgTarget, clear: sdraft.clear }; settings.theme = { acc: sdraft.thAcc };
   const nb = sdraft.bgBlob;
   closeSettings();
   renderLibrary();
@@ -4298,8 +4308,8 @@ if (location.hash === '#backup') $('#backup').hidden = false;
 $('#bkX').addEventListener('click', () => { $('#backup').hidden = true; bkNotchSync(); });
 $('#bkExport').addEventListener('click', async () => {
   if (bkBusy) return;
-  if (window.top !== window.self) {   // embedded (Notion): downloads and save dialogs are blocked in the frame
-    $('#bkStatusSec').hidden = false; bkProg(0, 'Downloads are blocked inside Notion. Open this page in its own tab to export.');
+  if (window.top !== window.self) {   // embedded in another page: downloads and save dialogs are blocked in the frame
+    $('#bkStatusSec').hidden = false; bkProg(0, 'Downloads are blocked inside a frame. Open this page in its own tab to export.');
     const l = $('#bkLink'); l.removeAttribute('download'); l.href = location.href.split('#')[0] + '#backup'; l.target = '_blank'; l.rel = 'noopener';
     l.textContent = 'open in a new tab'; l.hidden = false; return;
   }
@@ -4624,7 +4634,7 @@ function authSwap() {
   $('#authPass').autocomplete = authMode === 'in' ? 'current-password' : 'new-password';
 }
 $('#authSwap').addEventListener('click', authSwap);
-if (window.top !== window.self) $('#authGoogle').hidden = true, document.querySelector('#auth .or').hidden = true;   // Google refuses to sign in inside a frame (Notion)
+if (window.top !== window.self) $('#authGoogle').hidden = true, document.querySelector('#auth .or').hidden = true;   // Google refuses to sign in inside a frame 
 (function () {
   const h = new URLSearchParams((location.hash || '').replace(/^#/, '')), q = new URLSearchParams(location.search), e = h.get('error_description') || q.get('error_description');
   if (e) { try { history.replaceState(null, '', location.pathname); } catch (x) {} setTimeout(() => showAuth('Google sign in failed: ' + e.replace(/\+/g, ' ')), 500); }
@@ -4840,11 +4850,11 @@ const BT = {
   stat: { accent: true, w: 3, h: 3, minW: 2, minH: 2, cfg: { metric: 'streak' }, title: b => (METRICS.find(x => x[0] === b.cfg.metric) || [0, 'Number'])[1], fields: [{ k: 'metric', l: 'Shows', t: 'select', o: METRICS }] },
   heat: { accent: true, w: 12, h: 6, minW: 6, minH: 4, cfg: { range: '', hideWE: false, goalMin: 30 }, title: () => 'Reading habit', fields: [{ k: 'goalMin', l: 'Minutes for a full square', t: 'number', min: 1, max: 600 }, { k: 'hideWE', l: 'Hide weekends', t: 'check' }] },
   bars: { accent: true, w: 4, h: 4, minW: 3, minH: 3, cfg: { kind: 'weekday' }, title: b => BARS[b.cfg.kind] || BARS.weekday, fields: [] },
-  wheel: { accent: true, w: 4, h: 8, minW: 3, minH: 5, cfg: {}, title: () => 'Timewheel', fields: [], custom: wheelSettings },
-  works: { accent: true, w: 12, h: 16, minW: 6, minH: 6, fixed: true, wset: [6, 12], cfg: { view: 'table', filter: 'all', file: 'any', sort: 'title', q: '' }, title: () => 'Works', fields: [] },
-  shelf: { w: 8, h: 5, minW: 4, auto: true, cfg: { mode: 'Completed', ids: [], front: {}, sort: 'mine', wood: 'oak', frame: 'shelves', wall: '#d9cdb2', tex: 'none', thick: 'time' }, title: () => 'Bookshelf', fields: [], custom: shelfSettings, ownColor: true },
+  wheel: { accent: true, w: 4, h: 8, minW: 2, minH: 5, cfg: {}, title: () => 'Timewheel', fields: [], custom: wheelSettings },
+  works: { accent: true, w: 12, h: 16, minW: 4, minH: 6, fixed: true, cfg: { view: 'table', filter: 'all', file: 'any', sort: 'title', q: '' }, title: () => 'Works', fields: [] },
+  shelf: { w: 8, h: 5, minW: 4, auto: true, cfg: { mode: 'Completed', ids: [], front: {}, sort: 'mine', wood: 'oak', frame: 'shelves', wall: '#d9cdb2', tex: 'none', thick: 3 }, title: () => 'Bookshelf', fields: [], custom: shelfSettings, ownColor: true },
   image: { w: 4, h: 6, minW: 2, minH: 2, noHead: true, cfg: { fit: 'cover', caption: '', has: false }, fields: [{ k: 'file', l: 'Picture', t: 'file' }, { k: 'fit', l: 'Fit', t: 'select', o: [['cover', 'Fill the block'], ['contain', 'Show it whole']] }, { k: 'caption', l: 'Caption', t: 'text', ph: 'none' }] },
-  quotes: { accent: true, w: 6, h: 7, minW: 3, minH: 4, cfg: { order: 'random' }, title: () => 'Quotes', fields: [{ k: 'order', l: 'Order', t: 'select', o: [['random', 'Random'], ['oldest', 'Oldest first'], ['newest', 'Newest first']] }] },
+  quotes: { w: 6, h: 7, minW: 2, minH: 4, cfg: { order: 'random', bg: 'midnight', font: 'literata' }, title: () => 'Quotes feed', fields: [{ k: 'order', l: 'Order', t: 'select', o: [['random', 'Random'], ['oldest', 'Oldest first'], ['newest', 'Newest first']] }], custom: quotesSettings },
   mark: { accent: true, w: 4, h: 5, minW: 2, minH: 3, cfg: { bid: '', t: 0 }, title: () => 'Bookmark', fields: [], custom: markSettings },
   note: { w: 4, h: 4, minW: 2, minH: 2, noHead: true, cfg: { text: 'Write something here.', big: false }, fields: [{ k: 'text', l: 'Text', t: 'area' }, { k: 'big', l: 'Large text', t: 'check' }] }
 };
@@ -4857,7 +4867,7 @@ const ADD = [
   { name: 'Timewheel', desc: 'Scrollable wheel: last read, reading now and what comes next.', type: 'wheel' },
   { name: 'Bookshelf', desc: 'Your books on real-looking shelves. Choose wood, wall and which books.', type: 'shelf' },
   { name: 'Image', desc: 'Any picture you like, to make the board yours.', type: 'image' },
-  { name: 'Quotes', desc: 'Scroll through the quotes and bookmarks you saved while reading.', type: 'quotes' },
+  { name: 'Quotes feed', desc: 'Scroll through the quotes and bookmarks you saved while reading.', type: 'quotes' },
   { name: 'Bookmark', desc: 'One saved quote or bookmark, kept on the board.', type: 'mark' },
   { name: 'Note', desc: 'A quote, a goal, anything you want to write.', type: 'note' }
 ];
@@ -4871,13 +4881,24 @@ function allQuotes() {
   phys.items.forEach(it => { const w = works.find(x => x.id === it.wid); if (!w) return; out.push({ bid: 'w:' + it.wid, m: it, t: it.t || 0, text: it.q || it.note || '', isQ: !!it.q, title: w.title, page: it.page || '' }); });
   return out;
 }
-function quoteCard(q, pin) {
-  const c = el('div', { class: 'qcard' }, el('div', { class: 'qt' + (q.isQ ? '' : ' plain'), text: q.isQ ? '\u201C' + q.text + '\u201D' : (q.text || 'Bookmarked page') }),
-    el('div', { class: 'qs' }, el('span', { text: q.title }), q.page ? el('span', { text: 'Page ' + q.page }) : null));
-  if (pin) c.append(ibtn('Keep this one as its own block', IC.pin, e => {
-    const nb = mkBlock('mark', { bid: q.bid, t: q.t }); place(nb, board.blocks); board.blocks.push(nb); pack(); saveBoard(); toast('Saved as a block'); renderLib();
-  }, 'qpin'));
-  return c;
+function quoteCard(q, cfg) {
+  const st = BGS[(cfg && cfg.bg) || 'midnight'] || BGS.midnight, f = FONTS[(cfg && cfg.font) || 'literata'] || FONTS.literata;
+  const box = el('div', { class: 'qbox' }, el('div', { class: 'qt' + (q.isQ ? '' : ' plain') }, el('span', { text: q.isQ ? '\u201C' + q.text + '\u201D' : (q.text || 'Bookmarked page') })),
+    el('div', { class: 'qs' }, el('span', { text: q.title }), el('span', { text: q.page ? 'Page ' + q.page : '' })));
+  box.style.background = st[0]; box.style.color = st[1]; box.style.fontFamily = f[0];
+  box.querySelector('.qs').style.fontFamily = "'Inter', system-ui, sans-serif";
+  const c = el('div', { class: 'qcard' }, box); c._q = q; return c;
+}
+function pinQuote(q) {
+  const nb = mkBlock('mark', { bid: q.bid, t: q.t }); place(nb, board.blocks); board.blocks.push(nb); pack(); saveBoard(); toast('Saved as a block'); renderLib();
+}
+function quotesSettings(b, box, rebuild) {
+  const c = b.cfg; box.append(el('div', { class: 'muted', text: 'Quote card' }));
+  const sw = el('div', { class: 'swatches' }); box.append(sw);
+  Object.entries(BGS).forEach(([k, v]) => { const x = el('button', { class: 'sw' + ((c.bg || 'midnight') === k ? ' on' : ''), title: v[2], 'aria-label': v[2], type: 'button' }); x.style.background = v[0]; x.addEventListener('click', () => { c.bg = k; saveBoard(); renderBlock(b); rebuild(); }); sw.append(x); });
+  const s = el('select'); Object.entries(FONTS).forEach(([k, v]) => s.append(el('option', { value: k, text: v[1] }))); s.value = c.font || 'literata';
+  s.addEventListener('change', () => { c.font = s.value; saveBoard(); renderBlock(b); });
+  box.append(el('div', { class: 'oh' }, el('span', { text: 'Font' }), s));
 }
 function markSettings(b, box) {
   const all = allQuotes().sort((x, y) => y.t - x.t), s = el('select');
@@ -5110,8 +5131,9 @@ const BR = {
   works(b, body, afters, head) {
     const c = b.cfg, statuses = ['Plan to read', 'Reading', 'Completed'], noFile = works.filter(w => fileState(w) === 'none').length;
     head.append(el('span', { class: 'n', text: works.length + ' total, ' + noFile + ' without a file' }), ibtn('Add a work', IC.plus, () => openWork(null)));
+    if (c.view === 'board') c.view = 'table';
     const q = el('input', { type: 'text', placeholder: 'Search works...', value: c.q || '' });
-    const vseg = el('div', { class: 'lseg' }); ['table', 'board', 'gallery'].forEach(v => vseg.append(el('button', { class: c.view === v ? 'on' : '', text: v, onclick: () => { c.view = v; saveBoard(); renderBlock(b); } })));
+    const vseg = el('div', { class: 'lseg' }); ['table', 'gallery'].forEach(v => vseg.append(el('button', { class: c.view === v ? 'on' : '', text: v, onclick: () => { c.view = v; saveBoard(); renderBlock(b); } })));
     const mk = (opts, val, fn) => { const s = el('select'); opts.forEach(([v, l]) => s.append(el('option', { value: v, text: cap(l) }))); s.value = val; s.addEventListener('change', () => { fn(s.value); saveBoard(); renderRows(); }); return s; };
     body.append(el('div', { class: 'dbtools' }, q, vseg,
       mk([['all', 'all statuses'], ...statuses.map(s => [s, s.toLowerCase()])], c.filter, v => { c.filter = v; }),
@@ -5119,7 +5141,7 @@ const BR = {
       mk([['title', 'sort: title'], ['author', 'sort: author'], ['status', 'sort: status'], ['date', 'sort: finished'], ['genre', 'sort: genre']], c.sort, v => { c.sort = v; })));
     const area = el('div', { class: 'dbarea' }); body.append(area);
     q.addEventListener('input', () => { c.q = q.value; saveBoard(); renderRows(); });
-    let narrow = false;
+    let narrow = false, tiny = false;
     function renderRows() {
       const ql = (c.q || '').trim().toLowerCase();
       const list = sortWorks(works.filter(w => (c.filter === 'all' || w.status === c.filter) && (c.file === 'any' || (c.file === 'none' ? fileState(w) === 'none' : fileState(w) !== 'none')) && (!ql || [w.title, (w.authors || []).join(' '), w.genre, w.format].some(x => x && String(x).toLowerCase().includes(ql)))), c.sort);
@@ -5139,21 +5161,21 @@ const BR = {
         area.append(g);
       } else {
         const t = el('table', { class: 'dbt' }), cg = el('colgroup'), hd = el('tr');
-        const cols = narrow ? [['', 44], ['title', 0], ['status', 104], ['file', 104]] : [['', 44], ['title', 0], ['format', 84], ['genre', 104], ['status', 104], ['file', 104]];
+        const cols = tiny ? [['', 44], ['title', 0], ['status', 96]] : narrow ? [['', 44], ['title', 0], ['status', 104], ['file', 104]] : [['', 44], ['title', 0], ['format', 84], ['genre', 104], ['status', 104], ['file', 104]];
         cols.forEach(([h, w]) => { const cl = el('col'); if (w) cl.style.width = w + 'px'; cg.append(cl); hd.append(el('th', { class: h === 'title' ? 'l' : '', text: h })); });
         t.append(cg, hd);
         list.forEach(w => {
           const fs = fileState(w), r = el('tr', { class: 'r', onclick: () => openWork(w) });
           r.append(el('td', {}, coverTile(workCover(w), w.title)), el('td', { class: 'l' }, el('div', { class: 'tt', text: w.title }), el('div', { class: 'au', text: (w.authors || []).join(', ') })));
           if (!narrow) r.append(el('td', { text: w.format || '' }), el('td', { text: w.genre || '' }));
-          r.append(el('td', {}, el('span', { class: 'pill s-' + w.status, text: w.status || '-' })), el('td', {}, el('span', { class: 'pill f-' + fs, text: FILE_LABEL[fs] })));
+          r.append(el('td', {}, el('span', { class: 'pill s-' + w.status, text: w.status || '-' }))); if (!tiny) r.append(el('td', {}, el('span', { class: 'pill f-' + fs, text: FILE_LABEL[fs] })));
           t.append(r);
         });
         area.append(t);
       }
       refit();
     }
-    afters.push(() => { narrow = body.clientWidth < 560; renderRows(); });
+    afters.push(() => { narrow = body.clientWidth < 560; tiny = body.clientWidth < 400; renderRows(); });
   },
   shelf(b, body, afters, head) {
     const c = b.cfg, node = body.parentElement, wd = WOODS[c.wood] || WOODS.oak;
@@ -5167,7 +5189,7 @@ const BR = {
     const spec = w => {
       const ha = hashOf((w.authors && w.authors[0]) || w.title), ht = hashOf(w.title), col = SPINES[ht % SPINES.length];
       if (c.front && c.front[w.id]) return { front: true, w: 76, h: 114, col };
-      const tm = c.thick === 'shape' ? 0 : workTime(w) / 60, th = tm > 0 ? 24 + Math.min(34, Math.round(Math.sqrt(tm) * 1.7)) : 26 + (ha % 13);
+      const tm = workTime(w) / 60, w0 = 24 + Math.min(34, Math.round(Math.sqrt(tm) * 1.7)), th = Math.max(13, Math.round(w0 * [0.25, 0.375, 0.5, 0.75, 1][(+c.thick || 3) - 1]));
       return { w: th, h: 118 + ((ha >> 4) % 38), col, fg: lumOf(col) > 0.6 ? '#1d1a17' : '#f4efe6' };
     };
     afters.push(() => {
@@ -5186,7 +5208,7 @@ const BR = {
           if (src) { const im = new Image(); im.src = src; im.alt = ''; im.onerror = () => { im.remove(); it.append(document.createTextNode(w.title)); }; it.append(im); } else it.append(document.createTextNode(w.title));
         } else {
           it = el('div', { class: 'book spine', title: w.title + (w.authors[0] ? ' - ' + w.authors[0] : '') }, el('span', { class: 'st', text: w.title }));
-          it.style.backgroundColor = s.col; it.style.color = s.fg; it.style.width = s.w + 'px'; it.style.height = s.h + 'px'; it.style.setProperty('--band', s.fg);
+          it.style.backgroundColor = s.col; it.style.color = s.fg; it.style.width = s.w + 'px'; it.style.height = s.h + 'px'; it.style.setProperty('--band', s.fg); it.firstChild.style.fontSize = Math.max(8, Math.min(11, Math.round(s.w * 0.42))) + 'px';
         }
         it.addEventListener('click', ev => { ev.stopPropagation(); showBookMenu(ev, w, b); });
         sb.append(it);
@@ -5209,9 +5231,10 @@ const BR = {
     if (!all.length) { body.append(el('div', { class: 'bkempty', text: 'Save quotes and bookmarks while you read and they will show up here.' })); return; }
     const order = () => { const a = all.slice(); if (c.order === 'oldest') a.sort((x, y) => x.t - y.t); else if (c.order === 'newest') a.sort((x, y) => y.t - x.t); else for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const sc = el('div', { class: 'qscroll' }), tag = el('div', { class: 'qtag', text: 'You have seen them all. Starting again' });
-    body.append(sc, tag);
+    const pin = ibtn('Keep this one as its own block', IC.pin, () => { const cd = sc.children[Math.round(sc.scrollTop / H)]; if (cd) pinQuote(cd._q); }, 'qpin');
+    body.append(sc, tag, pin);
     let round = 0, H = 200, last = 1, tt = 0;
-    const addRound = () => { round++; order().forEach(q => { const cd = quoteCard(q, true); cd.dataset.r = round; cd.style.height = H + 'px'; sc.append(cd); }); };
+    const addRound = () => { round++; order().forEach(q => { const cd = quoteCard(q, c); cd.dataset.r = round; cd.style.height = H + 'px'; sc.append(cd); }); };
     afters.push(() => {
       H = sc.clientHeight || 200; addRound();
       sc.addEventListener('scroll', () => {
@@ -5226,7 +5249,7 @@ const BR = {
     const c = b.cfg, ph = String(c.bid).startsWith('w:'), bk = ph ? { id: c.bid } : books.find(x => x.id === c.bid), m = ph ? phys.items.find(k => 'w:' + k.wid === c.bid && (k.t || 0) === c.t) : bk && (bk.bookmarks || []).find(k => (k.t || 0) === c.t);
     if (!bk) { body.append(el('div', { class: 'bkempty', text: c.bid ? 'This bookmark no longer exists.' : 'Choose a bookmark in the settings of this block.' })); return; }
     if (!m) { body.append(el('div', { class: 'bkempty', text: 'This bookmark no longer exists.' })); return; }
-    const q = allQuotes().find(x => x.m === m); body.append(quoteCard(q, false));
+    const q = allQuotes().find(x => x.m === m); body.append(quoteCard(q, c));
   },
   note(b, body) {
     body.append(el('div', { class: b.cfg.big ? 'big' : 'tx', text: b.cfg.text || '' }));
@@ -5394,8 +5417,8 @@ function shelfSettings(b, box, rebuild) {
   row('Books', sel('mode', [['picked', 'Picked by me'], ['Completed', 'Finished'], ['Reading', 'Reading'], ['Plan to read', 'Plan to read'], ['all', 'All of them']], true));
   if (c.mode === 'picked') picker(box, 'Your books', () => c.ids || [], ids => { c.ids = ids; }, () => works, () => { saveBoard(); renderBlock(b); });
   row('Order', sel('sort', [['mine', 'As I put them'], ['title', 'Title'], ['author', 'Author'], ['date', 'Finished date'], ['genre', 'Genre']]));
-  if (!c.thick) c.thick = 'time';
-  row('Spine thickness', sel('thick', [['time', 'By time I read it'], ['shape', 'By the author']]));
+  if (![1, 2, 3, 4, 5].includes(+c.thick)) c.thick = 3;
+  row('Spine thickness', sel('thick', [[1, '1 - very thin'], [2, '2 - thin'], [3, '3 - normal'], [4, '4 - thick'], [5, '5 - very thick']]));
   row('Wood', sel('wood', Object.entries(WOODS).map(([k, v]) => [k, v[0]])));
   row('Bookcase', sel('frame', [['shelves', 'Only the shelves'], ['full', 'Full bookcase']]));
   row('Wall texture', sel('tex', TEXS));
@@ -5479,12 +5502,12 @@ $('#lgSave').addEventListener('click', async () => {
   $('#lg').hidden = true; renderLibrary(); toast('Added ' + min + ' min to ' + day);
 });
 
-/* ---------- works editor (your own catalogue, replaces the Notion database) ---------- */
+/* ---------- works editor (your own catalogue) ---------- */
 let wkState = null;
 const FORMATS = ['Novel', 'Manga', 'Comic', 'Short stories', 'Non-fiction', 'Essay', 'Poetry', 'Other'];
-const GENRES = ['Fantasy', 'Science fiction', 'Dystopia', 'Horror', 'Gothic', 'Mystery', 'Thriller', 'Romance', 'Historical', 'Classic', 'Young adult', 'Drama', 'Poetry', 'Biography', 'Essay', 'Philosophy', 'Self-help', 'Manga', 'Comics'];
+const GENRES = ['Fantasy', 'Science fiction', 'Dystopia', 'Horror', 'Gothic', 'Mystery', 'Thriller', 'Romance', 'Historical', 'Classic', 'Young adult', 'Drama', 'Lyric', 'Biography', 'Philosophy', 'Self-help', 'Manga', 'Comics'];
 function fillGenres(cur) {
-  const g = new Set([...GENRES, ...works.map(x => x.genre).filter(Boolean)]); if (cur) g.add(cur);
+  const g = new Set([...GENRES, ...works.map(x => x.genre).filter(x => x && x !== 'Poetry' && x !== 'Essay')]); if (cur) g.add(cur);
   const sel = $('#wkGenre'); sel.replaceChildren(el('option', { value: '', text: 'none' }), ...[...g].sort().map(x => el('option', { value: x, text: x })), el('option', { value: '__new', text: 'new genre...' }));
 }
 $('#wkGenre').addEventListener('change', () => { const n = $('#wkGenreNew'); n.hidden = $('#wkGenre').value !== '__new'; if (!n.hidden) n.focus(); });
@@ -5492,7 +5515,7 @@ function renderPhys() {
   const w = wkState && wkState.w, box = $('#wkPhysList'); $('#wkPhys').hidden = false;
   box.replaceChildren();
   const add = $('#wkPhysAdd'); add.disabled = !w; $('#wkPhysQ').disabled = !w;
-  $('#wkPhysQ').placeholder = w ? 'A quote or a note from the book you are reading on paper...' : 'Save the work first, then you can add quotes from its paper copy';
+  $('#wkPhysQ').placeholder = w ? 'A quote or a note from the book you are reading on paper...' : 'Save the work first, then you can add quotes from its paper copy'; $('#wkPhysPg').disabled = !w;
   if (!w) return;
   phys.items.filter(i => i.wid === w.id).sort((a, b) => a.t - b.t).forEach(i => {
     box.append(el('div', { class: 'physit' }, el('span', { class: 'pg', text: i.page ? String(i.page) : '-' }), el('span', { text: i.q || i.note }), ibtn('Delete', IC.x, async () => { phys.items = phys.items.filter(x => x !== i); await savePhys(); renderPhys(); }, 'sm2')));
@@ -5630,7 +5653,13 @@ $('#wkRm').addEventListener('click', async () => {
   for (const x of wkBooks(w)) await deleteWork(x);
   await refreshWkFile(); renderLibrary(); toast('File removed. The work stays in your library.');
 });
-const __rl = renderLibrary; renderLibrary = function () { __rl.apply(this, arguments); if (tab === 'library') renderLib(); };
+const __rl = renderLibrary;
+renderLibrary = function () {
+  // re-drawing the board must leave the page and the works list where they were
+  const keep = tab === 'library' ? { y: window.scrollY, l: $('#library').scrollTop, a: [...document.querySelectorAll('.bk .dbarea')].map(a => [a.closest('.bk').dataset.id, a.scrollTop]) } : null;
+  __rl.apply(this, arguments); if (tab === 'library') renderLib();
+  if (keep) { const back = () => { window.scrollTo(0, keep.y); $('#library').scrollTop = keep.l; keep.a.forEach(([id, t]) => { const a = document.querySelector('.bk[data-id="' + id + '"] .dbarea'); if (a) a.scrollTop = t; }); }; [0, 80, 250, 600].forEach(d => setTimeout(back, d)); }
+};
 
 $('#eWorkEdit').addEventListener('click', () => { const w = edWork(); if (w) openWork(w, true); });
 (async function init() {

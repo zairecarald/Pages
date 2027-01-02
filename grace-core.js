@@ -306,7 +306,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && uid()) sync(); });
   setInterval(() => { if (uid() && !document.hidden) sync(); }, 60000);
 
-  /* ---------- works: your own catalogue (replaces the Notion Books database) ---------- */
+  /* ---------- works: your own catalogue ---------- */
   const toWork = r => ({ id: r.id, title: r.title, authors: r.authors || [], format: r.format || '', genre: r.genre || '', status: r.status || '', date: r.date || '', url: r.url || '', cover: r.cover || '', authorPhoto: r.author_photo || '' });
   const fromWork = w => ({ user_id: uid(), id: String(w.id), title: w.title, authors: w.authors || [], format: w.format || '', genre: w.genre || '', status: w.status || '', date: w.date || '', url: w.url || '', cover: w.cover || '', author_photo: w.authorPhoto || '', updated_at: new Date().toISOString() });
   const WK = 'grace-works:';
