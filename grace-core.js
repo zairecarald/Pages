@@ -366,6 +366,13 @@
       const { store, key } = row;
       if (!['books', 'meta', 'files'].includes(store)) return false;
       if (row.deleted) { const had = await rawGet(store, key); if (had === undefined) return false; await rawDel(store, key); return true; }
+      if (store === 'meta' && row.data && row.data.blob && (/^bimg:/.test(key) || key === 'bgimage')) {   // the pictures on the board and the page background come down with the account
+        if ((await rawGet(store, key)) !== undefined) return false;
+        const b = await fetchFile(store, key);
+        if (!b) return false;
+        await rawPut(store, b, key);
+        return true;
+      }
       if (!row.data || row.data.blob) return false;   // files come when they are opened
       const local = await rawGet(store, key), rts = Date.parse(row.updated_at) || 0;
       if (store === 'meta' && key === 'stats' && local && local.days) {   // reading time adds up across devices
