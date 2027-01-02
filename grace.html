@@ -36,7 +36,7 @@
   --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;scrollbar-color:#3a3a3a transparent}
-html:has(#library.tab-lib){scrollbar-width:none}html:has(#library.tab-lib)::-webkit-scrollbar{display:none}#library.tab-lib{scrollbar-width:none}#library.tab-lib::-webkit-scrollbar{display:none}
+html:has(#library:not([hidden])){scrollbar-width:none}html:has(#library:not([hidden]))::-webkit-scrollbar{display:none}#library{scrollbar-width:none}#library::-webkit-scrollbar{display:none}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.5 var(--font);overflow:hidden}
 button,input{font:inherit;color:inherit}
@@ -141,7 +141,7 @@ button.sm{padding:3px 12px;font-size:11px}
 #backup button.sm{height:20px;padding:0 12px;line-height:20px;background:#3a3a3a;color:#e8e8e8;display:inline-flex;align-items:center}
 #backup button.sm:hover:not(:disabled){background:#4a4a4a}
 #backup button.sm:disabled{opacity:.5}
-#accSec[hidden]+#grpSec{border-top:0;padding-top:4px}
+
 #auth .box{width:min(380px,92vw);gap:12px;padding:28px 26px 22px}
 #auth .mhead{justify-content:center;font-size:22px;margin-bottom:0}
 #auth .mhead b{font-size:22px;font-weight:600}
@@ -248,6 +248,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .lseg{display:flex;gap:4px;flex-wrap:wrap}
 .lseg button{padding:3px 11px;font-size:12px;background:var(--card2);color:var(--muted)}
 .lseg button.on{background:var(--accent-hi);color:#191919}
+.lseg.vsw{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card2);border-radius:999px;padding:2px}.lseg.vsw button{background:transparent;min-width:62px;text-align:center}.lseg.vsw button.on{background:var(--accent-hi)}
 .heatwrap{flex:1;min-height:0;display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:14px minmax(0,1fr);column-gap:8px;row-gap:6px}
 .heatmon{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;font-size:9px;color:var(--muted);white-space:nowrap;line-height:14px}
 .heatdays{grid-column:1;grid-row:2;display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:3px;color:var(--muted);font-size:9px}
@@ -283,6 +284,8 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .physit{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:12px;border-bottom:1px solid rgba(255,255,255,.06)}.physit .pg{color:var(--accent-hi);flex:none;min-width:22px;font-weight:600}.physit span:nth-child(2){flex:1;font-style:italic;color:var(--text)}
 #wkPhysQ{width:100%;box-sizing:border-box;resize:none;height:84px;padding-bottom:26px;display:block;background:var(--card2);color:var(--text);border:0;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;margin:0}
 .physbox{position:relative;margin:6px 0}.physbox input{position:absolute;right:10px;bottom:7px;width:54px;text-align:right;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:12px;padding:0}.physbox input::placeholder{color:#777}.physbox input:focus::placeholder{color:transparent}
+#bkSelList{max-height:220px;overflow-y:auto;scrollbar-width:none;margin:4px 0}#bkSelList::-webkit-scrollbar{display:none}#bkSelList label{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}#bkSelList label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bksall{border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:6px}
+.oh.top{align-items:flex-start}
 .bkempty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;font-size:12px;padding:10px}
 .wheel{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .wheel::-webkit-scrollbar{display:none}
@@ -602,6 +605,8 @@ input[type=date]::-webkit-datetime-edit{padding:0}
           <div class="oh"><span>Export a package</span><button id="bkExport" class="sm">export</button></div>
           <div class="oh"><span>Files (PDFs, EPUBs, sharpened pages)</span><input type="checkbox" id="bkExpFiles" checked></div>
           <div class="oh"><span>Progress (pages, bookmarks, stats, settings, read text)</span><input type="checkbox" id="bkExpProg" checked></div>
+          <div class="oh"><span id="bkSelTxt">Works: all</span><button id="bkSel" class="sm" type="button">choose</button></div>
+          <div id="bkSelBox" hidden><label class="oh bksall"><span>Select all</span><input type="checkbox" id="bkSelAll" checked></label><div id="bkSelList"></div><div class="muted">Sharing only some works leaves out your settings, board and stats.</div></div>
         </div>
         <div class="osec">
           <div class="oh"><span>Import a package</span><button id="bkPick" class="sm">choose file</button></div>
@@ -728,13 +733,18 @@ input[type=date]::-webkit-datetime-edit{padding:0}
     <div id="bkm" class="modal" hidden><div class="box opt"><div class="mhead"><b id="bkmTitle">Block</b><button class="px" id="bkmX" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div><div class="osec first" id="bkmFields"></div><input type="file" id="bkImgIn" accept="image/*" hidden></div></div>
     <div id="again" hidden><div class="at">Back again?</div><div class="ab"><button id="agBrowse">Just browsing</button><button id="agReread">Re-read</button></div></div>
     <input type="file" id="imgIn" accept="image/*" hidden>
+    <div id="account" class="modal" hidden>
+      <div class="box opt">
+        <div class="mhead"><b>Account</b><button class="px" id="accX" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+        <div class="osec first"><div class="oh"><span id="accMail2"></span><button id="accOut" class="sm">sign out</button></div>
+          <div class="oh"><span id="syncTxt" class="muted"></span><button id="importWorks" class="sm" hidden>import reads.json</button></div>
+          <div class="oh" id="drvRow" hidden><span id="drvTxt" class="muted"></span><button id="drvBtn" class="sm">connect</button></div></div>
+      </div>
+    </div>
     <div id="settings" class="modal" hidden>
       <div class="box opt">
         <div class="mhead"><b>Settings</b><button class="px" id="setX" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
-        <div class="osec first" id="accSec" hidden><div class="oh"><span id="accMail2"></span><button id="accOut" class="sm">sign out</button></div>
-          <div class="oh"><span id="syncTxt" class="muted"></span><button id="importWorks" class="sm" hidden>import reads.json</button></div>
-          <div class="oh" id="drvRow" hidden><span id="drvTxt" class="muted"></span><button id="drvBtn" class="sm">connect</button></div></div>
-        <div class="osec"><div class="oh"><span>Open on</span><div class="seg" id="startSeg"><button data-s="read">Read</button><button data-s="library">Library</button></div></div></div>
+        <div class="osec first"><div class="oh"><span>Open on</span><div class="seg" id="startSeg"><button data-s="read">Read</button><button data-s="library">Library</button></div></div></div>
         <div class="osec" id="themeSec"><div class="oh"><span>Accent colour (Read)</span><div class="thsw" id="thAcc"></div></div></div>
         <div class="osec" id="bgSec">
           <div class="oh"><span>Background image</span><span class="seg"><button id="bgPick" class="sm">choose</button><button id="bgClearBtn" class="sm" hidden>remove</button></span></div>
@@ -4094,11 +4104,15 @@ function openSettings() {
   const b0 = settings.bg || {};
   sdraft = { group: settings.group, convert: !!settings.convert, start: settings.start || 'read', bgTarget: b0.target || 'both', clear: b0.clear || 0, bgBlob: undefined, thAcc: (settings.theme || {}).acc || '' };
   renderSettings();
-  const u = gs();
-  $('#accSec').hidden = !u;
-  if (u) { renderDrive(); $('#accMail2').textContent = u.user().email; $('#syncTxt').textContent = syncLabel(); $('#importWorks').hidden = works.length > 0; }
   $('#settings').hidden = false;
 }
+function openAccount() {
+  const u = gs();
+  if (!u) { showAuth(); return; }
+  renderDrive(); $('#accMail2').textContent = u.user().email; $('#syncTxt').textContent = syncLabel(); $('#importWorks').hidden = works.length > 0;
+  $('#account').hidden = false;
+}
+$('#accX').addEventListener('click', () => { $('#account').hidden = true; });
 function closeSettings() { $('#settings').hidden = true; sdraft = null; }
 async function saveSettings() {
   if (!sdraft) return;
@@ -4204,8 +4218,10 @@ function bkNotchSync() {
   $('#notchFill').style.width = Math.round(Math.max(0, Math.min(1, bkLast[0])) * 100) + '%'; $('#notchTxt').textContent = bkLast[1];
   if (!bkBusy) { bkNotchT = setTimeout(() => { nt.classList.add('fade'); bkNotchT = setTimeout(() => { nt.hidden = true; nt.classList.remove('fade'); document.body.classList.remove('hasnotch'); bkNotchOn = false; }, 400); }, 3500); }
 }
-async function exportPackage(withFiles, withProgress) {
-  const recs = (await dbAll('books')).map(b => { const c = JSON.parse(JSON.stringify(b)); delete c._ts; return c; });
+async function exportPackage(withFiles, withProgress, only) {
+  const part = !!only;   // only some works: the package carries those books and nothing personal
+  const recs = (await dbAll('books')).filter(b => !part || only.has(b.id) || only.has(b.series) || only.has(b.parent)).map(b => { const c = JSON.parse(JSON.stringify(b)); delete c._ts; return c; });
+  const mine = new Set(recs.map(b => b.id));
   if (!withProgress) recs.forEach(stripProgress);
   const files = [];   // everything binary: [{name, data}]
   const index = [];
@@ -4215,7 +4231,7 @@ async function exportPackage(withFiles, withProgress) {
     index.push({ store, key, name });
   };
   const meta = {};
-  if (withProgress) {
+  if (withProgress && !part) {
     for (const k of await dbKeys('meta')) if (isPkgMeta(k)) { const v = await dbGet('meta', k); if (v) { if (typeof v === 'object') delete v._ts; meta[k] = v; } }
   }
   if (withFiles) {
@@ -4228,7 +4244,7 @@ async function exportPackage(withFiles, withProgress) {
       if (v) add('files', k, v);
     }
     const ups = await dbKeys('meta');
-    const upk = ups.filter(k => /^up:/.test(k));
+    const upk = ups.filter(k => /^up:/.test(k) && (!part || mine.has(String(k).split(':')[1])));
     for (const k of upk) { const v = await dbGet('meta', k); if (v) add('meta', k, await v.arrayBuffer()); }
   }
   bkProg(0.97, 'Building the package...');
@@ -4306,6 +4322,28 @@ let bkPkg = null;
 $('#backupBtn').addEventListener('click', () => { $('#backup').hidden = false; });
 if (location.hash === '#backup') $('#backup').hidden = false;
 $('#bkX').addEventListener('click', () => { $('#backup').hidden = true; bkNotchSync(); });
+// choosing which works go into a package (handy for sharing a few with a friend)
+function bkChosen() {
+  const boxes = [...document.querySelectorAll('#bkSelList input')];
+  if (!boxes.length || boxes.every(x => x.checked)) return null;
+  return new Set(boxes.filter(x => x.checked).map(x => x.dataset.id));
+}
+function bkSelSync() {
+  const boxes = [...document.querySelectorAll('#bkSelList input')], n = boxes.filter(x => x.checked).length;
+  $('#bkSelAll').checked = n === boxes.length; $('#bkSelTxt').textContent = n === boxes.length ? 'Works: all' : 'Works: ' + n + ' of ' + boxes.length;
+}
+$('#bkSel').addEventListener('click', () => {
+  const box = $('#bkSelBox'); box.hidden = !box.hidden; $('#bkSel').textContent = box.hidden ? 'choose' : 'done';
+  if (box.hidden) return;
+  const list = $('#bkSelList'), old = new Set([...list.querySelectorAll('input:not(:checked)')].map(x => x.dataset.id));
+  list.replaceChildren();
+  books.filter(b => !b.parent && !b.series).sort((a, b) => String((workOf(a) || a).title).localeCompare(String((workOf(b) || b).title))).forEach(b => {
+    const cb = el('input', { type: 'checkbox' }); cb.dataset.id = b.id; cb.checked = !old.has(b.id); cb.addEventListener('change', bkSelSync);
+    list.append(el('label', {}, el('span', { text: (workOf(b) || b).title || 'Untitled' }), cb));
+  });
+  bkSelSync();
+});
+$('#bkSelAll').addEventListener('change', () => { document.querySelectorAll('#bkSelList input').forEach(x => { x.checked = $('#bkSelAll').checked; }); bkSelSync(); });
 $('#bkExport').addEventListener('click', async () => {
   if (bkBusy) return;
   if (window.top !== window.self) {   // embedded in another page: downloads and save dialogs are blocked in the frame
@@ -4322,7 +4360,7 @@ $('#bkExport').addEventListener('click', async () => {
   }
   bkBusy = true; $('#bkExport').disabled = true; $('#bkLink').hidden = true; bkProg(0, 'Preparing...');
   try {
-    const blob = await exportPackage(wf, wp);
+    const blob = await exportPackage(wf, wp, bkChosen());
     const url = URL.createObjectURL(blob);
     let saved = false;
     if (handle) { try { const w = await handle.createWritable(); await w.write(blob); await w.close(); saved = true; } catch (e) {} }
@@ -4460,7 +4498,7 @@ $('#agReread').addEventListener('click', rereadCur);
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('#edit').hidden) { $('#edit').hidden = true; ed = null; }
-  closeSettings();
+  closeSettings(); $('#account').hidden = true;
   if (!$('#wk').hidden) { $('#wk').hidden = true; wkState = null; }
   if (!$('#proc').hidden) procClose();
   $('#backup').hidden = true; bkNotchSync();
@@ -4621,7 +4659,7 @@ async function reloadState() {
 let remoteT = null;
 function onRemoteChange() {
   clearTimeout(remoteT);
-  const busy = $('#library').hidden || !$('#edit').hidden || !$('#settings').hidden || !$('#wk').hidden || ocrBusy;
+  const busy = $('#library').hidden || !$('#edit').hidden || !$('#settings').hidden || !$('#account').hidden || !$('#wk').hidden || ocrBusy;
   if (busy) { remoteT = setTimeout(onRemoteChange, 5000); return; }
   reloadState().catch(() => {});
 }
@@ -4651,7 +4689,7 @@ function renderWho() {
   if (u.avatar) { const im = el('img', { src: u.avatar, alt: '', referrerpolicy: 'no-referrer' }); im.onerror = () => { b.replaceChildren(document.createTextNode(name[0].toUpperCase())); }; b.append(im); }
   else b.textContent = name[0].toUpperCase();
 }
-$('#avBtn').addEventListener('click', openSettings);
+$('#avBtn').addEventListener('click', openAccount);
 $('#authForm').addEventListener('submit', async e => {
   e.preventDefault();
   const mail = $('#authMail').value.trim(), pw = $('#authPass').value;
@@ -4728,7 +4766,7 @@ $('#importWorks').addEventListener('click', async () => {
 });
 if (window.GS) GS.onStatus(() => {
   if (!gs()) return;
-  if (!$('#settings').hidden) $('#syncTxt').textContent = syncLabel();
+  if (!$('#account').hidden) $('#syncTxt').textContent = syncLabel();
   const lf = $('#lfoot'); lf.textContent = lf.textContent.replace(/ · (synced|syncing[^·]*|offline[^·]*|sync problem[^·]*) · /, ' · ' + syncLabel() + ' · ');
 });
 
@@ -4893,8 +4931,7 @@ function pinQuote(q) {
   const nb = mkBlock('mark', { bid: q.bid, t: q.t }); place(nb, board.blocks); board.blocks.push(nb); pack(); saveBoard(); toast('Saved as a block'); renderLib();
 }
 function quotesSettings(b, box, rebuild) {
-  const c = b.cfg; box.append(el('div', { class: 'muted', text: 'Quote card' }));
-  const sw = el('div', { class: 'swatches' }); box.append(sw);
+  const c = b.cfg, sw = el('div', { class: 'swatches' }); box.append(el('div', { class: 'oh top' }, el('span', { text: 'Quote card' }), sw));
   Object.entries(BGS).forEach(([k, v]) => { const x = el('button', { class: 'sw' + ((c.bg || 'midnight') === k ? ' on' : ''), title: v[2], 'aria-label': v[2], type: 'button' }); x.style.background = v[0]; x.addEventListener('click', () => { c.bg = k; saveBoard(); renderBlock(b); rebuild(); }); sw.append(x); });
   const s = el('select'); Object.entries(FONTS).forEach(([k, v]) => s.append(el('option', { value: k, text: v[1] }))); s.value = c.font || 'literata';
   s.addEventListener('change', () => { c.font = s.value; saveBoard(); renderBlock(b); });
@@ -5133,7 +5170,7 @@ const BR = {
     head.append(el('span', { class: 'n', text: works.length + ' total, ' + noFile + ' without a file' }), ibtn('Add a work', IC.plus, () => openWork(null)));
     if (c.view === 'board') c.view = 'table';
     const q = el('input', { type: 'text', placeholder: 'Search works...', value: c.q || '' });
-    const vseg = el('div', { class: 'lseg' }); ['table', 'gallery'].forEach(v => vseg.append(el('button', { class: c.view === v ? 'on' : '', text: v, onclick: () => { c.view = v; saveBoard(); renderBlock(b); } })));
+    const vseg = el('div', { class: 'lseg vsw' }); ['table', 'gallery'].forEach(v => vseg.append(el('button', { class: c.view === v ? 'on' : '', text: v, onclick: () => { c.view = v; saveBoard(); renderBlock(b); } })));
     const mk = (opts, val, fn) => { const s = el('select'); opts.forEach(([v, l]) => s.append(el('option', { value: v, text: cap(l) }))); s.value = val; s.addEventListener('change', () => { fn(s.value); saveBoard(); renderRows(); }); return s; };
     body.append(el('div', { class: 'dbtools' }, q, vseg,
       mk([['all', 'all statuses'], ...statuses.map(s => [s, s.toLowerCase()])], c.filter, v => { c.filter = v; }),
@@ -5161,7 +5198,7 @@ const BR = {
         area.append(g);
       } else {
         const t = el('table', { class: 'dbt' }), cg = el('colgroup'), hd = el('tr');
-        const cols = tiny ? [['', 44], ['title', 0], ['status', 96]] : narrow ? [['', 44], ['title', 0], ['status', 104], ['file', 104]] : [['', 44], ['title', 0], ['format', 84], ['genre', 104], ['status', 104], ['file', 104]];
+        const cols = tiny ? [['', 44], ['title', 0], ['status', 96]] : narrow ? [['', 44], ['title', 0], ['status', 104], ['file', 124]] : [['', 44], ['title', 0], ['format', 84], ['genre', 104], ['status', 104], ['file', 124]];
         cols.forEach(([h, w]) => { const cl = el('col'); if (w) cl.style.width = w + 'px'; cg.append(cl); hd.append(el('th', { class: h === 'title' ? 'l' : '', text: h })); });
         t.append(cg, hd);
         list.forEach(w => {
@@ -5205,7 +5242,7 @@ const BR = {
         if (s.front) {
           it = el('div', { class: 'book fbook', title: w.title }); it.style.background = s.col; it.style.width = s.w + 'px'; it.style.height = s.h + 'px';
           const src = workCover(w);
-          if (src) { const im = new Image(); im.src = src; im.alt = ''; im.onerror = () => { im.remove(); it.append(document.createTextNode(w.title)); }; it.append(im); } else it.append(document.createTextNode(w.title));
+          if (src) { const im = new Image(); im.src = src; im.alt = ''; im.onload = () => { if (im.naturalWidth) it.style.height = clamp(Math.round(s.w * im.naturalHeight / im.naturalWidth), 84, 150) + 'px'; }; im.onerror = () => { im.remove(); it.append(document.createTextNode(w.title)); }; it.append(im); } else it.append(document.createTextNode(w.title));
         } else {
           it = el('div', { class: 'book spine', title: w.title + (w.authors[0] ? ' - ' + w.authors[0] : '') }, el('span', { class: 'st', text: w.title }));
           it.style.backgroundColor = s.col; it.style.color = s.fg; it.style.width = s.w + 'px'; it.style.height = s.h + 'px'; it.style.setProperty('--band', s.fg); it.firstChild.style.fontSize = Math.max(8, Math.min(11, Math.round(s.w * 0.42))) + 'px';
@@ -5422,8 +5459,7 @@ function shelfSettings(b, box, rebuild) {
   row('Wood', sel('wood', Object.entries(WOODS).map(([k, v]) => [k, v[0]])));
   row('Bookcase', sel('frame', [['shelves', 'Only the shelves'], ['full', 'Full bookcase']]));
   row('Wall texture', sel('tex', TEXS));
-  box.append(el('div', { class: 'muted', text: 'Wall paint' }));
-  const sw = el('div', { class: 'swatches' }); box.append(sw);
+  const sw = el('div', { class: 'swatches' }); box.append(el('div', { class: 'oh top' }, el('span', { text: 'Wall paint' }), sw));
   WALLS.forEach(([hex, name]) => { const s = el('button', { class: 'sw' + (c.wall === hex ? ' on' : ''), title: name, 'aria-label': name, type: 'button' }); s.style.background = hex; s.addEventListener('click', () => { c.wall = hex; saveBoard(); renderBlock(b); rebuild(); }); sw.append(s); });
   box.append(el('div', { class: 'muted', text: 'Tap a book on the shelf to turn it face out, read it or edit it.' }));
 }
@@ -5448,9 +5484,9 @@ function openBlockSettings(b) {
       const seg = el('div', { class: 'lseg' });
       [['bg', 'background'], ['accent', 'accent']].forEach(([v, l]) => seg.append(el('button', { class: colorTarget === v ? 'on' : '', type: 'button', text: l, onclick: () => { colorTarget = v; rebuild(); } })));
       box.append(el('div', { class: 'oh' }, el('span', { text: 'Colour of' }), seg));
-    } else box.append(el('div', { class: 'muted', text: 'Colour' }));
+    }
     const key = colorTarget === 'bg' ? 'color' : 'accent', list = colorTarget === 'bg' ? COLORS : ACCENTS;
-    const sw = el('div', { class: 'swatches' }); box.append(sw);
+    const sw = el('div', { class: 'swatches' }); if (T.accent) box.append(sw); else box.append(el('div', { class: 'oh top' }, el('span', { text: 'Colour' }), sw));
     list.forEach(([hex, name]) => { const s2 = el('button', { class: 'sw' + ((b.cfg[key] || '') === hex ? ' on' : ''), title: name, 'aria-label': name, type: 'button' }); s2.style.background = hex || (colorTarget === 'bg' ? 'var(--card)' : 'linear-gradient(135deg,#f0f0f0 50%,#8a8a8a 50%)'); s2.addEventListener('click', () => { b.cfg[key] = hex; saveBoard(); renderBlock(b); rebuild(); }); sw.append(s2); });
   }
   if (!T.fixed) {
